@@ -386,3 +386,25 @@ Still open, needs your call:
 4. **`berita.html` filters** still do nothing (chips with no data attributes). Phase 5.
 5. **No current-parent path on the home** except the utility bar. Untested candidate: swap the Akademik quick
    tile for Kelas Virtual.
+
+---
+
+## 14. Compact home + UT chrome (v112)
+
+The home order is unchanged in meaning, but the bottom two bands and the top chrome were re-cut:
+
+| Block | Now |
+| --- | --- |
+| Top | utility bar → sticky header with two UT-style mega panels (Tentang, Sekolah Kami) |
+| Hero | one photo, headline, two CTAs, four benefit chips; no overlay badge |
+| Service rail | 4 flat links (PPDB, Jenjang, Akademik, WhatsApp) in normal flow |
+| Stats | 4 UT-style stacks: number → label → note |
+| Jenjang | one student photo + three level rows (MMI, SMP, SMA) |
+| Sekilas | heading + copy + four values, one classroom photo |
+| Pilar | split head + four pillar cards, no image captions |
+| Programs | stage + panel, then a scrollable chip rail of 15 programs |
+| Overseas + mitra | map/chips left, partner rows right, same section |
+| Kabar + galeri | one 2-column band: news cards left, gallery grid right |
+| Close + contact | one gold band: CTA left, contact card right |
+
+Verified at 1440/1024/390: no overflow, no broken anchors, ID/EN keep the same block structure.

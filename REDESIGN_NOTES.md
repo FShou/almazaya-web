@@ -113,3 +113,37 @@ Known duplication kept on purpose: Sekilas repeats the four values that the Empa
 Deleting them is a content decision, so it is logged as an open item, not done.
 
 Cache stamp for this pass: **`?v=101`**.
+
+### Compact home + UT-style chrome (v102–112)
+
+After the first home review the page still read as a stack of boxed modules. This pass keeps the
+copy and re-cuts the layout:
+
+- **Navigation** now follows the UT pattern: logo left, menu right, full-width panels anchored to
+  the header for *Tentang* and *Sekolah Kami*. Each panel has a short lead plus numbered links with
+  one-line descriptions. The panel is `position: static` on its `<li>` and spans the header
+  container; the nav list's flex rule is overridden so the links stay in a 2-column grid. Phones
+  and tablets ≤1100px keep the slide-in menu.
+- **Quick access** stopped being four floating cards: it is a flat service rail (icon + label +
+  one-line detail + arrow) with hairlines, normal page flow, no negative overlap.
+- **Stats** rebuilt to the UT reading order: the number leads, then a label, then the fine note
+  line (e.g. `2015 / Tahun Berdiri / Yayasan Al Mazaya Pelita Asia`). Larger numerals, generous
+  padding, dividers only between columns. On phones it is a 2×2 grid with no rules through text.
+  The lone `data-count` was removed — a single digit animating from 0 was noise.
+- **Overseas** had a stray `</div>` that pushed the partner list out of `.global-split`; the list is
+  back in the right column, so the section is 667px instead of 1095px. Partner rows on the home
+  band show names + country only; their mixed-colour mini logos were unreadable at 24px.
+- **Pattern grounds**: white lattice on the ink bands (utility bar, stats, overseas, footer) and a
+  gold-stroke variant on the cream jenjang band, masked so it never reads as wallpaper.
+- **De-slop on the home**: one photograph per section (Sekilas collage removed), jenjang shows real
+  students (`2527-z1.jpg`), pillar photos remapped to different activities, gallery captions
+  removed in favour of alt text, programs rail is a chip row without arrows, hero badge removed
+  (the same facts already sit in the benefit chips and stat band), and all home `.reveal` classes
+  are gone.
+- **Footer** email no longer breaks after `.sch`; program rail gets end padding.
+
+Desktop section heights at 1440 (total **5734px**, was 6231): hero 507 · service 71 · stats 179 ·
+jenjang 623 · sekilas 605 · pilar 643 · programs 699 · overseas 667 · berita 689 · close 366.
+Phone height is **~9.1k** (was ~13.9k before compacting).
+
+Cache stamp: **`?v=112`**.

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=101">
+<link rel="stylesheet" href="assets/css/style.css?v=112">
 <style>
   .pagination { display: flex; gap: .5rem; justify-content: center; margin-top: 2.8rem; }
   .page-btn { width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); font-weight: 700; color: var(--slate); }
@@ -60,8 +60,37 @@
     <nav class="main-nav" aria-label="Navigasi utama">
       <ul>
           <li><a href="index.html">Beranda</a></li>
-          <li class="has-dropdown"><a href="tentang.html" aria-haspopup="true" aria-expanded="false">Tentang<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-dropdown"><a href="tentang.html#yayasan">Sekilas</a><a href="tentang.html#sejarah">Sejarah</a><a href="tentang.html#visi-misi">Visi &amp; Misi</a><a href="tentang.html#pilar">Empat Pilar</a><a href="tentang.html#nilai">Nilai &amp; Budaya</a></div></li>
-          <li class="has-dropdown"><a href="jenjang.html" aria-haspopup="true" aria-expanded="false">Sekolah Kami<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-dropdown"><a href="jenjang.html#mmi">MMI Preschool</a><a href="jenjang.html#smp">SMP</a><a href="jenjang.html#sma">SMA</a><a href="jenjang.html#fasilitas">Fasilitas</a></div></li>
+          <li class="has-dropdown mega-parent"><a href="tentang.html" aria-haspopup="true" aria-expanded="false">Tentang<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-dropdown mega">
+        <div class="container mega-inner">
+          <div class="mega-lead">
+            <span class="kicker">Tentang Kami</span>
+            <p>Yayasan, sejarah, dan arah pendidikan Al Mazaya sejak 2015.</p>
+            <a class="mega-more" href="tentang.html">Profil sekolah <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="mega-links">
+            <li><a href="tentang.html#yayasan"><i aria-hidden="true">01</i><b>Sekilas</b><span>Yayasan &amp; identitas</span></a></li>
+            <li><a href="tentang.html#sejarah"><i aria-hidden="true">02</i><b>Sejarah</b><span>Perjalanan sejak 2015</span></a></li>
+            <li><a href="tentang.html#visi-misi"><i aria-hidden="true">03</i><b>Visi &amp; Misi</b><span>Arah pendidikan</span></a></li>
+            <li><a href="tentang.html#pilar"><i aria-hidden="true">04</i><b>Empat Pilar</b><span>Fondasi pembinaan</span></a></li>
+            <li><a href="tentang.html#nilai"><i aria-hidden="true">05</i><b>Nilai &amp; Budaya</b><span>Adab dan karakter</span></a></li>
+          </ul>
+        </div>
+      </div></li>
+          <li class="has-dropdown mega-parent"><a href="jenjang.html" aria-haspopup="true" aria-expanded="false">Sekolah Kami<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-dropdown mega">
+        <div class="container mega-inner">
+          <div class="mega-lead">
+            <span class="kicker">Sekolah Kami</span>
+            <p>Tiga jenjang dalam satu yayasan, dari usia dini hingga menengah.</p>
+            <a class="mega-more" href="jenjang.html">Bandingkan jenjang <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="mega-links">
+            <li><a href="jenjang.html#mmi"><i aria-hidden="true">01</i><b>MMI Preschool</b><span>Montessori bersama MMI Singapore</span></a></li>
+            <li><a href="jenjang.html#smp"><i aria-hidden="true">02</i><b>SMP</b><span>Fondasi masa depan, kelas 7–9</span></a></li>
+            <li><a href="jenjang.html#sma"><i aria-hidden="true">03</i><b>SMA</b><span>Persiapan perguruan tinggi</span></a></li>
+            <li><a href="jenjang.html#fasilitas"><i aria-hidden="true">04</i><b>Fasilitas</b><span>Ruang belajar &amp; laboratorium</span></a></li>
+          </ul>
+        </div>
+      </div></li>
           <li><a href="akademik.html">Akademik</a></li>
           <li><a href="berita.html" class="active" aria-current="page">Berita</a></li>
           <li><a href="galeri.html">Aktivitas Siswa</a></li>
@@ -270,6 +299,6 @@
     <div class="lang-toggle mobile-lang" aria-label="Language"><a class="active" href="berita.html" title="Bahasa Indonesia">ID</a><a class="" href="en/berita.html" title="English">EN</a></div>
   </div>
 </div>
-<script src="assets/js/main.js?v=101"></script>
+<script src="assets/js/main.js?v=112"></script>
 </body>
 </html>

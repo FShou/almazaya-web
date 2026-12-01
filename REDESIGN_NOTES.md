@@ -62,6 +62,31 @@ The repo is at a newer revision than the plan assumed: cache stamp was **CSS `v=
 - **Phase 3** — header / utility bar / nav / footer / mobile nav / WA button on all 14 files.
 - **Phase 4** — home redesign (ID + EN).
 
+### Phase 4 detail
+
+New home order: hero (3-slide crossfade) → quick tiles → stats → Sekilas → jenjang cards →
+Programs (verbatim) → Empat Pilar zigzag → Overseas map (verbatim) → Mitra logos (verbatim) →
+Berita + Galeri (verbatim) → PPDB CTA → Kontak.
+
+Deviations from §7.1, all because the copy does not exist or would be invented:
+
+- **No Pengumuman rail** — no announcements exist on the site; the news block shows the three real posts.
+- **No Prestasi carousel** — the featured post already covers the only achievement story; a separate
+  carousel would duplicate it.
+- **Testimoni** skipped (no verified quotes, per the plan's optional/placeholder rule).
+- **Berita uses three equal cards**, not 1 featured + 2 compact: only three posts exist, so a
+  featured span left a large empty column and unequal card heights.
+- **Stats** show only verified facts: 2015 · 3 jenjang · Akreditasi A · Kurikulum Merdeka. Only the
+  "3" animates; the year is static so no-JS and in-view states always show 2015.
+- Gallery keeps the existing eight photos; the bento now fills every row at 1440/900/700px.
+- Hero autoplay pauses on hover/focus and is disabled under `prefers-reduced-motion`.
+
+Home-specific fixes made during QA: gallery row holes, contact email overflow at 320px, hero H1
+wrapping at 1024–1180px, MMI/pillar photo reuse, map land contrast, and one `<h1>` per page (slides
+2–3 use `.hero-title`).
+
+Cache stamp for Phases 3–4: **`?v=100`** (CSS + JS) on all 14 pages.
+
 ## Open questions for the human
 
 - The utility bar now carries 6 small links + language toggle; on ~1024px it is dense. Mobile hides

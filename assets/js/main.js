@@ -15,15 +15,21 @@
   var mobileNav = document.querySelector('.mobile-nav');
   var closeBtn = document.querySelector('.mobile-nav .nav-close');
   if (burger && mobileNav) {
+    function openNav() {
+      mobileNav.classList.add('open');
+      mobileNav.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      burger.setAttribute('aria-expanded', 'true');
+    }
     function closeNav() {
       mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       burger.setAttribute('aria-expanded', 'false');
     }
     burger.addEventListener('click', function () {
-      var open = mobileNav.classList.toggle('open');
-      document.body.style.overflow = open ? 'hidden' : '';
-      burger.setAttribute('aria-expanded', open);
+      if (mobileNav.classList.contains('open')) closeNav();
+      else openNav();
     });
     if (closeBtn) {
       closeBtn.addEventListener('click', closeNav);
@@ -33,10 +39,46 @@
         closeNav();
       }
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        closeNav();
+        burger.focus();
+      }
+    });
   }
+
+  /* Desktop dropdowns — keyboard + touch friendly */
+  var dropdownItems = document.querySelectorAll('.has-dropdown');
+  dropdownItems.forEach(function (item) {
+    var trigger = item.querySelector(':scope > a');
+    if (!trigger) return;
+    trigger.addEventListener('click', function (e) {
+      if (window.matchMedia('(hover: hover) and (min-width: 1101px)').matches) return;
+      e.preventDefault();
+      var isOpen = item.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        item.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    dropdownItems.forEach(function (item) {
+      if (!item.contains(e.target)) {
+        item.classList.remove('open');
+        var trigger = item.querySelector(':scope > a');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
 
   /* Hero slider */
   var slider = document.querySelector('[data-slider]');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (slider) {
     var slides = slider.querySelectorAll('.hero-slide');
     var dotsWrap = slider.parentElement.querySelector('.hero-controls');
@@ -64,9 +106,46 @@
     }
     function restart() {
       clearInterval(timer);
-      timer = setInterval(function () { go(current + 1); }, 6500);
+      if (reduceMotion || slides.length < 2) return;
+      timer = setInterval(function () { go(current + 1); }, 6000);
     }
     restart();
+    var heroEl = slider.querySelector('.hero');
+    if (heroEl) {
+      heroEl.addEventListener('mouseenter', function () { clearInterval(timer); });
+      heroEl.addEventListener('mouseleave', restart);
+      heroEl.addEventListener('focusin', function () { clearInterval(timer); });
+      heroEl.addEventListener('focusout', restart);
+    }
+  }
+
+  /* Stat counters — final number stays in the HTML for no-JS */
+  var counters = document.querySelectorAll('.stat-num[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var countIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          countIO.unobserve(el);
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          if (!isFinite(target)) return;
+          var start = null;
+          var dur = 1100;
+          function tick(ts) {
+            if (!start) start = ts;
+            var p = Math.min(1, (ts - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = String(target);
+          }
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    counters.forEach(function (el) { countIO.observe(el); });
   }
 
   /* Scroll reveal — all pages, per-element threshold via data-reveal */
@@ -129,7 +208,7 @@
     var rows = Array.prototype.slice.call(document.querySelectorAll('.hist-row'));
     if (rows.length < 2) return;
 
-    var headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 74;
+    var headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76;
     var raf = null;
 
     function update() {

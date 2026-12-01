@@ -2210,3 +2210,6 @@ a.card:hover .card-link::after, .card:hover .card-link::after { transform: trans
 @media (max-width: 380px) {
   .hero-copy .kicker { font-size: .66rem; letter-spacing: .04em; }
 }
+
+/* Deep-linked news posts clear the sticky header */
+.post-card[id] { scroll-margin-top: calc(var(--header-h) + 24px); }

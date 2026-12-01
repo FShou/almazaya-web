@@ -93,3 +93,23 @@ Cache stamp for Phases 3–4: **`?v=100`** (CSS + JS) on all 14 pages.
   the bar entirely (content moves into the slide-in menu).
 - The old home had a text-only hero slider. The plan asked for a photo hero; implemented as a
   3-slide crossfade of the same two-column layout, keeping the original three headlines/CTAs.
+
+### Home IA pass (after Phase 4 review)
+
+The first home build still felt padded, so an IA audit was run (see `information-architecture.md`) and a
+safe reorder shipped without deleting copy:
+
+- New order: hero → quick → stats → jenjang → sekilas → pilar → programs → overseas → mitra →
+  berita → galeri → CTA → contact. The level chooser now comes right after the proof strip.
+- `#kabar` split into `#berita` (plain) and `#galeri` (cream); gallery finally has its own anchor.
+- Home news cards get real dates + category chips from `berita.html` and link to
+  `berita.html#prestasi-onsa|prestasi-olimpiade|prestasi-olimpiade-juara|prestasi-debat|kegiatan-english-talent|kegiatan-market-day`.
+  Those six ids were added to both news pages; `.post-card[id]` gets a scroll margin so the sticky header
+  does not cover the target.
+- Hero slide 2 gained a **Daftar Sekarang** primary action; PPDB is now reachable from all three slides.
+- Background rhythm rebalanced: jenjang cream → sekilas paper → pilar cream → programs paper.
+
+Known duplication kept on purpose: Sekilas repeats the four values that the Empat Pilar section explains.
+Deleting them is a content decision, so it is logged as an open item, not done.
+
+Cache stamp for this pass: **`?v=101`**.

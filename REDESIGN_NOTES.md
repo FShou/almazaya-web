@@ -1,0 +1,70 @@
+# REDESIGN NOTES — Gold / UT-style
+
+Branch: `redesign/gold-ut` · Started 1 Dec 2026 · Implements `REDESIGN_PLAN.md`.
+
+## Tooling note
+
+- Installed the **Taste Skill** (`design-taste-frontend`, tasteskill 2.5.1) into
+  `~/.config/opencode/skills/design-taste-frontend` (source: github.com/Leonxlnx/taste-skill).
+- The skill's Node scripts (`gate.mjs`, `consistency.mjs`, `check.mjs`) need Node 22+, which is **not
+  installed in this environment** (`node: command not found`). Visual checks are therefore run with
+  headless Chromium + a Python screenshot/harness instead. Design rules from the skill that are
+  compatible with the client plan are applied (equal edges, hover/press micro-interactions, no tilt,
+  reduced-motion, real photos, AA contrast, one system).
+- Where the skill conflicts with `REDESIGN_PLAN.md`, **the plan wins**: Plus Jakarta Sans + Inter +
+  Amiri instead of the skill's dealt pairings, and the plan's dense institutional page rhythm
+  instead of the skill's one-section-per-screen rule.
+
+## Phase 0 — inventory (old palette)
+
+`assets/css/style.css` had **135 rules** referencing the old navy / cool-gray / teal palette
+(`navy`, `#10294A`, `#0A1D36`, `mist`, `slate`, `teal`, `#0f4c81`, `#1779c9`, `#22a55a`, `#14532d`).
+Main groups:
+
+- Tokens: `:root` (old palette block)
+- Base: `body`, `h1–h4`, `.kicker`, `.section-head p`
+- Header: `.topbar*`, `.site-header`, `.brand*`, `.main-nav*`, `.lang-toggle*`, `.nav-burger`,
+  `.mobile-nav*`
+- Hero: `.hero*`, `.img-slot*`
+- Programs/showcase: `.modclass*`, `.mc-*`, `.prog-*`, `.feature-*`
+- Cards: `.jenjang-*`, `.stats-*`, `.post-*`, `.chip`, `.more-link`
+- Inner pages: `.page-hero`, `.vm-*`, `.values-*`, `.pillar*`, `.hist-*`, `.story-*`, `.intro-*`,
+  `.culture-visual`, `.timeline`, `.step`, `table`, `.faq`, `.filter-*`
+- Footer/social/WA: `.contact-*`, `.site-footer`, `.socials`, `.wa-float`
+- Map: `.map-*`, `.ov-chip`, `.lg-*` (custom SVG colors)
+
+The repo is at a newer revision than the plan assumed: cache stamp was **CSS `v=97` / JS `v=64`**
+(plan said `v=64`). Redesign bumps both to `v=98` in Phase 1 and increments each later phase.
+
+## Decisions taken (defaults from plan §15)
+
+1. Header CTA: PPDB pill in the **utility bar only**. Main header stays CTA-free (stakeholder asked
+   to remove the header "Daftar Sekarang" pill).
+2. Testimonials and Mitra logo band: **omitted** (no real quotes; partner logos already exist and are
+   kept in their own "Jangkauan Internasional" section).
+3. Hero photo: best existing student/school photo from `assets/img/` (real photos already in repo).
+4. Fonts: Plus Jakarta Sans + Inter + Amiri as specified.
+5. Logos keep their own colours on white.
+6. Existing Virtual Class links (SHS/JHS) are **kept** in the utility bar and mobile menu — they were
+   added after the plan was written and are real stakeholder links.
+7. Stats strip uses only the plan's allowed facts (2015 · 3 jenjang · Akreditasi A · Kurikulum
+   Merdeka). The old "400+ siswa / 500+ prestasi / 8+ negara" counters were unverified and are not
+   carried into the new stats block; that content still exists in the page copy where it did before.
+
+## Before screenshots
+
+`/tmp/redesign/before/<lang>-<page>-<width>.png` — 14 pages × 1440 and 390 (headless Chromium).
+
+## Phase log
+
+- **Phase 1** — gold tokens + type system.
+- **Phase 2** — component library + `style-guide.html`.
+- **Phase 3** — header / utility bar / nav / footer / mobile nav / WA button on all 14 files.
+- **Phase 4** — home redesign (ID + EN).
+
+## Open questions for the human
+
+- The utility bar now carries 6 small links + language toggle; on ~1024px it is dense. Mobile hides
+  the bar entirely (content moves into the slide-in menu).
+- The old home had a text-only hero slider. The plan asked for a photo hero; implemented as a
+  3-slide crossfade of the same two-column layout, keeping the original three headlines/CTAs.

@@ -191,3 +191,15 @@ Two follow-ups on the UT direction:
 Desktop height at 1440 is now **4,669px** (was 5,341): stats 201 · sekilas+pilar 856 · programs 699
 · overseas 667 · berita 689 · close 366. Phone total **7,476px** (was 8,467), stats island 243.
 Cache stamp: **`?v=120`**.
+
+### v121 — UT pass 2 (bolder gold, cleaner hero, more air)
+
+- **Gold island** is deeper and heavier: `gold-300 → gold-400`, numerals up to 3.4rem, padding
+  28–40px, and the panel now tucks 28px under the hero instead of floating in its own band.
+- **Hero cleaned**: the offset gold frame is gone, and the carousel dots are removed (the slides
+  still auto-advance; no manual pager). The four benefit chips stay — UT has the same checklist —
+  but the icons are now solid gold squares with white checks instead of thin gold rings.
+- **Air**: home section padding 49 → 64px, enough to breathe without undoing the compact pass.
+
+Desktop total **4,726px** (hero 489 · stats 189 · sekilas+pilar 885 · programs 728 · overseas 696 ·
+berita 718 · close 366). Phone total **7,506px**. Cache stamp: **`?v=121`**.

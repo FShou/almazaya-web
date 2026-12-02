@@ -394,8 +394,8 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | Block | Now |
 | --- | --- |
 | Top | utility bar → sticky header with two UT-style mega panels (Tentang, Sekolah Kami) |
-| Hero | one photo, headline, two CTAs, four benefit chips; no overlay badge |
-| Stats | one bright-gold rounded island directly under the hero: 4 stacks of number → label → note |
+| Hero | one photo with no offset gold frame, headline, two CTAs, four benefit chips with solid gold check squares; carousel dots removed (slides still auto-advance) |
+| Stats | one bright-gold rounded island tucked 28px under the hero: 4 stacks of number → label → note, larger numerals |
 | Sekilas + Pilar | one section: copy + CTA + classroom photo, then one rounded ink island holding the four pillars as big-number blocks (01–04, each labelled with one of the former Sekilas values). `#pilar` is the island’s id. |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
 | Overseas + mitra | map/chips left, partner rows right, same section |

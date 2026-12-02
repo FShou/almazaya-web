@@ -3022,3 +3022,36 @@ body.home .stat-note { color: var(--gold-800); }
 
 /* the service rail is gone: the gold island now sits directly under the hero */
 body.home .stats-strip { padding-block: clamp(18px, 2.6vw, 30px) 4px; }
+
+/* ============================================================
+   HOME — UT pass 2: bolder gold island, cleaner hero, more air
+   ============================================================ */
+/* hero: no offset gold frame around the photo (UT keeps photos plain) */
+body.home .hero-media::before { display: none; }
+body.home .hero-media img { box-shadow: 0 26px 50px -38px rgba(28, 23, 16, .45); }
+
+/* checklist icons follow UT: solid gold square, white glyph */
+body.home .hero-benefits svg {
+  width: 22px; height: 22px; padding: 3px;
+  background: var(--gold-500); border-radius: 6px;
+  stroke: #fff;
+}
+
+/* stats island: deeper gold, larger numerals, more padding, tucked under the hero */
+body.home .stats-strip { margin-top: -28px; padding-block: 0 4px; }
+body.home .stats-grid {
+  padding: clamp(28px, 3vw, 40px) clamp(22px, 3.4vw, 46px);
+  background:
+    radial-gradient(120% 170% at 10% 0%, rgba(255, 255, 255, .45), transparent 56%),
+    linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-300) 100%);
+}
+body.home .stats-grid::before { opacity: .12; }
+body.home .stat-num { font-size: clamp(2.5rem, 3.8vw, 3.4rem); }
+
+/* a touch more air between home sections (still compact) */
+body.home .home-section { padding-block: clamp(40px, 4.4vw, 64px); }
+
+@media (max-width: 640px) {
+  body.home .stats-strip { margin-top: -20px; }
+  body.home .stat-num { font-size: 2.35rem; }
+}

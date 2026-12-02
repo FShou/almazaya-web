@@ -2870,78 +2870,121 @@ body.home .global-partners .partner-card p { justify-self: end; padding-left: 12
 }
 
 /* ============================================================
-   HOME — Empat Pilar as number islands (merged with Sekilas)
+   HOME — Sekilas + Empat Pilar merged into one UT-style island
+   (UT ref: one rounded dark panel of big number / label / note
+    blocks, overlapping the photo above it)
    ============================================================ */
-body.home .pillar-islands {
+body.home .about-hero {
+  display: grid; grid-template-columns: 1fr 1.04fr;
+  gap: clamp(28px, 4.6vw, 64px); align-items: center;
+}
+body.home .about-copy h2 { margin-bottom: 14px; }
+body.home .about-copy { padding-bottom: 64px; }
+body.home .about-copy > p { color: var(--muted); max-width: 54ch; }
+body.home .about-copy .btn { margin-top: 22px; }
+body.home .about-photo {
+  margin: 0; overflow: hidden; border-radius: 20px;
+  aspect-ratio: 4 / 3; background: var(--gold-100);
+  box-shadow: 0 34px 64px -44px rgba(28, 23, 16, .55);
+}
+body.home .about-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+
+/* the island itself */
+body.home .island-panel {
+  position: relative; z-index: 2; isolation: isolate; overflow: hidden;
+  width: 100%;
+  margin: -40px auto 0;
+  padding: clamp(26px, 3vw, 38px) clamp(22px, 3.2vw, 44px) clamp(28px, 3vw, 40px);
+  background: var(--ink); color: #fff;
+  border-radius: 24px;
+  box-shadow: 0 46px 80px -48px rgba(28, 23, 16, .65);
+}
+body.home .island-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("../img/pattern.svg"); background-size: 300px;
+  opacity: .07;
+}
+body.home .island-panel::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(120% 150% at 88% 0%, rgba(201, 162, 39, .22), transparent 62%);
+}
+
+body.home .island-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: clamp(16px, 3vw, 40px);
+}
+body.home .island-kicker {
+  display: block; font-size: .66rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gold-300);
+}
+body.home .island-head h3 {
+  margin-top: 8px; font-size: clamp(1.3rem, 1.6vw, 1.6rem); color: #fff;
+}
+body.home .island-head h3 .tone { color: var(--gold-400); }
+body.home .island-head p {
+  max-width: 44ch; font-size: .84rem; line-height: 1.55;
+  color: rgba(255, 255, 255, .62); text-align: right;
+}
+
+body.home .island-grid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(20px, 2.6vw, 40px);
+  margin-top: 24px; padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
 }
-body.home .pillar-island {
-  display: flex; flex-direction: column;
-  padding: 20px 20px 0;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 20px 34px -30px rgba(28, 23, 16, .45);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+body.home .island-num {
+  display: block; font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2.1rem, 3vw, 2.7rem); line-height: .9;
+  letter-spacing: -.05em; color: var(--gold-400);
 }
-body.home .pillar-island:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-300);
-  box-shadow: 0 26px 42px -30px rgba(28, 23, 16, .42);
-}
-body.home .pi-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-body.home .pi-num {
-  font-family: var(--font-head); font-weight: 800;
-  font-size: clamp(2.3rem, 3.3vw, 3rem); line-height: .9;
-  letter-spacing: -.05em; color: var(--gold-500);
-}
-body.home .pi-tag {
+body.home .island-label {
+  display: block; margin-top: 10px;
   font-size: .6rem; font-weight: 700; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--muted);
+  text-transform: uppercase; color: var(--gold-200);
 }
-body.home .pillar-island h3 { font-size: 1.04rem; line-height: 1.3; margin: 14px 0 8px; }
-body.home .pillar-island p { font-size: .86rem; line-height: 1.55; color: var(--muted); flex: 1; }
-body.home .pi-photo {
-  margin: 18px -20px 0; overflow: hidden;
-  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
-  aspect-ratio: 16 / 10; background: var(--gold-100);
+body.home .island-item h4 {
+  margin-top: 6px; font-size: .98rem; line-height: 1.3; color: #fff;
 }
-body.home .pi-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-body.home .pillar-island:hover .pi-photo img { transform: scale(1.03); }
+body.home .island-item p {
+  margin-top: 8px; font-size: .82rem; line-height: 1.55;
+  color: rgba(255, 255, 255, .64);
+}
+body.home .island-item .connect { color: rgba(255, 255, 255, .92); }
 
-/* shorter photo now that the value list is gone */
-body.home .sekilas-media .ph-main { aspect-ratio: 4 / 3; }
-
-@media (max-width: 1000px) {
-  body.home .pillar-islands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  body.home .pillar-islands { grid-template-columns: 1fr; gap: 12px; }
-  body.home .pillar-island {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 96px;
-    grid-template-rows: auto auto 1fr;
-    column-gap: 14px;
-    padding: 16px;
+@media (max-width: 1080px) {
+  body.home .island-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px;
   }
-  body.home .pi-head { grid-column: 1; grid-row: 1; }
-  body.home .pillar-island h3 { grid-column: 1; grid-row: 2; margin: 10px 0 6px; font-size: 1rem; }
-  body.home .pillar-island p { grid-column: 1; grid-row: 3; font-size: .82rem; }
-  body.home .pi-photo {
-    grid-column: 2; grid-row: 1 / 4; align-self: start;
-    margin: 0; aspect-ratio: 1; border-radius: 10px;
+}
+@media (max-width: 980px) {
+  body.home .about-hero { grid-template-columns: 1fr; gap: 24px; }
+  body.home .about-copy { padding-bottom: 0; }
+  body.home .about-photo { aspect-ratio: 16 / 9; }
+  body.home .island-panel { width: 100%; margin-top: -32px; }
+  body.home .island-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  body.home .island-head p { text-align: left; max-width: 62ch; }
+}
+
+@media (max-width: 560px) {
+  body.home .about-photo { aspect-ratio: 16 / 10; border-radius: 14px; }
+  body.home .island-panel {
+    width: 100%; margin-top: -22px;
+    padding: 22px 20px 24px; border-radius: 18px;
   }
-  body.home .pi-num { font-size: 2rem; }
-  body.home .pi-tag { display: none; }
-}
-
-@media (max-width: 640px) {
-  body.home .pi-photo { align-self: center; }
-}
-
-/* the four former Sekilas values are now the labels on the pillar islands */
-body.home .pi-tag { color: var(--gold-700); }
-@media (max-width: 640px) {
-  body.home .pi-tag { display: inline; }
+  body.home .island-grid {
+    grid-template-columns: 1fr; gap: 0;
+    margin-top: 18px; padding-top: 0; border-top: 0;
+  }
+  body.home .island-item {
+    display: grid; grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 12px; padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+  body.home .island-item:first-child { border-top: 0; padding-top: 4px; }
+  body.home .island-num { grid-row: 1 / 4; font-size: 1.5rem; padding-top: 2px; }
+  body.home .island-label { margin-top: 0; }
+  body.home .island-item h4 { margin-top: 4px; font-size: .95rem; }
+  body.home .island-item p { margin-top: 5px; font-size: .8rem; }
 }

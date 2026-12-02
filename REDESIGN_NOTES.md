@@ -149,23 +149,27 @@ Phone height is **~9.1k** (was ~13.9k before compacting).
 Cache stamp: **`?v=112`**.
 
 
-### Merge: Sekilas values → pillar labels (v115)
+### Merge: Sekilas + Empat Pilar → one UT island (v117)
 
-The four value rows in Sekilas (Nilai Islam · Karakter · Akademik · Bahasa Inggris) were the same
-four ideas as the Empat Pilar chapters, one section apart. They are now the small labels on the four
-pillar islands:
+The reference is the UT home page: a single rounded dark panel under the hero holding the big
+numbers (`856,444 / Mahasiswa Aktif / Berdasarkan MR 2026 Ganjil…`) with label and note inside the
+same block. The first attempt (v115) missed both points — it kept two sections and made four white
+cards. Corrected:
 
-- `01` **Nilai Islam** → Fondasi yang Menuntun
-- `02` **Karakter** → Terbentuk dalam Keseharian
-- `03` **Akademik** → Membangun Budaya Belajar
-- `04` **Bahasa Inggris** → Berbicara ke Dunia
+- **One section.** `#sekilas` and `#pilar` are now a single `<section id="sekilas">`. `#pilar` is
+  kept as the id of the panel so the old anchor still lands. Nothing else on the page changed order.
+- **One island.** The four pillars are the four blocks *inside* one rounded ink panel that overlaps
+  the bottom of the classroom photo — big gold numeral, value label, pillar title, note. No photos
+  inside the panel; the four activity photos still live on `tentang.html`.
+- **Values merged, not duplicated.** The four Sekilas values are the labels on the four blocks:
+  `01 Nilai Islam` → Fondasi yang Menuntun, `02 Karakter` → Terbentuk dalam Keseharian,
+  `03 Akademik` → Membangun Budaya Belajar, `04 Bahasa Inggris` → Berbicara ke Dunia.
+  The old value list and the separate “Empat Pilar” heading are gone; the panel carries a small
+  “Empat Pilar Utama” header and the old intro line.
+- **Layout.** Desktop: copy left, classroom photo right, panel overlapping the photo bottom by 40px,
+  four columns inside. ≤980px: stack, panel 2×2. ≤560px: panel one column with number left of the
+  text. Button clears the panel on every width.
 
-Nothing is deleted: the values survive as the island labels, and the pillar descriptions carry the
-explanation. Sekilas is now a compact intro (heading, copy, CTA, one classroom photo).
-
-The pillars are also re-cut as UT-style number islands: oversized gold numeral, value label, title,
-description and a photo that sits flush to the bottom edge of the card. On phones each island turns
-horizontal (text left, 96px photo right) so four pillars cost ~900px instead of ~1,500px.
-
-Desktop section heights at 1440 (total **5670px**): sekilas 533 · pilar 652. Phone total **~8.8k**.
-Cache stamp: **`?v=115`**.
+Desktop section height at 1440: **856px** (was 533 + 652 = 1,185). Page total **5,341px** (was
+5,670). Phone: section **1,305px** (was 707 + 918 = 1,625), page total **8,467px** (was 8,786).
+Cache stamp: **`?v=118`**.

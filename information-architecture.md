@@ -372,14 +372,12 @@ Implemented on `redesign/gold-ut` without deleting any copy:
 | News destinations | home cards point at `berita.html#<slug>`; six stable post ids added to both news pages (`prestasi-onsa`, `prestasi-olimpiade`, `prestasi-olimpiade-juara`, `prestasi-debat`, `kegiatan-english-talent`, `kegiatan-market-day`) |
 | Home news metadata | real dates and category chips copied from `berita.html`; still **no** invented dates |
 | Hero CTA | slide 2 now also carries **Daftar Sekarang** (slide 1 already linked to PPDB, slide 3 is the PPDB slide), so the primary action is present on every slide |
-| Section rhythm | mist / plain alternation rebalanced for the new order (jenjang mist → sekilas plain → pilar cream → programs plain) |
+| Section rhythm | mist / plain alternation rebalanced for the new order (jenjang mist → sekilas plain, with its own ink island → programs mist) |
 
 Still open, needs your call:
 
-1. **Sekilas values duplicate Empat Pilar.** “Nilai Islam · Karakter · Akademik · Bahasa Inggris” now sits one
-   section above the four pillar chapters. The order makes it read as *summary → detail*, which is better than
-   before, but the copy is still repeated. Removing the four value rows (or folding them into the pillars) is a
-   content deletion and was deliberately not done.
+1. ~~**Sekilas values duplicate Empat Pilar.**~~ Resolved in v117: the two sections are one, and the four
+   values are the labels on the four pillar blocks inside the UT-style island.
 2. **Label drift** (Sekolah Kami / Program / Jenjang, Berita / Berita & Prestasi / Berita & Kegiatan,
    Galeri / Aktivitas Siswa) — Phase 5, per-page.
 3. **“Our Programs” heading on the Indonesian page** is original copy; changing it is a copy edit.
@@ -400,8 +398,7 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | Service rail | 4 flat links (PPDB, Jenjang, Akademik, WhatsApp) in normal flow |
 | Stats | 4 UT-style stacks: number → label → note |
 | Jenjang | one student photo + three level rows (MMI, SMP, SMA) |
-| Sekilas | heading + copy + CTA, one classroom photo (the four values moved onto the pillar islands) |
-| Pilar | split head + four number islands (01–04), each labelled with one of the former Sekilas values |
+| Sekilas + Pilar | one section: copy + CTA + classroom photo, then one rounded ink island holding the four pillars as big-number blocks (01–04, each labelled with one of the former Sekilas values). `#pilar` is the island’s id. |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
 | Overseas + mitra | map/chips left, partner rows right, same section |
 | Kabar + galeri | one 2-column band: news cards left, gallery grid right |

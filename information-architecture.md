@@ -400,8 +400,8 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | Service rail | 4 flat links (PPDB, Jenjang, Akademik, WhatsApp) in normal flow |
 | Stats | 4 UT-style stacks: number → label → note |
 | Jenjang | one student photo + three level rows (MMI, SMP, SMA) |
-| Sekilas | heading + copy + four values, one classroom photo |
-| Pilar | split head + four pillar cards, no image captions |
+| Sekilas | heading + copy + CTA, one classroom photo (the four values moved onto the pillar islands) |
+| Pilar | split head + four number islands (01–04), each labelled with one of the former Sekilas values |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
 | Overseas + mitra | map/chips left, partner rows right, same section |
 | Kabar + galeri | one 2-column band: news cards left, gallery grid right |

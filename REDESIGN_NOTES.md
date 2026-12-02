@@ -147,3 +147,25 @@ jenjang 623 · sekilas 605 · pilar 643 · programs 699 · overseas 667 · berit
 Phone height is **~9.1k** (was ~13.9k before compacting).
 
 Cache stamp: **`?v=112`**.
+
+
+### Merge: Sekilas values → pillar labels (v115)
+
+The four value rows in Sekilas (Nilai Islam · Karakter · Akademik · Bahasa Inggris) were the same
+four ideas as the Empat Pilar chapters, one section apart. They are now the small labels on the four
+pillar islands:
+
+- `01` **Nilai Islam** → Fondasi yang Menuntun
+- `02` **Karakter** → Terbentuk dalam Keseharian
+- `03` **Akademik** → Membangun Budaya Belajar
+- `04` **Bahasa Inggris** → Berbicara ke Dunia
+
+Nothing is deleted: the values survive as the island labels, and the pillar descriptions carry the
+explanation. Sekilas is now a compact intro (heading, copy, CTA, one classroom photo).
+
+The pillars are also re-cut as UT-style number islands: oversized gold numeral, value label, title,
+description and a photo that sits flush to the bottom edge of the card. On phones each island turns
+horizontal (text left, 96px photo right) so four pillars cost ~900px instead of ~1,500px.
+
+Desktop section heights at 1440 (total **5670px**): sekilas 533 · pilar 652. Phone total **~8.8k**.
+Cache stamp: **`?v=115`**.

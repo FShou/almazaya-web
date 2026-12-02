@@ -221,3 +221,21 @@ New home section between Programs and Overseas (`#fasilitas`, `bg-mist`):
 
 Desktop section height **580px** (total 5,306). Phone section **722px** (total 8,228).
 Cache stamp: **`?v=123`**.
+
+### v124 — Fasilitas carousel + fullscreen preview
+
+The four-card grid is replaced with a carousel so every facility can be seen from the home page:
+
+- Six slides: **Perpustakaan**, **Lab Komputer & IT**, **Lab Sains**, **Ruang Kelas**,
+  **Lapangan Indoor** (real hall photo), **Taman Sekolah** (pond and greenery). Each is a dark
+  photo card on the mist ground with a gold index chip, title and one-line note.
+- 3 cards per view on desktop, 2 at ≤1000px, 1 + peek at ≤640px. Header arrows, a `01 / 06`
+  counter and a gold progress bar track the position; the track itself is scroll-snap.
+- Clicking a card opens a fullscreen preview on an ink backdrop: photo left, title/note/counter
+  and a “Lihat halaman fasilitas” link right. Prev/next arrows, ← → keys, Esc, backdrop click
+  and a basic focus loop are wired up. Cards keep their `jenjang.html#fasilitas` href as a
+  no-JS fallback.
+- The screenshot set also corrected two labels from the old jenjang mapping: the pond photo is
+  now **Taman Sekolah** (not “Lapangan Indoor”), and the indoor court uses the hall event photo.
+
+Desktop section **681px** (total 5,407). Phone **632px** (total 8,138). Cache stamp: **`?v=124`**.

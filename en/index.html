@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=123">
+<link rel="stylesheet" href="../assets/css/style.css?v=124">
 </head>
 <body class="home">
 
@@ -368,48 +368,114 @@
   </div>
 </section>
 
-<section class="home-section bg-mist facilities-home" id="fasilitas">
+<section class="home-section bg-mist facilities-home" id="fasilitas" data-facilities>
   <div class="container">
-    <div class="split-head">
+    <div class="split-head facilities-head">
       <div>
         <span class="kicker">Facilities</span>
         <h2>Spaces That <span class="tone">Support</span> Learning</h2>
         <p>From the library to the laboratories, our facilities are used every day for study, worship, and hands-on practice.</p>
       </div>
-      <a class="head-link" href="jenjang.html#fasilitas">See all facilities <span aria-hidden="true">→</span></a>
+      <div class="facilities-tools">
+        <a class="head-link" href="jenjang.html#fasilitas">See all facilities <span aria-hidden="true">→</span></a>
+        <div class="facility-nav">
+          <button class="facility-navbtn" type="button" data-facrail-prev aria-label="Previous facility" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="facility-count" data-fac-count aria-hidden="true">01 / 06</span>
+          <button class="facility-navbtn" type="button" data-facrail-next aria-label="Next facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="facility-grid">
-      <a class="facility-card" href="jenjang.html#fasilitas">
-        <figure class="facility-photo"><img src="../assets/img/quran-academy-r0003011.jpg" alt="Bookshelves in the Al Mazaya library" loading="lazy"></figure>
+    <div class="facility-rail" role="region" aria-label="Facilities gallery">
+      <div class="facility-track" data-fac-track>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="0" aria-label="Library — References &amp; Islamic literature. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/quran-academy-r0003011.jpg" alt="Bookshelves in the Al Mazaya library" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">01</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
         <div class="facility-body">
           <h3>Library</h3>
           <p>References &amp; Islamic literature</p>
         </div>
       </a>
-      <a class="facility-card" href="jenjang.html#fasilitas">
-        <figure class="facility-photo"><img src="../assets/img/laboratory-r0003017.jpg" alt="Computers in the Al Mazaya IT lab" loading="lazy"></figure>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="1" aria-label="Computer &amp; IT Lab — Coding &amp; digital literacy. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/laboratory-r0003017.jpg" alt="Computers in the Al Mazaya IT lab" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">02</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
         <div class="facility-body">
           <h3>Computer &amp; IT Lab</h3>
           <p>Coding &amp; digital literacy</p>
         </div>
       </a>
-      <a class="facility-card" href="jenjang.html#fasilitas">
-        <figure class="facility-photo"><img src="../assets/img/laboratory-r0003095.jpg" alt="A microscope in the Al Mazaya science lab" loading="lazy"></figure>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="2" aria-label="Science Lab — Hands-on science. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/laboratory-r0003078.jpg" alt="Lab benches in the Al Mazaya science lab" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">03</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
         <div class="facility-body">
           <h3>Science Lab</h3>
           <p>Hands-on science</p>
         </div>
       </a>
-      <a class="facility-card" href="jenjang.html#fasilitas">
-        <figure class="facility-photo"><img src="../assets/img/classroom-r0003050.jpg" alt="An Al Mazaya classroom" loading="lazy"></figure>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="3" aria-label="Classroom — Everyday learning space. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/classroom-r0003050.jpg" alt="An Al Mazaya classroom" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">04</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
         <div class="facility-body">
           <h3>Classroom</h3>
           <p>Everyday learning space</p>
         </div>
       </a>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="4" aria-label="Indoor Court — Sports &amp; ceremonies. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/home-20221214074906-img-6966.jpg" alt="The Al Mazaya indoor hall during a school event" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">05</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
+        <div class="facility-body">
+          <h3>Indoor Court</h3>
+          <p>Sports &amp; ceremonies</p>
+        </div>
+      </a>
+      <a class="facility-slide" href="jenjang.html#fasilitas" data-fac-open="5" aria-label="School Garden — Green space on campus. Open preview">
+        <figure class="facility-photo">
+          <img src="../assets/img/hall-r0003030.jpg" alt="A pond and garden on the Al Mazaya grounds" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">06</span>
+          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        </figure>
+        <div class="facility-body">
+          <h3>School Garden</h3>
+          <p>Green space on campus</p>
+        </div>
+      </a>
+      </div>
     </div>
+    <div class="facility-progress" aria-hidden="true"><span data-fac-bar></span></div>
   </div>
 </section>
+
+<div class="facility-lightbox" data-fac-lightbox aria-hidden="true">
+  <div class="facility-lightbox-backdrop" data-fac-close></div>
+  <div class="facility-lightbox-panel" role="dialog" aria-modal="true" aria-label="Facility preview">
+    <button class="facility-lightbox-close" type="button" data-fac-close aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <figure class="facility-lightbox-photo">
+      <img data-fac-image alt="" decoding="async">
+      <button class="facility-lightbox-arrow prev" type="button" data-faclb-prev aria-label="Previous facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="facility-lightbox-arrow next" type="button" data-faclb-next aria-label="Next facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </figure>
+    <div class="facility-lightbox-body">
+      <span class="facility-lightbox-count" data-faclb-count>01 / 06</span>
+      <h3 data-fac-title></h3>
+      <p data-fac-note></p>
+      <a class="facility-lightbox-link" href="jenjang.html#fasilitas">See the facilities page <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
 
 <section class="home-section on-dark overseas" id="overseas">
   <div class="container">
@@ -932,7 +998,7 @@
     <div class="lang-toggle mobile-lang" aria-label="Language"><a href="../index.html" title="Bahasa Indonesia">ID</a><a class="active" href="index.html" title="English">EN</a></div>
   </div>
 </div>
-<script src="../assets/js/main.js?v=123"></script>
+<script src="../assets/js/main.js?v=124"></script>
 <script>
 function mcSwitch(scene,btn){
   var stage=document.getElementById('mc-stage'),peeks=document.querySelectorAll('.mc-peek');

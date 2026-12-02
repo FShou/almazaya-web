@@ -398,7 +398,7 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | Stats | one bright-gold rounded island tucked 28px under the hero: 4 stacks of number → label → note, larger numerals |
 | Sekilas + Pilar | one section: copy + CTA + classroom photo, then one rounded ink island holding the four pillars as big-number blocks (01–04, each labelled with one of the former Sekilas values). `#pilar` is the island’s id. |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
-| Facilities | four room cards (library, computer lab, science lab, classroom) with real photos, each linking to `jenjang.html#fasilitas` |
+| Facilities | six-slide photo carousel (library, computer lab, science lab, classroom, indoor court, garden) with prev/next, counter and progress; clicking any card opens a fullscreen preview with keyboard arrows, Esc and a link to `jenjang.html#fasilitas` |
 | Overseas + mitra | map/chips left, partner rows right, same section |
 | Kabar + galeri | one 2-column band: news cards left, gallery grid right |
 | Close + contact | one gold band: CTA left, contact card right |

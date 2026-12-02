@@ -203,3 +203,21 @@ Cache stamp: **`?v=120`**.
 
 Desktop total **4,726px** (hero 489 · stats 189 · sekilas+pilar 885 · programs 728 · overseas 696 ·
 berita 718 · close 366). Phone total **7,506px**. Cache stamp: **`?v=121`**.
+
+### v122–v123 — Fasilitas section
+
+New home section between Programs and Overseas (`#fasilitas`, `bg-mist`):
+
+- Split head: kicker “Fasilitas”, heading “Ruang yang Mendukung Belajar”, one line of copy,
+  and a “Lihat semua fasilitas →” link to `jenjang.html#fasilitas`.
+- Four photo cards, each linking to the facilities section on the jenjang page: **Perpustakaan**
+  (bookshelves), **Lab Komputer & IT** (PC room), **Lab Sains** (microscope), **Ruang Kelas**
+  (blue chairs). Photos are the ones that actually show the room — the older jenjang mapping had
+  several mismatched images (e.g. a fish pond as “indoor field”), so those were not reused.
+- Cards are white islands on the mist ground: 4:3 photo flush to the card edge, title + note,
+  hover lift and 1.04 photo zoom. 4 columns desktop, 2×2 ≤1000px, 2×2 with tighter padding ≤560px.
+- The class name collided with the existing `.facility-card` (which centres and pads), so the home
+  cards reset `padding: 0; text-align: left`.
+
+Desktop section height **580px** (total 5,306). Phone section **722px** (total 8,228).
+Cache stamp: **`?v=123`**.

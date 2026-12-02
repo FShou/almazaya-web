@@ -3055,3 +3055,54 @@ body.home .home-section { padding-block: clamp(40px, 4.4vw, 64px); }
   body.home .stats-strip { margin-top: -20px; }
   body.home .stat-num { font-size: 2.35rem; }
 }
+
+/* ============================================================
+   HOME — Fasilitas (four room cards, links to jenjang page)
+   ============================================================ */
+body.home .facility-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+body.home .facility-card {
+  display: flex; flex-direction: column;
+  padding: 0; text-align: left;
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 18px 32px -28px rgba(28, 23, 16, .35);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+body.home .facility-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-300);
+  box-shadow: 0 26px 42px -30px rgba(28, 23, 16, .4);
+}
+body.home .facility-photo {
+  margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--gold-100);
+}
+body.home .facility-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .35s ease;
+}
+body.home .facility-card:hover .facility-photo img { transform: scale(1.04); }
+body.home .facility-body { padding: 14px 16px 16px; }
+body.home .facility-body h3 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 1rem; line-height: 1.3;
+}
+body.home .facility-body h3::after {
+  content: "→"; font-weight: 700; color: var(--gold-600);
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+body.home .facility-card:hover .facility-body h3::after { opacity: 1; transform: none; }
+body.home .facility-body p { margin-top: 5px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  body.home .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body.home .facility-grid { gap: 10px; }
+  body.home .facility-body { padding: 11px 12px 13px; }
+  body.home .facility-body h3 { font-size: .9rem; }
+  body.home .facility-body p { font-size: .74rem; }
+}

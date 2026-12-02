@@ -103,7 +103,7 @@ is a *deeper* view of the first. On the ID page the second heading is English, w
 as a separate product.
 
 ### F3 — Decision order is inverted
-The home order is: hero → tasks → stats → Sekilas → Jenjang → Programs → Pilar → Overseas → Mitra →
+The home order is: hero → stats → Sekilas + Pilar → Programs → Overseas → Mitra →
 News/Gallery → CTA → Contact. The parent's decision (which level) is fifth; the proof that supports
 it (pillars, overseas) comes after two long narrative blocks.
 
@@ -367,12 +367,12 @@ Implemented on `redesign/gold-ut` without deleting any copy:
 
 | Change | Detail |
 | --- | --- |
-| Reorder | hero → quick → stats → **jenjang** → sekilas → pilar → programs → overseas → mitra → berita → galeri → CTA → contact |
+| Reorder | hero → stats → **sekilas + pilar** → programs → overseas → mitra → berita → galeri → CTA → contact |
 | News / gallery split | `#berita` (plain) and `#galeri` (cream) are separate sections; the old `#kabar` wrapper is gone |
 | News destinations | home cards point at `berita.html#<slug>`; six stable post ids added to both news pages (`prestasi-onsa`, `prestasi-olimpiade`, `prestasi-olimpiade-juara`, `prestasi-debat`, `kegiatan-english-talent`, `kegiatan-market-day`) |
 | Home news metadata | real dates and category chips copied from `berita.html`; still **no** invented dates |
 | Hero CTA | slide 2 now also carries **Daftar Sekarang** (slide 1 already linked to PPDB, slide 3 is the PPDB slide), so the primary action is present on every slide |
-| Section rhythm | mist / plain alternation rebalanced for the new order (jenjang mist → sekilas plain, with its own ink island → programs mist) |
+| Section rhythm | hero cream → bright-gold stats island → sekilas plain with its ink island → programs mist → overseas ink |
 
 Still open, needs your call:
 
@@ -395,9 +395,7 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | --- | --- |
 | Top | utility bar → sticky header with two UT-style mega panels (Tentang, Sekolah Kami) |
 | Hero | one photo, headline, two CTAs, four benefit chips; no overlay badge |
-| Service rail | 4 flat links (PPDB, Jenjang, Akademik, WhatsApp) in normal flow |
-| Stats | 4 UT-style stacks: number → label → note |
-| Jenjang | one student photo + three level rows (MMI, SMP, SMA) |
+| Stats | one bright-gold rounded island directly under the hero: 4 stacks of number → label → note |
 | Sekilas + Pilar | one section: copy + CTA + classroom photo, then one rounded ink island holding the four pillars as big-number blocks (01–04, each labelled with one of the former Sekilas values). `#pilar` is the island’s id. |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
 | Overseas + mitra | map/chips left, partner rows right, same section |

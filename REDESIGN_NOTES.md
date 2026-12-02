@@ -173,3 +173,21 @@ cards. Corrected:
 Desktop section height at 1440: **856px** (was 533 + 652 = 1,185). Page total **5,341px** (was
 5,670). Phone: section **1,305px** (was 707 + 918 = 1,625), page total **8,467px** (was 8,786).
 Cache stamp: **`?v=118`**.
+
+### v119–v120 — gold stat island, service rail + jenjang removed
+
+Two follow-ups on the UT direction:
+
+- **Stats are now a bright-gold island.** Same number → label → note language as the Sekilas panel,
+  but a light gold ground (`gold-200 → gold-300`, white lattice at .16), ink numerals, gold-900
+  labels, 24px radius, soft shadow. It sits inside the container instead of running full-bleed.
+- **The Program Jenjang section is gone.** The three level rows, the section head and its photo were
+  removed from both homes; `jenjang.html` and the “Sekolah Kami” mega panel still carry the three
+  levels. The gold island already states `3 / Jenjang Pendidikan / MMI · SMP · SMA`.
+- **The service rail is gone too.** The PPDB / Jenjang / Akademik / WhatsApp tiles were removed, so
+  the gold island sits directly under the hero. PPDB stays in the hero and utility bar; contact
+  stays in the footer and the closing band.
+
+Desktop height at 1440 is now **4,669px** (was 5,341): stats 201 · sekilas+pilar 856 · programs 699
+· overseas 667 · berita 689 · close 366. Phone total **7,476px** (was 8,467), stats island 243.
+Cache stamp: **`?v=120`**.

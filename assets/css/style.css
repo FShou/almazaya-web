@@ -2988,3 +2988,37 @@ body.home .island-item .connect { color: rgba(255, 255, 255, .92); }
   body.home .island-item h4 { margin-top: 4px; font-size: .95rem; }
   body.home .island-item p { margin-top: 5px; font-size: .8rem; }
 }
+
+/* ============================================================
+   HOME — stat band as a bright-gold island
+   (same number / label / note language as the Sekilas island,
+    light gold ground instead of ink)
+   ============================================================ */
+body.home .stats-strip { background: none; padding-block: 14px 4px; }
+body.home .stats-strip::before { display: none; }
+body.home .stats-grid {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(22px, 2.6vw, 34px) clamp(22px, 3.4vw, 44px);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 170% at 10% 0%, rgba(255, 255, 255, .55), transparent 56%),
+    linear-gradient(135deg, var(--gold-200) 0%, var(--gold-300) 58%, var(--gold-200) 100%);
+  box-shadow: 0 30px 60px -44px rgba(94, 74, 12, .6);
+}
+body.home .stats-grid::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("../img/pattern.svg"); background-size: 240px;
+  opacity: .16;
+}
+body.home .stats-grid .stat { border-left-color: rgba(28, 23, 16, .15); }
+body.home .stat-num { color: var(--ink); }
+body.home .stat-label { color: var(--gold-900); }
+body.home .stat-note { color: var(--gold-800); }
+
+@media (max-width: 640px) {
+  body.home .stats-strip { padding-block: 12px 0; }
+  body.home .stats-grid { padding: 22px 20px; border-radius: 18px; }
+}
+
+/* the service rail is gone: the gold island now sits directly under the hero */
+body.home .stats-strip { padding-block: clamp(18px, 2.6vw, 30px) 4px; }

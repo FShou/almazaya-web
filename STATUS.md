@@ -160,13 +160,14 @@
 - Entire crawling toolchain/leftovers from `/tmp/opencode` (501MB: crawlers, cookies sqlite, captured html/png, logs, ff profiles, venv) consolidated to `/home/tiny/crawler-archive/opencode-tmp/` — one archive folder outside the repo
 - **Committed & pushed**: `c5ba57b` → origin/main (57 files, +458/−377)
 
-## IA revision (v125–v126, Dec 2026)
+## IA revision (v125–v127, Dec 2026)
 
 - Nav reduced to six items and aligned: **Beranda · Tentang · Sekolah Kami · Fasilitas · Berita & Aktivitas · PPDB** (EN mirrored). About/School mega panels kept; Facilities moved to top level.
 - `akademik.html` → `fasilitas.html` (eight-room explorer + supporting chips). `galeri.html` merged into `berita.html#aktivitas`; both old URLs are `noindex` redirects.
 - Home facilities carousel repointed to `fasilitas.html`, with the pond labelled Taman Sekolah and the indoor-court slide replaced by Musala.
 - `jenjang.html#sd` added for the planned 2027 elementary level, plus an **SD / Elementary** item in the School mega menu (marked planned). No open-enrolment claims.
-- News/Activities list group dividers removed; cache `?v=126`; 13 content pages + 4 redirects checked for links, anchors, parity and tag balance.
+- News/Activities list group dividers removed; cache `?v=127`; 13 content pages + 4 redirects checked for links, anchors, parity and tag balance.
+- News page rebuilt as a compact lead + two briefs + three-card grid (1,276px list at 1440, down from ~2,600px), and the activity bento normalised to a 4×3 mosaic; total page 7,001→3,642px at 1440 and 8,883→6,185px at 390.
 
 ## Next Steps (in order)
 

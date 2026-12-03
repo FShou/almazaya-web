@@ -274,3 +274,19 @@ The nav now matches the merged/renamed pages instead of describing seven separat
   “Kegiatan / Activities & Daya Kreasi”) are gone, so the merged page reads as one stream.
 - On phones the facilities page shows its eight room thumbnails in two columns instead of one tall column.
 - Home order: the facilities band moved from between Programs and Overseas to immediately before `#berita`, so it now leads straight into News & Activities. Cache: **`?v=126`**. Rechecked 13 content pages + 4 redirects; 1440/390 renders reviewed.
+
+
+### v127 — Compact news index + tidy activity mosaic
+
+The news page read as a wall of oversized cards: a 2×2 feature, a half-width card with an empty
+neighbour, then two full-width posts with near-full-bleed photos. The list is now one compact
+hierarchy:
+
+- **Lead story** with the photo beside the text (~330px tall), two **briefs** with 148px thumbnails
+  stacked in the right rail, then a **three-card grid** for the remaining posts.
+- Titles clamp at two lines (three on the lead) and excerpts at two/three lines. Height at 1440 drops
+  from ~7,001px to **3,642px**; at 390 from ~8,883px to **6,185px**.
+- The `#aktivitas` bento now fills a clean 4×3 mosaic (2×2 feature + eight squares) with no gaps, and
+  phones get a two-column mosaic with one wide feature.
+- Cache: **`?v=127`**. Rechecked 13 content pages + 4 redirects; rendered at 1440, 1024 and 390 in
+  both languages.

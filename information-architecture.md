@@ -461,7 +461,20 @@ EN: Home · About · Our School · Facilities · News & Activities · Admission.
   taxonomy instead, so the merged list reads as one stream.
 - The filter chips remain visual placeholders (no filtering JS yet); WordPress will replace the post loop.
 
-### 15.6 Planned SD level (v126)
+### 15.6 News index layout (v127)
+
+The six posts use one consistent, compact hierarchy instead of the old 2×2 feature plus full-width rows:
+
+- **Lead story** (`news-lead`): image and text side by side, ~330px tall at desktop.
+- **Two briefs** (`news-brief`): 148px thumbnail beside the text, stacked in the right rail.
+- **Three-card grid** (`news-grid`): equal 16:10 cards for the remaining posts.
+- Titles clamp at two lines and excerpts at two/three lines, so the six-item list stays ~1,276px tall
+  at 1440 (was over 2,600px). At ≤1080 the layout becomes one column, briefs go two-up, and the last
+  grid card widens; at ≤680 everything stacks and briefs keep their small thumbnails.
+- The `#aktivitas` bento is normalised to a clean 4×3 mosaic (2×2 feature + eight square photos), so
+  there are no leftover holes; phones use a two-column mosaic with one wide feature.
+
+### 15.7 Planned SD level (v126)
 
 `ABOUT_US.md` records SD Al Mazaya as planned for **2027**, so it is added to the “Sekolah Kami”
 mega menu and as `jenjang.html#sd` without implying that it is already open:
@@ -472,7 +485,7 @@ mega menu and as `jenjang.html#sd` without implying that it is already open:
   `tentang.html#sejarah` (where the same 2027 plan appears in the timeline).
 - No new dates, enrolment claims or curriculum specifics were invented.
 
-### 15.7 Links and cache
+### 15.8 Links and cache
 
 All internal links point at `fasilitas.html` or `berita.html#aktivitas`. No page links to
-`jenjang.html#fasilitas` any more. CSS/JS cache stamp is **`?v=126`** on every content page.
+`jenjang.html#fasilitas` any more. CSS/JS cache stamp is **`?v=127`** on every content page.

@@ -49,7 +49,11 @@
 | Ekskul | 14 kegiatan (T3Q, Super Camp, Robotik, Panahan, Overseas 6 negara, dll) | ⬜ |
 | Fasilitas | 8 fasilitas + 7 chip — **pindahan dari About, belum di doc** | ⬜ |
 
-## 4. Akademik (`akademik.html`)
+## 4. Fasilitas (`fasilitas.html`) — formerly Akademik
+
+> The old Academics page is retired (redirects to `fasilitas.html`). Its pillars now live on
+> `tentang.html#pilar`, program levels on `jenjang.html`, and the virtual-class links in the footer.
+> The table below is kept as the historical fact-check list for that retired page.
 
 | Section | Isi utama | Status |
 |---|---|---|
@@ -63,10 +67,10 @@
 | Section | Isi utama | Status |
 |---|---|---|
 | Prestasi | ONSA medali emas (Windy Zhafira) · Etanider juara 1 (Sylla Almira) · medali emas English + perak (Rahma/Alia) | ⬜ ⚠️ |
-| Kegiatan | English Talent Show, Market Day, dll (divider) | ⬜ |
+| Kegiatan | English Talent Show, Market Day, dll | ⬜ |
 | (semua) | tanggal & kategori | ⬜ |
 
-## 6. Galeri / Aktivitas (`galeri.html`)
+## 6. Galeri / Aktivitas (`berita.html#aktivitas`) — merged
 
 | Section | Isi utama | Status |
 |---|---|---|

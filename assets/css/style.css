@@ -3256,3 +3256,46 @@ body.home .facility-progress span {
   .facility-lightbox-arrow.prev { left: 8px; }
   .facility-lightbox-arrow.next { right: 8px; }
 }
+
+/* Facilities page: keep the 8 room thumbnails scannable on phones */
+@media (max-width: 560px) {
+  #fasilitas .modclass-more { grid-template-columns: repeat(2, 1fr); gap: .85rem; }
+  #fasilitas .mc-peek span { font-size: .8rem; margin-top: .4rem; }
+}
+
+/* Planned SD level (jenjang page) */
+.sd-teaser {
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: 1.6rem; padding: 1rem 1.2rem;
+  border: 1px solid var(--gold-300); border-radius: var(--radius);
+  background: var(--paper); color: var(--text); text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.sd-teaser:hover { border-color: var(--gold-500); box-shadow: var(--shadow); transform: translateY(-2px); }
+.sd-teaser-text { flex: 1; font-size: .95rem; }
+.sd-teaser-text strong { color: var(--ink); }
+.sd-teaser-arrow { color: var(--gold-700); font-weight: 700; }
+.sd-plan {
+  display: grid; grid-template-columns: 1.4fr .6fr; gap: 2.6rem; align-items: center;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.sd-plan h2 { margin: .55rem 0 0; }
+.sd-plan p { margin-top: .9rem; }
+.sd-plan-year { text-align: center; border-left: 1px solid var(--line); padding-left: 2rem; }
+.sd-year {
+  display: block; font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(3rem, 7vw, 5rem); line-height: 1; letter-spacing: -.04em;
+  color: var(--gold-700);
+}
+.sd-year-label {
+  display: block; margin-top: .55rem; font-size: .76rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+@media (max-width: 760px) {
+  .sd-teaser { align-items: flex-start; }
+  .sd-plan { grid-template-columns: 1fr; gap: 1.6rem; }
+  .sd-plan-year { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1.5rem; }
+}

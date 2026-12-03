@@ -239,3 +239,38 @@ The four-card grid is replaced with a carousel so every facility can be seen fro
   now **Taman Sekolah** (not “Lapangan Indoor”), and the indoor court uses the hall event photo.
 
 Desktop section **681px** (total 5,407). Phone **632px** (total 8,138). Cache stamp: **`?v=124`**.
+
+### v125 — News & Activities merge + Facilities page (IA revision)
+
+The nav now matches the merged/renamed pages instead of describing seven separate destinations.
+
+- **Nav (ID/EN, desktop + mobile + footer):** Beranda · Tentang · Sekolah Kami · Fasilitas ·
+  Berita & Aktivitas · PPDB / Home · About · Our School · Facilities · News & Activities · Admission.
+  The duplicated “Fasilitas” entry inside the School mega was removed; About still has five anchors.
+- **`galeri.html` merged into `berita.html`:** the news list keeps its posts, then `#aktivitas` adds the
+  nine-photo bento and the YouTube link, with the filter chips carrying the taxonomy.
+- **`akademik.html` repurposed as `fasilitas.html`:** an eight-room explorer (Ruang Kelas, Lab Komputer
+  & IT, Lab IPA, Lab Biologi, Perpustakaan, English Zone, Taman Sekolah, Musala) plus supporting
+  facility chips. The first room is selected by default so the stage and panel match.
+- **Photo/label corrections:** the pond is Taman Sekolah, and the old “Lapangan Indoor” slide was
+  replaced by Musala (`quran-academy-r0002997`); no unrelated event photo is used as a room.
+- **Home carousel:** six slides now end with Musala before Taman Sekolah; links repointed from
+  `jenjang.html#fasilitas` to `fasilitas.html`.
+- **Old URLs:** `akademik.html` and `galeri.html` (ID + EN) are `noindex` meta-refresh stubs to the new
+  destinations, so bookmarks do not 404.
+- Cache: **`?v=125`**. Checked 13 content pages + 4 redirects: no broken files, anchors, duplicate ids
+  or tag imbalance; ID/EN nav link sets match.
+
+### v126 — Planned SD in “Sekolah Kami” + list cleanup
+
+- **SD added to the School mega:** MMI Preschool · **SD (Direncanakan 2027 / Planned 2027)** · SMP · SMA.
+  The sublabel makes clear it is planned, matching the 2027 entry in `tentang.html#sejarah`.
+- **`jenjang.html#sd`:** a new panel between MMI and SMP. It states the 2027 plan in one sentence,
+  lists three non-numeric points (continues MMI, bridges to SMP, planned for 2027), and links to the
+  timeline. A compact teaser sits under the three running-level cards.
+- The overview copy now says three levels are running and SD follows in 2027; no enrolment or
+  curriculum specifics were invented.
+- **News list cleanup:** the two `posts-group-head` dividers (“Prestasi / Student Achievements” and
+  “Kegiatan / Activities & Daya Kreasi”) are gone, so the merged page reads as one stream.
+- On phones the facilities page shows its eight room thumbnails in two columns instead of one tall column.
+- Home order: the facilities band moved from between Programs and Overseas to immediately before `#berita`, so it now leads straight into News & Activities. Cache: **`?v=126`**. Rechecked 13 content pages + 4 redirects; 1440/390 renders reviewed.

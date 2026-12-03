@@ -367,7 +367,7 @@ Implemented on `redesign/gold-ut` without deleting any copy:
 
 | Change | Detail |
 | --- | --- |
-| Reorder | hero → stats → **sekilas + pilar** → programs → fasilitas → overseas → mitra → berita → galeri → CTA → contact |
+| Reorder | hero → stats → **sekilas + pilar** → programs → overseas + mitra → **fasilitas → berita (+ galeri)** → CTA → contact |
 | News / gallery split | `#berita` (plain) and `#galeri` (cream) are separate sections; the old `#kabar` wrapper is gone |
 | News destinations | home cards point at `berita.html#<slug>`; six stable post ids added to both news pages (`prestasi-onsa`, `prestasi-olimpiade`, `prestasi-olimpiade-juara`, `prestasi-debat`, `kegiatan-english-talent`, `kegiatan-market-day`) |
 | Home news metadata | real dates and category chips copied from `berita.html`; still **no** invented dates |
@@ -398,9 +398,81 @@ The home order is unchanged in meaning, but the bottom two bands and the top chr
 | Stats | one bright-gold rounded island tucked 28px under the hero: 4 stacks of number → label → note, larger numerals |
 | Sekilas + Pilar | one section: copy + CTA + classroom photo, then one rounded ink island holding the four pillars as big-number blocks (01–04, each labelled with one of the former Sekilas values). `#pilar` is the island’s id. |
 | Programs | stage + panel, then a scrollable chip rail of 15 programs |
-| Facilities | six-slide photo carousel (library, computer lab, science lab, classroom, indoor court, garden) with prev/next, counter and progress; clicking any card opens a fullscreen preview with keyboard arrows, Esc and a link to `jenjang.html#fasilitas` |
+| Facilities | six-slide photo carousel (library, computer lab, science lab, classroom, musala, garden) with prev/next, counter and progress; clicking any card opens a fullscreen preview with keyboard arrows, Esc and a link to `fasilitas.html` |
 | Overseas + mitra | map/chips left, partner rows right, same section |
 | Kabar + galeri | one 2-column band: news cards left, gallery grid right |
 | Close + contact | one gold band: CTA left, contact card right |
 
 Verified at 1440/1024/390: no overflow, no broken anchors, ID/EN keep the same block structure.
+
+---
+
+## 15. Implemented revision — v125 (3 December 2026)
+
+This revision supersedes §4, §6 and §8 where they list pages or primary nav. It was implemented on
+`redesign/gold-ut`; the older audit text is kept as history.
+
+### 15.1 Page set
+
+| Page | Role |
+| --- | --- |
+| `index.html` | Home (decision → proof → action) |
+| `tentang.html` | About hub: Sekilas, Sejarah, Visi-Misi, Pilar, Nilai |
+| `jenjang.html` | School hub: MMI, SD (planned 2027), SMP, SMA (+ facilities summary) |
+| `fasilitas.html` | **Facilities** explorer, new role for the former Academics page |
+| `berita.html` | **News & Activities** merged index: posts + `#aktivitas` photo gallery |
+| `ppdb.html` | Admission |
+| `style-guide.html` | Internal, unlinked |
+| `en/…` | Mirrors of the six marketing pages, same filenames and anchors |
+
+`akademik.html` and `galeri.html` (ID + EN) remain only as `noindex` meta-refresh stubs to
+`fasilitas.html` and `berita.html#aktivitas`, so old links keep working. The old academic content
+(Empat Pilar, Kelas Modern, Program Akademik, Kurikulum) is retired with that page; the pillars remain
+on `tentang.html#pilar` and the home, while program levels remain on `jenjang.html`.
+
+### 15.2 Navigation
+
+**Primary (6):** Beranda · Tentang · Sekolah Kami · Fasilitas · Berita & Aktivitas · PPDB.
+EN: Home · About · Our School · Facilities · News & Activities · Admission.
+
+- `Tentang` mega: Sekilas, Sejarah, Visi & Misi, Empat Pilar, Nilai & Budaya.
+- `Sekolah Kami` mega: MMI Preschool, SD (planned 2027), SMP, SMA. Facilities is no longer duplicated
+  inside this panel because it is now a top-level item. The SD entry is labelled as planned, not open.
+- Mobile menu and footer quick links mirror the same six items on every page.
+- Each page marks exactly one current item; `tentang` and `jenjang` mark their mega parent.
+
+### 15.3 Facilities
+
+- `fasilitas.html#fasilitas` is an eight-room explorer: Ruang Kelas, Lab Komputer & IT, Lab IPA,
+  Lab Biologi, Perpustakaan, English Zone, Taman Sekolah, Musala. Each room has a photo, a short
+  description and three practical notes. `#dukungan` lists the supporting facilities (English Zone,
+  integrated science labs, futsal/basketball courts, internet/WiFi, air-conditioned classrooms,
+  virtual class).
+- The home `#fasilitas` band now sits immediately before `#berita`, and is a six-slide carousel: Perpustakaan, Lab Komputer & IT, Lab Sains,
+  Ruang Kelas, Musala, Taman Sekolah. Clicking a slide opens the fullscreen preview; its fallback and
+  “Lihat semua fasilitas” links point to `fasilitas.html`.
+- Two mismatched legacy photos were corrected: the pond is labelled **Taman Sekolah**, and the indoor
+  court was replaced by the verified **Musala** photo instead of reusing an unrelated event shot.
+
+### 15.5 News & Activities layout
+
+- The two old `posts-group-head` dividers (“Kehidupan Siswa · Prestasi / Student Achievements” and
+  “Kehidupan Siswa · Kegiatan / Activities & Daya Kreasi”) are removed; the filter chips carry the
+  taxonomy instead, so the merged list reads as one stream.
+- The filter chips remain visual placeholders (no filtering JS yet); WordPress will replace the post loop.
+
+### 15.6 Planned SD level (v126)
+
+`ABOUT_US.md` records SD Al Mazaya as planned for **2027**, so it is added to the “Sekolah Kami”
+mega menu and as `jenjang.html#sd` without implying that it is already open:
+
+- Nav label: **SD** / **Elementary**, with the sublabel **Direncanakan 2027** / **Planned 2027**.
+- The levels page keeps its three running-level cards, then adds a compact SD teaser and a dedicated
+  `#sd` panel with the 2027 target, a short plan statement, three non-numeric points, and a link to
+  `tentang.html#sejarah` (where the same 2027 plan appears in the timeline).
+- No new dates, enrolment claims or curriculum specifics were invented.
+
+### 15.7 Links and cache
+
+All internal links point at `fasilitas.html` or `berita.html#aktivitas`. No page links to
+`jenjang.html#fasilitas` any more. CSS/JS cache stamp is **`?v=126`** on every content page.

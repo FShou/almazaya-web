@@ -11,3 +11,9 @@ node_modules/
 
 # Vendor docs (keep content in ABOUT_US.md only)
 *.docx
+
+# Local WordPress preview
+wordpress/.preview/
+
+# Theme build output (python3 wordpress/package.py)
+wordpress/almazaya.zip

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "almazaya/site-part",
+  "title": "Al Mazaya chrome",
+  "category": "theme",
+  "icon": "layout",
+  "description": "Header or footer from the approved design.",
+  "textdomain": "almazaya",
+  "attributes": {
+    "part": { "type": "string", "default": "header" }
+  },
+  "supports": { "html": false, "multiple": false, "reusable": false, "inserter": false },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

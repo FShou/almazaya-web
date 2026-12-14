@@ -1,0 +1,98 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": false,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1400px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "gold-50", "color": "#FBF7E8", "name": "Gold 50" },
+        { "slug": "gold-100", "color": "#F5EBC4", "name": "Gold 100" },
+        { "slug": "gold-200", "color": "#EEDC9C", "name": "Gold 200" },
+        { "slug": "gold-300", "color": "#E8CE7A", "name": "Gold 300" },
+        { "slug": "gold-400", "color": "#D9B84A", "name": "Gold 400" },
+        { "slug": "gold-500", "color": "#C9A227", "name": "Brand gold" },
+        { "slug": "gold-600", "color": "#A8861A", "name": "Gold 600" },
+        { "slug": "gold-700", "color": "#876A12", "name": "Gold text" },
+        { "slug": "gold-800", "color": "#5E4A0C", "name": "Gold 800" },
+        { "slug": "gold-900", "color": "#3A2D06", "name": "Gold 900" },
+        { "slug": "ink", "color": "#1C1710", "name": "Ink" },
+        { "slug": "ink-soft", "color": "#2A2318", "name": "Ink soft" },
+        { "slug": "text", "color": "#3D3526", "name": "Body text" },
+        { "slug": "muted", "color": "#6B6350", "name": "Muted text" },
+        { "slug": "line", "color": "#E7DFC8", "name": "Line" },
+        { "slug": "cream", "color": "#FAF7EF", "name": "Cream" },
+        { "slug": "sand", "color": "#F2ECDC", "name": "Sand" },
+        { "slug": "paper", "color": "#FFFFFF", "name": "Paper" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "heading",
+          "name": "Plus Jakarta Sans",
+          "fontFamily": "\"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        {
+          "slug": "body",
+          "name": "Inter",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        {
+          "slug": "arabic",
+          "name": "Amiri",
+          "fontFamily": "Amiri, \"Noto Naskh Arabic\", serif"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.875rem" },
+        { "slug": "body", "name": "Body", "size": "1rem" },
+        { "slug": "lead", "name": "Lead", "size": "clamp(1.05rem, 0.5vw + 1rem, 1.25rem)" },
+        { "slug": "h4", "name": "Heading 4", "size": "1.125rem" },
+        { "slug": "h3", "name": "Heading 3", "size": "clamp(1.2rem, 0.8vw + 1rem, 1.5rem)" },
+        { "slug": "h2", "name": "Heading 2", "size": "clamp(1.6rem, 2vw + 1rem, 2.25rem)" },
+        { "slug": "h1", "name": "Heading 1", "size": "clamp(2rem, 3.2vw + 1rem, 3rem)" },
+        { "slug": "display", "name": "Display", "size": "clamp(2.5rem, 5vw + 1rem, 4.25rem)" }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "rem", "em", "%", "vw" ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--paper)",
+      "text": "var(--wp--preset--color--text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)",
+      "fontSize": "var(--wp--preset--font-size--body)",
+      "lineHeight": "1.7"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--heading)",
+          "fontWeight": "700",
+          "lineHeight": "1.22"
+        }
+      },
+      "button": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--heading)",
+          "fontWeight": "700"
+        },
+        "border": {
+          "radius": "8px"
+        }
+      }
+    }
+  }
+}

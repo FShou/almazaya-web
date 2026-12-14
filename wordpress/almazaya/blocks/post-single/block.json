@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "almazaya/post-single",
+  "title": "Al Mazaya article",
+  "category": "theme",
+  "icon": "media-document",
+  "description": "Article header, featured image, body and back link.",
+  "textdomain": "almazaya",
+  "supports": { "html": false, "multiple": false, "reusable": false, "inserter": false },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

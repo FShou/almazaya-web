@@ -1,0 +1,157 @@
+# Al Mazaya — WordPress theme
+
+Block-theme port of the approved static site. The design and copy are the ones
+already signed off on `redesign/gold-ut`; the theme wraps them in WordPress
+templates, real news posts, and a one-click content importer.
+
+```
+wordpress/
+├─ almazaya/              the theme (this is what gets uploaded)
+├─ tools/                 local-preview helpers (not shipped in the zip)
+├─ build-theme.py         regenerate theme content from the static pages
+├─ package.py             build wordpress/almazaya.zip
+└─ README.md
+```
+
+## Requirements
+
+- **PHP 7.4 or newer** — the theme uses no PHP 8 syntax (`Requires PHP: 7.4`).
+  It was linted with PHP 7.4.33 and previewed on PHP 7.4.
+- WordPress 6.1+ (6.4+ recommended).
+- MySQL/MariaDB (what WordPress normally uses). The theme adds no schema of
+  its own — just pages, menus, options and post meta — so it runs on the
+  existing site database as-is.
+- No plugins required. Polylang is optional.
+
+## Local preview (MySQL, like production)
+
+```bash
+./run.sh                 # MySQL, http://127.0.0.1:8080
+./run.sh --sqlite        # SQLite fallback, no MySQL server needed
+./run.sh --port 8081
+./run.sh --reset         # drop/rebuild the preview database
+./run.sh --fresh         # delete wordpress/.preview and start over
+./run.sh --static        # preview the original static HTML instead
+PHP_BIN=/usr/bin/php7.4 ./run.sh
+```
+
+The preview uses **MySQL by default** because the production server does. The
+first run downloads WordPress, creates the `almazaya_preview` database, installs
+the theme, and imports all ID/EN pages plus the sample news posts. Later runs
+reuse the database and only sync the theme files.
+
+MySQL defaults: `root@127.0.0.1:3306`, empty password. Override them:
+
+```bash
+DB_USER=wordpress DB_PASSWORD=secret DB_NAME=almazaya_preview ./run.sh
+DB_HOST=127.0.0.1 DB_PORT=3306 ./run.sh   # e.g. a local MariaDB on another port
+```
+
+The preview was verified end to end against MariaDB 11.8 (the same engine
+family as the production MySQL). WordPress core also runs on MySQL 5.7+/8.x
+and MariaDB 10.4+.
+
+The MySQL user needs `CREATE DATABASE` privileges for the preview database.
+PHP needs the `mysqli` extension:
+
+```bash
+sudo apt install php7.4-mysql php7.4-mbstring php7.4-curl php7.4-xml php7.4-zip
+```
+
+Admin: <http://127.0.0.1:8080/wp-admin/> — `admin` / `adminpass123`.
+
+If MySQL is not available, use `--sqlite`:
+
+```bash
+./run.sh --sqlite
+sudo apt install php7.4-sqlite3   # if pdo_sqlite/sqlite3 is missing
+```
+
+## Build the upload package
+
+```bash
+python3 wordpress/build-theme.py   # only after static pages change
+python3 wordpress/package.py       # writes wordpress/almazaya.zip
+```
+
+`almazaya.zip` contains the `almazaya/` folder at the archive root, which is
+what **Appearance → Themes → Add New → Upload Theme** expects. The zip is a
+build artifact and is git-ignored; run `package.py` after every change.
+
+## Deploy
+
+1. Back up the database and keep the current theme installed.
+2. **Appearance → Themes → Add New → Upload Theme** → `almazaya.zip` → Install.
+3. Activate **Al Mazaya**. The old theme stays installed for instant rollback.
+4. **Appearance → Al Mazaya Setup** → **Impor sekarang**.
+   This creates the six Indonesian pages, six English pages, categories and menus,
+   and sets the Indonesian home page as the front page.
+   - On an existing site, pages that already use the same slug are reused, not
+     duplicated as `-2`.
+   - Tick **Timpa konten halaman** the first time so the approved design replaces
+     the old page bodies.
+   - Leave **Buat 12 berita contoh** unticked on production. Existing news posts
+     are never modified and stay in the Berita listing.
+   - If demo posts were imported by mistake, use **Hapus berita contoh** on the
+     same screen. It deletes only posts created by the importer.
+5. Check **Settings → Permalinks** is `Post name` (the importer sets it).
+6. Open the site, test the language switcher, the Berita filters, one article,
+   and the PPDB links.
+
+### URL map
+
+| Indonesian | English |
+| --- | --- |
+| `/` | `/en/` |
+| `/tentang/` | `/en/tentang/` |
+| `/jenjang/` | `/en/jenjang/` |
+| `/fasilitas/` | `/en/fasilitas/` |
+| `/berita/` | `/en/berita/` |
+| `/ppdb/` | `/en/ppdb/` |
+
+`/berita/{slug}/` renders a single article. The seeded posts keep their old
+anchors (`prestasi-onsa`, `prestasi-debat`, …) so existing deep links to
+`berita.html#…` still land on the right card.
+
+## How content works
+
+- Every static `<section>` was imported as one **HTML block** inside the page.
+  The design stays pixel-identical, and sections can be edited or replaced one
+  at a time in the block editor. This is deliberate: no block-by-block rebuild
+  that would drift from the approved design.
+- **Berita** is a real post loop (lead + two briefs + three-card grid) and
+  honours the `?kategori=prestasi|kegiatan|pengumuman` filters and `?hal=2`
+  pagination. It lists the site's existing posts. The twelve seed posts are
+  demo-only: they are imported only when the checkbox is ticked and can be
+  deleted again from the setup screen. The activities bento under `#aktivitas`
+  remains curated markup.
+- On a site using Polylang, the news loop follows the current Polylang language
+  instead of the theme's own `_almazaya_lang` meta filter.
+- Images are served from `almazaya/assets/img/` so the site works immediately
+  after upload. Moving them into the Media Library is a later content-pass task.
+- The header/footer are the original markup, rendered from
+  `inc/chrome/{id,en}-*.html`. Links and active states are rewritten in PHP, so
+  there is one source of truth for the design.
+- The English pages live under `/en/` as real pages (no plugin needed). The
+  language switcher points at the equivalent page, not just the home page.
+- If Polylang is installed later, `almazaya_lang()` follows
+  `pll_current_language()` automatically for the chrome.
+
+## PHP 7.4 notes
+
+- `Requires PHP: 7.4` in `style.css`.
+- No `match`, `?->`, named arguments, `str_contains`, enums, readonly
+  properties, or other PHP 8-only syntax.
+- The preview can be run with PHP 7.4 (see above). WordPress itself supports
+  7.4; Moodle sharing the same PHP version is not a problem for this theme.
+- If the host runs PHP 7.4 with old limits, the theme adds no heavy runtime
+  work: one stylesheet, one script, and normal WordPress queries.
+
+## Known follow-ups
+
+- Import `assets/img/` into the Media Library and regenerate `srcset` sizes.
+- Final fact-check pass per `FACT_CHECK.md` before publishing new copy.
+- Optional: replace the HTML-block sections with native patterns once the
+  content is frozen.
+- Optional: add redirects for any old article URLs that were not under the
+  static `/berita.html#…` pattern.

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "almazaya/news-index",
+  "title": "Al Mazaya news index",
+  "category": "theme",
+  "icon": "megaphone",
+  "description": "Filter chips, lead story, two briefs, three-card grid and pagination.",
+  "textdomain": "almazaya",
+  "supports": { "html": false, "multiple": false, "reusable": false },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

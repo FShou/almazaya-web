@@ -51,6 +51,13 @@ The preview was verified end to end against MariaDB 11.8 (the same engine
 family as the production MySQL). WordPress core also runs on MySQL 5.7+/8.x
 and MariaDB 10.4+.
 
+If MySQL runs on Windows while the project is opened from WSL, point the
+preview at the Windows host:
+
+```bash
+DB_HOST="$(ip route show default | awk '{print $3}')" ./run.sh
+```
+
 The MySQL user needs `CREATE DATABASE` privileges for the preview database.
 PHP needs the `mysqli` extension:
 

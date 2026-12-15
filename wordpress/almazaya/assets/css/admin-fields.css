@@ -1,0 +1,184 @@
+/**
+ * "Konten halaman" meta box.
+ *
+ * Kept out of the front-end stylesheet so the approved design still ships one
+ * main CSS file. Scoped to .almazaya-fields only.
+ */
+
+.almazaya-fields {
+  margin: -6px -12px -12px;
+  font-size: 13px;
+}
+
+.almazaya-fields__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid #dcdcde;
+  background: #f6f7f7;
+  position: sticky;
+  top: 32px;
+  z-index: 5;
+}
+
+.almazaya-fields__search {
+  flex: 1 1 260px;
+  min-width: 200px;
+  margin: 0;
+}
+
+.almazaya-fields__count {
+  color: #50575e;
+  white-space: nowrap;
+}
+
+.almazaya-fields__intro {
+  margin: 0;
+  padding: 10px 12px;
+  color: #50575e;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.almazaya-fields__empty {
+  margin: 0;
+  padding: 16px 12px;
+  color: #50575e;
+  font-style: italic;
+}
+
+.almazaya-section {
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.almazaya-section > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.almazaya-section > summary:hover {
+  background: #f6f7f7;
+}
+
+.almazaya-section__title {
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.almazaya-section__subtitle {
+  color: #646970;
+  font-size: 12px;
+}
+
+.almazaya-section__count {
+  margin-left: auto;
+  color: #8c8f94;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.almazaya-section__body {
+  padding: 4px 12px 14px;
+}
+
+.almazaya-field {
+  padding: 10px 0 12px;
+  border-top: 1px dashed #e5e5e5;
+}
+
+.almazaya-section__body .almazaya-field:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.almazaya-field__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.almazaya-field__head label {
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.almazaya-field__id {
+  color: #a7aaad;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 10px;
+}
+
+.almazaya-reset {
+  margin-left: auto;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.almazaya-field__control input[type="text"],
+.almazaya-field__control textarea {
+  width: 100%;
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.almazaya-field__control textarea {
+  resize: vertical;
+}
+
+.almazaya-field__hint {
+  margin: 4px 0 0;
+  color: #8c8f94;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.almazaya-field.is-changed {
+  background: #fcf9e8;
+  box-shadow: inset 3px 0 0 #dba617;
+  padding-left: 9px;
+}
+
+.almazaya-field__image {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.almazaya-field__image img {
+  width: 84px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+  flex: none;
+}
+
+.almazaya-field__image-input {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.almazaya-field__image-input input {
+  flex: 1 1 auto;
+}
+
+.almazaya-page-block__note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #dba617;
+  background: #fcf9e8;
+  color: #50575e;
+  font-size: 13px;
+}

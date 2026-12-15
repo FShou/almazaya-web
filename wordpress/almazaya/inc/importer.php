@@ -64,72 +64,6 @@ function almazaya_find_key( $key ) {
 }
 
 /**
- * Wrap each top-level section in a core/html block.
- *
- * @param string $raw Markup.
- * @return string
- */
-function almazaya_wrap_sections( $raw ) {
-	$raw = trim( (string) $raw );
-
-	if ( '' === $raw ) {
-		return '';
-	}
-
-	$out = array();
-	$pos = 0;
-
-	if ( preg_match_all( '~<section\b.*?</section>~s', $raw, $matches, PREG_OFFSET_CAPTURE ) ) {
-		foreach ( $matches[0] as $match ) {
-			$start = $match[1];
-			$text  = $match[0];
-			$before = trim( substr( $raw, $pos, $start - $pos ) );
-
-			if ( '' !== $before ) {
-				$out[] = "<!-- wp:html -->\n" . $before . "\n<!-- /wp:html -->";
-			}
-
-			$out[] = "<!-- wp:html -->\n" . $text . "\n<!-- /wp:html -->";
-			$pos   = $start + strlen( $text );
-		}
-	}
-
-	$tail = trim( substr( $raw, $pos ) );
-	if ( '' !== $tail ) {
-		$out[] = "<!-- wp:html -->\n" . $tail . "\n<!-- /wp:html -->";
-	}
-
-	return implode( "\n\n", $out );
-}
-
-/**
- * Turn the extracted static markup into editable block content.
- *
- * @param string $raw  Markup.
- * @param string $lang id|en.
- * @return string
- */
-function almazaya_prepare_content( $raw, $lang ) {
-	$raw = almazaya_rewrite_urls( $raw, $lang );
-
-	if ( false !== strpos( $raw, '<!-- ALMAZAYA_NEWS_INDEX -->' ) ) {
-		$parts = explode( '<!-- ALMAZAYA_NEWS_INDEX -->', $raw );
-		$out   = array();
-
-		foreach ( $parts as $i => $part ) {
-			$out[] = almazaya_wrap_sections( $part );
-			if ( $i < count( $parts ) - 1 ) {
-				$out[] = '<!-- wp:almazaya/news-index /-->';
-			}
-		}
-
-		return trim( implode( "\n\n", array_filter( $out ) ) );
-	}
-
-	return almazaya_wrap_sections( $raw );
-}
-
-/**
  * Find a page by slug under a parent, without creating anything.
  *
  * Used so an existing site keeps its page URLs instead of getting -2 duplicates.
@@ -288,9 +222,12 @@ function almazaya_run_import( $force = false, $seed_news = false ) {
 
 	foreach ( $pages as $page ) {
 		$key     = 'page:' . $page['lang'] . ':' . $page['key'];
-		$file    = get_theme_file_path( $page['content'] );
-		$raw     = is_readable( $file ) ? (string) file_get_contents( $file ) : '';
-		$content = almazaya_prepare_content( $raw, $page['lang'] );
+		$content = '<!-- wp:almazaya/page ' . wp_json_encode(
+			array(
+				'key'  => $page['key'],
+				'lang' => $page['lang'],
+			)
+		) . ' /-->';
 
 		$parent = 0;
 		if ( ! empty( $page['parent'] ) ) {

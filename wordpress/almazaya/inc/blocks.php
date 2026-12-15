@@ -83,6 +83,7 @@ add_action(
 			'news-index'  => 'almazaya_block_news_index',
 			'post-single' => 'almazaya_block_post_single',
 			'not-found'   => 'almazaya_block_not_found',
+			'page'        => 'almazaya_block_page',
 		);
 
 		foreach ( $blocks as $block => $callback ) {

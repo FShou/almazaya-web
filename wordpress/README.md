@@ -9,6 +9,7 @@ wordpress/
 ├─ almazaya/              the theme (this is what gets uploaded)
 ├─ tools/                 local-preview helpers (not shipped in the zip)
 ├─ build-theme.py         regenerate theme content from the static pages
+├─ fields.py              extract editable fields from each approved page
 ├─ package.py             build wordpress/almazaya.zip
 └─ README.md
 ```
@@ -103,7 +104,7 @@ build artifact and is git-ignored; run `package.py` after every change.
      same screen. It deletes only posts created by the importer.
 5. Check **Settings → Permalinks** is `Post name` (the importer sets it).
 6. Open the site, test the language switcher, the Berita filters, one article,
-   and the PPDB links.
+   and the PPDB links. To change copy later, see **Editing page content** below.
 
 ### URL map
 
@@ -122,10 +123,11 @@ anchors (`prestasi-onsa`, `prestasi-debat`, …) so existing deep links to
 
 ## How content works
 
-- Every static `<section>` was imported as one **HTML block** inside the page.
-  The design stays pixel-identical, and sections can be edited or replaced one
-  at a time in the block editor. This is deliberate: no block-by-block rebuild
-  that would drift from the approved design.
+- Every page is stored as one **Al Mazaya page content** block. The block renders
+  the approved markup and does not need to be edited directly; copy, photos and
+  links are changed from the **Konten halaman** panel (see below). This is
+  deliberate: no block-by-block rebuild that would drift from the approved
+  design.
 - **Berita** is a real post loop (lead + two briefs + three-card grid) and
   honours the `?kategori=prestasi|kegiatan|pengumuman` filters and `?hal=2`
   pagination. It lists the site's existing posts. The twelve seed posts are
@@ -138,11 +140,45 @@ anchors (`prestasi-onsa`, `prestasi-debat`, …) so existing deep links to
   after upload. Moving them into the Media Library is a later content-pass task.
 - The header/footer are the original markup, rendered from
   `inc/chrome/{id,en}-*.html`. Links and active states are rewritten in PHP, so
-  there is one source of truth for the design.
+  there is one source of truth for the design. They are shared chrome rather
+  than page sections, so they are not in the **Konten halaman** panel.
 - The English pages live under `/en/` as real pages (no plugin needed). The
   language switcher points at the equivalent page, not just the home page.
 - If Polylang is installed later, `almazaya_lang()` follows
   `pll_current_language()` automatically for the chrome.
+
+## Editing page content
+
+The approved markup lives in `almazaya/inc/content/{id,en}/{key}.html` and every
+editable value has a stable ID (`t12`, `i3`, `u1`, …). You do not edit those
+files on production: use the panel.
+
+1. **Pages → All Pages** → edit a page, for example **Tentang Kami**.
+2. Scroll to **Konten halaman** below the editor. Fields are grouped by the
+   original section; **Buka semua** expands every group.
+3. Change a heading, paragraph, photo or link. Use the search box to find a
+   field by its label or current text.
+4. **Pilih gambar** selects an image from the Media Library. **Asli** puts one
+   field back to the approved copy.
+5. Click **Update** / **Publish**.
+
+Notes for editors:
+
+- Clearing a text field hides that copy. Image, link and map-country fields keep
+  the approved value when left empty, so a section cannot break by accident.
+  **Asli** removes the saved override entirely.
+- Text fields accept the inline HTML already used by the design (`<span
+  class="tone">`, `<strong>`, `<em>`, `<br>`, `<a>` and the small inline SVG
+  icons). Scripts and other tags are stripped on save.
+- Indonesian and English are separate pages. Edit both to keep the two
+  languages in sync.
+- The preview inside the block shows the last **saved** version. The values in
+  **Konten halaman** are saved with **Update** / **Publish**.
+- Overrides are stored in the `_almazaya_fields` page meta, so re-uploading the
+  theme keeps them. Deleting that meta (or using **Asli** per field) restores
+  the approved design.
+- **Berita** pages still use the real post loop; edit articles under **Posts**,
+  not in the page panel.
 
 ## PHP 7.4 notes
 
@@ -158,7 +194,7 @@ anchors (`prestasi-onsa`, `prestasi-debat`, …) so existing deep links to
 
 - Import `assets/img/` into the Media Library and regenerate `srcset` sizes.
 - Final fact-check pass per `FACT_CHECK.md` before publishing new copy.
-- Optional: replace the HTML-block sections with native patterns once the
-  content is frozen.
+- Optional: convert the page blocks to native patterns if the design is ever
+  frozen; the current panel is intentional so the approved layout cannot drift.
 - Optional: add redirects for any old article URLs that were not under the
   static `/berita.html#…` pattern.

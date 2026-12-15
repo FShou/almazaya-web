@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "almazaya/page",
+  "title": "Al Mazaya page content",
+  "category": "theme",
+  "icon": "layout",
+  "description": "Approved page sections. Edit the copy, photos and links from the Konten halaman panel.",
+  "textdomain": "almazaya",
+  "supports": { "html": false, "multiple": false, "reusable": false },
+  "attributes": {
+    "key": { "type": "string", "default": "" },
+    "lang": { "type": "string", "default": "id" }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

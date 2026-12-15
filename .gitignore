@@ -14,6 +14,7 @@ node_modules/
 
 # Local WordPress preview
 wordpress/.preview/
+wordpress/__pycache__/
 
 # Theme build output (python3 wordpress/package.py)
 wordpress/almazaya.zip

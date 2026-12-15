@@ -67,6 +67,9 @@ add_action(
 
 		if ( get_post_meta( get_queried_object_id(), '_almazaya_content_key', true ) ) {
 			add_filter( 'run_wptexturize', '__return_false' );
+			// The approved section markup already carries its own paragraphs.
+			remove_filter( 'the_content', 'wpautop', 10 );
+			remove_filter( 'the_content', 'shortcode_unautop', 10 );
 		}
 	}
 );

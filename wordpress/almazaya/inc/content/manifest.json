@@ -9,6 +9,7 @@
     "title": "Al Mazaya Islamic School Banjarmasin — Sekolah Islam Unggul & Berakhlak Mulia",
     "description": "Al Mazaya Islamic School Banjarmasin — SMP & SMA Islam terakreditasi A. Tahfidz Al-Qur'an, Certified Cambridge English School, teknologi, dan program overseas.",
     "content": "inc/content/id/home.html",
+    "fields": "inc/content/fields/id/home.json",
     "front": true,
     "news": false
   },
@@ -22,6 +23,7 @@
     "title": "Tentang Kami — Al Mazaya Islamic School Banjarmasin",
     "description": "Profil Al Mazaya Islamic School Banjarmasin: yayasan, sejarah, visi, misi, nilai, budaya, dan fasilitas. Sekolah adab berbasis Islam, Bahasa, dan Teknologi.",
     "content": "inc/content/id/tentang.html",
+    "fields": "inc/content/fields/id/tentang.json",
     "front": false,
     "news": false
   },
@@ -35,6 +37,7 @@
     "title": "Jenjang Pendidikan — Al Mazaya Islamic School Banjarmasin",
     "description": "Program jenjang Al Mazaya Islamic School Banjarmasin: MMI Preschool, SMP, SMA, dan rencana SD 2027 — tahfidz, English Camp, Cambridge English, olimpiade, dan persiapan PTN.",
     "content": "inc/content/id/jenjang.html",
+    "fields": "inc/content/fields/id/jenjang.json",
     "front": false,
     "news": false
   },
@@ -48,6 +51,7 @@
     "title": "Fasilitas Sekolah — Al Mazaya Islamic School Banjarmasin",
     "description": "Fasilitas Al Mazaya Islamic School Banjarmasin: ruang kelas, laboratorium, perpustakaan, English Zone, musala, dan taman.",
     "content": "inc/content/id/fasilitas.html",
+    "fields": "inc/content/fields/id/fasilitas.json",
     "front": false,
     "news": false
   },
@@ -61,6 +65,7 @@
     "title": "Berita & Aktivitas — Al Mazaya Islamic School Banjarmasin",
     "description": "Berita, prestasi, dan dokumentasi aktivitas siswa Al Mazaya Islamic School Banjarmasin.",
     "content": "inc/content/id/berita.html",
+    "fields": "inc/content/fields/id/berita.json",
     "front": false,
     "news": true
   },
@@ -74,6 +79,7 @@
     "title": "PPDB — Penerimaan Peserta Didik Baru | Al Mazaya Islamic School Banjarmasin",
     "description": "Informasi Penerimaan Peserta Didik Baru (PPDB) SMP & SMA Al Mazaya Islamic School Banjarmasin: alur pendaftaran, persyaratan, jadwal, dan FAQ.",
     "content": "inc/content/id/ppdb.html",
+    "fields": "inc/content/fields/id/ppdb.json",
     "front": false,
     "news": false
   },
@@ -87,6 +93,7 @@
     "title": "Al Mazaya Islamic School Banjarmasin — Excellent & Noble Islamic Education",
     "description": "Al Mazaya Islamic School Banjarmasin — accredited A JHS & SHS. Qur'an memorization, Certified Cambridge English School, technology, and overseas programs.",
     "content": "inc/content/en/home.html",
+    "fields": "inc/content/fields/en/home.json",
     "front": false,
     "news": false
   },
@@ -100,6 +107,7 @@
     "title": "About Us — Al Mazaya Islamic School Banjarmasin",
     "description": "About Al Mazaya Islamic School Banjarmasin: foundation, history, vision, mission, values, culture, and facilities. An adab-based Islamic school with technology.",
     "content": "inc/content/en/tentang.html",
+    "fields": "inc/content/fields/en/tentang.json",
     "front": false,
     "news": false
   },
@@ -113,6 +121,7 @@
     "title": "Programs: Preschool, JHS & SHS — Al Mazaya Islamic School Banjarmasin",
     "description": "Programs at Al Mazaya Islamic School Banjarmasin: MMI Preschool, JHS, SHS, and a planned elementary school in 2027 — tahfidz, English Camp, Cambridge English, olympiads, and university preparation.",
     "content": "inc/content/en/jenjang.html",
+    "fields": "inc/content/fields/en/jenjang.json",
     "front": false,
     "news": false
   },
@@ -126,6 +135,7 @@
     "title": "School Facilities — Al Mazaya Islamic School Banjarmasin",
     "description": "Al Mazaya Islamic School Banjarmasin facilities: classrooms, laboratories, library, English Zone, musala, and garden.",
     "content": "inc/content/en/fasilitas.html",
+    "fields": "inc/content/fields/en/fasilitas.json",
     "front": false,
     "news": false
   },
@@ -139,6 +149,7 @@
     "title": "News & Activities — Al Mazaya Islamic School Banjarmasin",
     "description": "News, achievements, and photo documentation of student activities at Al Mazaya Islamic School Banjarmasin.",
     "content": "inc/content/en/berita.html",
+    "fields": "inc/content/fields/en/berita.json",
     "front": false,
     "news": true
   },
@@ -152,6 +163,7 @@
     "title": "Admission — New Student Enrollment | Al Mazaya Islamic School Banjarmasin",
     "description": "New student admission (PPDB) for JHS & SHS Al Mazaya Islamic School Banjarmasin: registration process, requirements, schedule, and FAQ.",
     "content": "inc/content/en/ppdb.html",
+    "fields": "inc/content/fields/en/ppdb.json",
     "front": false,
     "news": false
   }

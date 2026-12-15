@@ -23,6 +23,8 @@ import re
 import shutil
 from pathlib import Path
 
+import fields
+
 ROOT = Path(__file__).resolve().parent.parent
 THEME = ROOT / "wordpress" / "almazaya"
 CONTENT = THEME / "inc" / "content"
@@ -200,7 +202,7 @@ def write(path: Path, value: str) -> None:
 
 def main() -> None:
     THEME.mkdir(parents=True, exist_ok=True)
-    for sub in ("assets/css", "assets/js", "assets/img", "inc/content/id", "inc/content/en", "inc/chrome"):
+    for sub in ("assets/css", "assets/js", "assets/img", "inc/content/id", "inc/content/en", "inc/content/fields/id", "inc/content/fields/en", "inc/chrome"):
         (THEME / sub).mkdir(parents=True, exist_ok=True)
 
     shutil.copy2(ROOT / "assets/css/style.css", THEME / "assets/css/style.css")
@@ -233,7 +235,20 @@ def main() -> None:
         if extras:
             main = main.rstrip() + "\n\n" + extras
 
-        write(CONTENT / lang / f"{key}.html", main)
+        # Move copy and JS-driven widgets into editable fields. The template
+        # keeps the approved markup minus the values that WordPress manages.
+        main = fields.transform_widgets(main)
+        template, field_manifest = fields.build(main, key, lang)
+        problems = fields.verify(template, field_manifest)
+        if problems:
+            raise SystemExit(f"{lang}/{key}: " + "; ".join(problems[:5]))
+
+        write(CONTENT / lang / f"{key}.html", template)
+        write(
+            CONTENT / "fields" / lang / f"{key}.json",
+            json.dumps(field_manifest, ensure_ascii=False, indent=2),
+        )
+
         name, menu = PAGE_NAMES[(lang, key)]
         manifest.append({
             "key": key,
@@ -245,6 +260,7 @@ def main() -> None:
             "title": title,
             "description": desc,
             "content": f"inc/content/{lang}/{key}.html",
+            "fields": f"inc/content/fields/{lang}/{key}.json",
             "front": key == "home" and lang == "id",
             "news": key == "berita",
         })

@@ -1,8 +1,8 @@
 <section class="page-hero">
   <div class="container">
-    <p class="breadcrumb"><a href="index.html">Home</a> / Facilities</p>
-    <h1>School <span class="tone">Facilities</span></h1>
-    <p>Learning spaces, laboratories, and shared areas used by Al Mazaya students every day.</p>
+    <p class="breadcrumb">{{t1}}</p>
+    <h1>{{t2}}</h1>
+    <p>{{t3}}</p>
   </div>
 </section>
 
@@ -10,9 +10,9 @@
 <section class="section" id="fasilitas">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="kicker">Explore Facilities</span>
-      <h2>Spaces That <span class="tone">Support</span> Learning</h2>
-      <p>Choose a space below to see a photo and a short description of each facility.</p>
+      <span class="kicker">{{t4}}</span>
+      <h2>{{t5}}</h2>
+      <p>{{t6}}</p>
     </div>
 
     <div class="modclass">
@@ -22,84 +22,145 @@
         </button>
 
         <div class="mc-scene active" data-scene="desk">
-          <span class="modclass-badge">Classroom</span>
-          <img class="mc-photo" src="../assets/img/classroom-r0003050.jpg" alt="An Al Mazaya classroom">
+          <span class="modclass-badge">{{t7}}</span>
+          <img class="mc-photo" src="{{i1}}" alt="{{a1}}">
         </div>
         <div class="mc-scene" data-scene="lab">
-          <span class="modclass-badge">Computer &amp; IT Lab</span>
-          <img class="mc-photo" src="../assets/img/laboratory-r0003017.jpg" alt="The Al Mazaya computer lab">
+          <span class="modclass-badge">{{t8}}</span>
+          <img class="mc-photo" src="{{i2}}" alt="{{a2}}">
         </div>
         <div class="mc-scene" data-scene="sci">
-          <span class="modclass-badge">Science Lab</span>
-          <img class="mc-photo" src="../assets/img/laboratory-r0003095.jpg" alt="A microscope in the Al Mazaya science lab">
+          <span class="modclass-badge">{{t9}}</span>
+          <img class="mc-photo" src="{{i3}}" alt="{{a3}}">
         </div>
         <div class="mc-scene" data-scene="bio">
-          <span class="modclass-badge">Biology Lab</span>
-          <img class="mc-photo" src="../assets/img/laboratory-r0003078.jpg" alt="The Al Mazaya biology laboratory">
+          <span class="modclass-badge">{{t10}}</span>
+          <img class="mc-photo" src="{{i4}}" alt="{{a4}}">
         </div>
         <div class="mc-scene" data-scene="lib">
-          <span class="modclass-badge">Library</span>
-          <img class="mc-photo" src="../assets/img/quran-academy-r0003011.jpg" alt="Bookshelves in the Al Mazaya library">
+          <span class="modclass-badge">{{t11}}</span>
+          <img class="mc-photo" src="{{i5}}" alt="{{a5}}">
         </div>
         <div class="mc-scene" data-scene="eng">
-          <span class="modclass-badge">English Zone</span>
-          <img class="mc-photo" src="../assets/img/english-talent-show-screenshot-20230829-131851.jpg" alt="The English Zone stage at Al Mazaya">
+          <span class="modclass-badge">{{t12}}</span>
+          <img class="mc-photo" src="{{i6}}" alt="{{a6}}">
         </div>
         <div class="mc-scene" data-scene="taman">
-          <span class="modclass-badge">School Garden</span>
-          <img class="mc-photo" src="../assets/img/hall-r0003030.jpg" alt="A pond and garden on the Al Mazaya grounds">
+          <span class="modclass-badge">{{t13}}</span>
+          <img class="mc-photo" src="{{i7}}" alt="{{a7}}">
         </div>
         <div class="mc-scene" data-scene="musala">
-          <span class="modclass-badge">Musala</span>
-          <img class="mc-photo" src="../assets/img/quran-academy-r0002997.jpg" alt="The wudu area and musala at Al Mazaya">
+          <span class="modclass-badge">{{t14}}</span>
+          <img class="mc-photo" src="{{i8}}" alt="{{a8}}">
         </div>
       </div>
 
-      <div class="modclass-panel reveal d1">
-        <span class="kicker" id="mc-label">Classroom</span>
-        <h3 id="mc-heading">Everyday <span class="tone">Learning</span></h3>
-        <p id="mc-desc">A classroom for daily lessons, group discussion, and student presentations.</p>
+      <div data-panel="desk" class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t15}}</span>
+        <h3 data-mc="heading">{{t16}}</h3>
+        <p data-mc="desc">{{t17}}</p>
 
-        <ul class="modclass-list" id="mc-list">
-          <li><span class="mc-dot"></span><b>Daily Learning</b> — lessons &amp; discussion</li><li><span class="mc-dot gold"></span><b>Presentations</b> — a stage for students</li><li><span class="mc-dot teal"></span><b>Learning Together</b> — group work</li>
-        </ul>
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t18}}</li><li><span class="mc-dot gold"></span>{{t19}}</li><li><span class="mc-dot teal"></span>{{t20}}</li></ul>
 
-        <a class="btn btn-gold" href="ppdb.html">Admission Info →</a>
+        <a class="btn btn-gold" href="{{u1}}">{{t21}}</a>
+      </div>
+<div data-panel="lab" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t22}}</span>
+        <h3 data-mc="heading">{{t23}}</h3>
+        <p data-mc="desc">{{t24}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t25}}</li><li><span class="mc-dot gold"></span>{{t26}}</li><li><span class="mc-dot teal"></span>{{t27}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u2}}">{{t28}}</a>
+      </div>
+<div data-panel="sci" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t29}}</span>
+        <h3 data-mc="heading">{{t30}}</h3>
+        <p data-mc="desc">{{t31}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t32}}</li><li><span class="mc-dot gold"></span>{{t33}}</li><li><span class="mc-dot teal"></span>{{t34}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u3}}">{{t35}}</a>
+      </div>
+<div data-panel="bio" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t36}}</span>
+        <h3 data-mc="heading">{{t37}}</h3>
+        <p data-mc="desc">{{t38}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t39}}</li><li><span class="mc-dot gold"></span>{{t40}}</li><li><span class="mc-dot teal"></span>{{t41}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u4}}">{{t42}}</a>
+      </div>
+<div data-panel="lib" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t43}}</span>
+        <h3 data-mc="heading">{{t44}}</h3>
+        <p data-mc="desc">{{t45}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t46}}</li><li><span class="mc-dot gold"></span>{{t47}}</li><li><span class="mc-dot teal"></span>{{t48}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u5}}">{{t49}}</a>
+      </div>
+<div data-panel="eng" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t50}}</span>
+        <h3 data-mc="heading">{{t51}}</h3>
+        <p data-mc="desc">{{t52}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t53}}</li><li><span class="mc-dot gold"></span>{{t54}}</li><li><span class="mc-dot teal"></span>{{t55}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u6}}">{{t56}}</a>
+      </div>
+<div data-panel="taman" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t57}}</span>
+        <h3 data-mc="heading">{{t58}}</h3>
+        <p data-mc="desc">{{t59}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t60}}</li><li><span class="mc-dot gold"></span>{{t61}}</li><li><span class="mc-dot teal"></span>{{t62}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u7}}">{{t63}}</a>
+      </div>
+<div data-panel="musala" hidden class="modclass-panel reveal d1">
+        <span class="kicker" data-mc="label">{{t64}}</span>
+        <h3 data-mc="heading">{{t65}}</h3>
+        <p data-mc="desc">{{t66}}</p>
+
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t67}}</li><li><span class="mc-dot gold"></span>{{t68}}</li><li><span class="mc-dot teal"></span>{{t69}}</li></ul>
+
+        <a class="btn btn-gold" href="{{u8}}">{{t70}}</a>
       </div>
     </div>
 
     <div class="modclass-more">
       <button class="mc-peek reveal active" data-target="desk" onclick="mcSwitch('desk',this)">
-        <div class="mc-peek-scene desk-scene"><img src="../assets/img/classroom-r0003050.jpg" alt=""></div>
-        <span>Classroom</span>
+        <div class="mc-peek-scene desk-scene"><img src="{{i9}}" alt=""></div>
+        {{t71}}
       </button>
       <button class="mc-peek reveal" data-target="lab" onclick="mcSwitch('lab',this)">
-        <div class="mc-peek-scene lab-scene"><img src="../assets/img/laboratory-r0003017.jpg" alt=""></div>
-        <span>Computer &amp; IT Lab</span>
+        <div class="mc-peek-scene lab-scene"><img src="{{i10}}" alt=""></div>
+        {{t72}}
       </button>
       <button class="mc-peek reveal" data-target="sci" onclick="mcSwitch('sci',this)">
-        <div class="mc-peek-scene sci-scene"><img src="../assets/img/laboratory-r0003095.jpg" alt=""></div>
-        <span>Science Lab</span>
+        <div class="mc-peek-scene sci-scene"><img src="{{i11}}" alt=""></div>
+        {{t73}}
       </button>
       <button class="mc-peek reveal" data-target="bio" onclick="mcSwitch('bio',this)">
-        <div class="mc-peek-scene"><img src="../assets/img/laboratory-r0003078.jpg" alt=""></div>
-        <span>Biology Lab</span>
+        <div class="mc-peek-scene"><img src="{{i12}}" alt=""></div>
+        {{t74}}
       </button>
       <button class="mc-peek reveal" data-target="lib" onclick="mcSwitch('lib',this)">
-        <div class="mc-peek-scene"><img src="../assets/img/quran-academy-r0003011.jpg" alt=""></div>
-        <span>Library</span>
+        <div class="mc-peek-scene"><img src="{{i13}}" alt=""></div>
+        {{t75}}
       </button>
       <button class="mc-peek reveal" data-target="eng" onclick="mcSwitch('eng',this)">
-        <div class="mc-peek-scene"><img src="../assets/img/english-talent-show-screenshot-20230829-131851.jpg" alt=""></div>
-        <span>English Zone</span>
+        <div class="mc-peek-scene"><img src="{{i14}}" alt=""></div>
+        {{t76}}
       </button>
       <button class="mc-peek reveal" data-target="taman" onclick="mcSwitch('taman',this)">
-        <div class="mc-peek-scene"><img src="../assets/img/hall-r0003030.jpg" alt=""></div>
-        <span>School Garden</span>
+        <div class="mc-peek-scene"><img src="{{i15}}" alt=""></div>
+        {{t77}}
       </button>
       <button class="mc-peek reveal" data-target="musala" onclick="mcSwitch('musala',this)">
-        <div class="mc-peek-scene"><img src="../assets/img/quran-academy-r0002997.jpg" alt=""></div>
-        <span>Musala</span>
+        <div class="mc-peek-scene"><img src="{{i16}}" alt=""></div>
+        {{t78}}
       </button>
     </div>
   </div>
@@ -109,18 +170,18 @@
 <section class="section bg-mist" id="dukungan">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="kicker">Supporting Facilities</span>
-      <h2>What Completes the <span class="tone">Learning Spaces</span></h2>
-      <p>Beyond the main rooms, these supporting facilities serve daily learning and school life.</p>
+      <span class="kicker">{{t79}}</span>
+      <h2>{{t80}}</h2>
+      <p>{{t81}}</p>
     </div>
     <div class="facility-chips reveal">
-      <span class="chip chip-ghost">English Zone Room</span>
-      <span class="chip chip-ghost">Integrated Science Labs</span>
-      <span class="chip chip-ghost">Futsal Field</span>
-      <span class="chip chip-ghost">Basketball Court</span>
-      <span class="chip chip-ghost">Internet &amp; WiFi</span>
-      <span class="chip chip-ghost">Air-Conditioned Classrooms</span>
-      <span class="chip chip-ghost">Virtual Class</span>
+      <span class="chip chip-ghost">{{t82}}</span>
+      <span class="chip chip-ghost">{{t83}}</span>
+      <span class="chip chip-ghost">{{t84}}</span>
+      <span class="chip chip-ghost">{{t85}}</span>
+      <span class="chip chip-ghost">{{t86}}</span>
+      <span class="chip chip-ghost">{{t87}}</span>
+      <span class="chip chip-ghost">{{t88}}</span>
     </div>
   </div>
 </section>
@@ -129,13 +190,13 @@
 <section class="section">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="kicker">Visit Us</span>
-      <h2>Want to See It <span class="tone">in Person?</span></h2>
-      <p>Contact the school team for facility information and new student admissions.</p>
+      <span class="kicker">{{t89}}</span>
+      <h2>{{t90}}</h2>
+      <p>{{t91}}</p>
     </div>
     <div class="hero-actions" style="justify-content:center; margin-top:0;">
-      <a class="btn btn-gold" href="https://wa.me/628115051123" target="_blank" rel="noopener">Contact Us →</a>
-      <a class="btn btn-outline" href="ppdb.html">Admission Info →</a>
+      <a class="btn btn-gold" href="{{u9}}" target="_blank" rel="noopener">{{t92}}</a>
+      <a class="btn btn-outline" href="{{u10}}">{{t93}}</a>
     </div>
   </div>
 </section>
@@ -150,12 +211,7 @@ function mcSwitch(scene,btn){
   var lb=document.getElementById('mc-lightbox');
   lb.querySelectorAll('.mc-scene').forEach(function(s){s.classList.remove('active')});
   lb.querySelector('[data-scene="'+scene+'"]').classList.add('active');
-  var descs={"desk": {"label": "Classroom", "head": "Everyday <span class=\"tone\">Learning</span>", "desc": "A classroom for daily lessons, group discussion, and student presentations.", "items": "<li><span class=\"mc-dot\"></span><b>Daily Learning</b> — lessons &amp; discussion</li><li><span class=\"mc-dot gold\"></span><b>Presentations</b> — a stage for students</li><li><span class=\"mc-dot teal\"></span><b>Learning Together</b> — group work</li>"}, "lab": {"label": "Computer &amp; IT Lab", "head": "Code &amp; <span class=\"tone\">Digital Literacy</span>", "desc": "A computer lab with devices for coding, design, and digital literacy.", "items": "<li><span class=\"mc-dot\"></span><b>Computers</b> — hands-on practice</li><li><span class=\"mc-dot gold\"></span><b>Coding &amp; Design</b> — creative projects</li><li><span class=\"mc-dot teal\"></span><b>Digital Literacy</b> — online materials</li>"}, "sci": {"label": "Science Lab", "head": "<span class=\"tone\">Hands-on</span> Experiments", "desc": "A science laboratory with practical equipment for experiment-based learning.", "items": "<li><span class=\"mc-dot\"></span><b>Lab Equipment</b> — glassware &amp; microscopes</li><li><span class=\"mc-dot gold\"></span><b>Inquiry Practice</b> — the scientific method</li><li><span class=\"mc-dot teal\"></span><b>Student Research</b> — science olympiads</li>"}, "bio": {"label": "Biology Lab", "head": "Observing <span class=\"tone\">Living Things</span>", "desc": "A biology laboratory for microscope observation, specimens, and student research.", "items": "<li><span class=\"mc-dot\"></span><b>Microscopes &amp; Specimens</b> — direct observation</li><li><span class=\"mc-dot gold\"></span><b>Science Practice</b> — the scientific method</li><li><span class=\"mc-dot teal\"></span><b>Research &amp; Olympiads</b> — focused coaching</li>"}, "lib": {"label": "Library", "head": "A Window to <span class=\"tone\">Reading</span>", "desc": "A library with Islamic literature and academic references that grows a love of reading.", "items": "<li><span class=\"mc-dot\"></span><b>Islamic Collection</b> — books &amp; literature</li><li><span class=\"mc-dot gold\"></span><b>Reading Area</b> — focused &amp; calm</li><li><span class=\"mc-dot teal\"></span><b>Literacy Program</b> — a reading culture</li>"}, "eng": {"label": "English Zone", "head": "Speak a <span class=\"tone\">Global Language</span>", "desc": "The English Zone offers an English immersion environment for conversation and literacy.", "items": "<li><span class=\"mc-dot\"></span><b>Language Immersion</b> — daily conversation</li><li><span class=\"mc-dot gold\"></span><b>Public Speaking</b> — confident performance</li><li><span class=\"mc-dot teal\"></span><b>Language Stage</b> — talent shows</li>"}, "taman": {"label": "School Garden", "head": "Green Space <span class=\"tone\">Together</span>", "desc": "A green area and pond on campus for breaks, discussion, and outdoor activities.", "items": "<li><span class=\"mc-dot\"></span><b>Green Area</b> — open space</li><li><span class=\"mc-dot gold\"></span><b>School Pond</b> — part of campus</li><li><span class=\"mc-dot teal\"></span><b>Outdoor Learning</b> — relaxed activities</li>"}, "musala": {"label": "Musala", "head": "A Place to <span class=\"tone\">Worship</span>", "desc": "A musala and wudu area for congregational prayer and Islamic learning.", "items": "<li><span class=\"mc-dot\"></span><b>Congregational Prayer</b> — daily worship practice</li><li><span class=\"mc-dot gold\"></span><b>Wudu Area</b> — ablution before prayer</li><li><span class=\"mc-dot teal\"></span><b>Islamic Studies</b> — faith-based learning</li>"}};
-  var d=descs[scene]||descs.desk;
-  document.getElementById('mc-label').innerHTML=d.label;
-  document.getElementById('mc-heading').innerHTML=d.head;
-  document.getElementById('mc-desc').innerHTML=d.desc;
-  document.getElementById('mc-list').innerHTML=d.items;
+  document.querySelectorAll('.modclass-panel').forEach(function(p){var on=p.getAttribute('data-panel')===scene;p.hidden=!on;if(on){p.classList.add('in-view');}});
 }
 function mcFullscreen(){
   var lb=document.getElementById('mc-lightbox');
@@ -171,36 +227,36 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')mcCloseLB()}
 <div class="mc-lightbox" id="mc-lightbox" onclick="if(event.target===this)mcCloseLB()">
   <div class="mc-lightbox-inner">
     <div class="mc-scene active" data-scene="desk">
-      <span class="modclass-badge">Classroom</span>
-      <img class="mc-photo" src="../assets/img/classroom-r0003050.jpg" alt="An Al Mazaya classroom">
+      <span class="modclass-badge">{{t94}}</span>
+      <img class="mc-photo" src="{{i17}}" alt="{{a9}}">
     </div>
     <div class="mc-scene" data-scene="lab">
-      <span class="modclass-badge">Computer &amp; IT Lab</span>
-      <img class="mc-photo" src="../assets/img/laboratory-r0003017.jpg" alt="The Al Mazaya computer lab">
+      <span class="modclass-badge">{{t95}}</span>
+      <img class="mc-photo" src="{{i18}}" alt="{{a10}}">
     </div>
     <div class="mc-scene" data-scene="sci">
-      <span class="modclass-badge">Science Lab</span>
-      <img class="mc-photo" src="../assets/img/laboratory-r0003095.jpg" alt="A microscope in the Al Mazaya science lab">
+      <span class="modclass-badge">{{t96}}</span>
+      <img class="mc-photo" src="{{i19}}" alt="{{a11}}">
     </div>
     <div class="mc-scene" data-scene="bio">
-      <span class="modclass-badge">Biology Lab</span>
-      <img class="mc-photo" src="../assets/img/laboratory-r0003078.jpg" alt="The Al Mazaya biology laboratory">
+      <span class="modclass-badge">{{t97}}</span>
+      <img class="mc-photo" src="{{i20}}" alt="{{a12}}">
     </div>
     <div class="mc-scene" data-scene="lib">
-      <span class="modclass-badge">Library</span>
-      <img class="mc-photo" src="../assets/img/quran-academy-r0003011.jpg" alt="Bookshelves in the Al Mazaya library">
+      <span class="modclass-badge">{{t98}}</span>
+      <img class="mc-photo" src="{{i21}}" alt="{{a13}}">
     </div>
     <div class="mc-scene" data-scene="eng">
-      <span class="modclass-badge">English Zone</span>
-      <img class="mc-photo" src="../assets/img/english-talent-show-screenshot-20230829-131851.jpg" alt="The English Zone stage at Al Mazaya">
+      <span class="modclass-badge">{{t99}}</span>
+      <img class="mc-photo" src="{{i22}}" alt="{{a14}}">
     </div>
     <div class="mc-scene" data-scene="taman">
-      <span class="modclass-badge">School Garden</span>
-      <img class="mc-photo" src="../assets/img/hall-r0003030.jpg" alt="A pond and garden on the Al Mazaya grounds">
+      <span class="modclass-badge">{{t100}}</span>
+      <img class="mc-photo" src="{{i23}}" alt="{{a15}}">
     </div>
     <div class="mc-scene" data-scene="musala">
-      <span class="modclass-badge">Musala</span>
-      <img class="mc-photo" src="../assets/img/quran-academy-r0002997.jpg" alt="The wudu area and musala at Al Mazaya">
+      <span class="modclass-badge">{{t101}}</span>
+      <img class="mc-photo" src="{{i24}}" alt="{{a16}}">
     </div>
   </div>
   <button class="mc-lb-close" onclick="mcCloseLB()" aria-label="Close">×</button>

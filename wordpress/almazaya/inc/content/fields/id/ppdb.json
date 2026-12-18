@@ -12,19 +12,19 @@
       "id": 2,
       "title": "Langkah Mudah",
       "subtitle": "Alur Pendaftaran",
-      "fields": 10
+      "fields": 4
     },
     {
       "id": 3,
       "title": "Dokumen",
       "subtitle": "Persyaratan Umum",
-      "fields": 23
+      "fields": 13
     },
     {
       "id": 4,
       "title": "Pertanyaan Umum",
       "subtitle": "FAQ PPDB",
-      "fields": 10
+      "fields": 4
     },
     {
       "id": 5,
@@ -43,7 +43,8 @@
       "hint": "Beranda / PPDB",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 58,
+      "order": 58
     },
     {
       "id": "t2",
@@ -54,7 +55,8 @@
       "hint": "Penerimaan Peserta Didik Baru",
       "section": 1,
       "tag": "h1",
-      "group": -1
+      "group": 128,
+      "order": 128
     },
     {
       "id": "t3",
@@ -65,7 +67,8 @@
       "hint": "Daftarkan putra-putri Anda sekarang dan bantu mereka mewujudkan mimpi menjadi generasi yang cerdas, berilmu, dan religi…",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 197,
+      "order": 197
     },
     {
       "id": "t4",
@@ -76,7 +79,8 @@
       "hint": "Daftar via Portal PSB ↗",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 364,
+      "order": 364
     },
     {
       "id": "u1",
@@ -87,7 +91,8 @@
       "hint": "https://psb.almazayaislamicschool.sch.id",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 364,
+      "order": 364
     },
     {
       "id": "t5",
@@ -98,7 +103,8 @@
       "hint": "Tanya via WhatsApp",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 501,
+      "order": 501
     },
     {
       "id": "u2",
@@ -109,7 +115,8 @@
       "hint": "https://wa.me/628115051123?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20PPDB",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 501,
+      "order": 501
     },
     {
       "id": "t6",
@@ -120,7 +127,8 @@
       "hint": "Langkah Mudah",
       "section": 2,
       "tag": "span",
-      "group": -1
+      "group": 844,
+      "order": 844
     },
     {
       "id": "t7",
@@ -131,7 +139,8 @@
       "hint": "Alur Pendaftaran",
       "section": 2,
       "tag": "h2",
-      "group": -1
+      "group": 892,
+      "order": 892
     },
     {
       "id": "t8",
@@ -142,7 +151,10 @@
       "hint": "Isi Formulir Online",
       "section": 2,
       "tag": "h3",
-      "group": -1
+      "group": "g1",
+      "zone": "step",
+      "zone_label": "Langkah",
+      "order": 995
     },
     {
       "id": "t9",
@@ -153,76 +165,13 @@
       "hint": "Daftar melalui Portal PSB resmi: psb.almazayaislamicschool.sch.id — buat akun, lengkapi data calon siswa.",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": "g1",
+      "zone": "step",
+      "zone_label": "Langkah",
+      "order": 995
     },
     {
       "id": "t10",
-      "type": "text",
-      "value": "Serahkan Berkas Persyaratan",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Serahkan Berkas Persyaratan",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t11",
-      "type": "text",
-      "value": "Unggah atau serahkan dokumen persyaratan ke sekolah (daftar lengkap di bawah).",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Unggah atau serahkan dokumen persyaratan ke sekolah (daftar lengkap di bawah).",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "Tes Seleksi &amp; Wawancara",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Tes Seleksi & Wawancara",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t13",
-      "type": "text",
-      "value": "Mengikuti tes akademik, wawancara orang tua, serta observasi bakat/minat calon siswa.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Mengikuti tes akademik, wawancara orang tua, serta observasi bakat/minat calon siswa.",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t14",
-      "type": "text",
-      "value": "Pengumuman &amp; Daftar Ulang",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Pengumuman & Daftar Ulang",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t15",
-      "type": "text",
-      "value": "Pengumuman hasil seleksi melalui WhatsApp/portal. Daftar ulang untuk mengamankan kursi.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Pengumuman hasil seleksi melalui WhatsApp/portal. Daftar ulang untuk mengamankan kursi.",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t16",
       "type": "text",
       "value": "Dokumen",
       "raw": true,
@@ -230,10 +179,11 @@
       "hint": "Dokumen",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2146,
+      "order": 2146
     },
     {
-      "id": "t17",
+      "id": "t11",
       "type": "text",
       "value": "Persyaratan <span class=\"tone\">Umum</span>",
       "raw": true,
@@ -241,10 +191,11 @@
       "hint": "Persyaratan Umum",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 2190,
+      "order": 2190
     },
     {
-      "id": "t18",
+      "id": "t12",
       "type": "text",
       "value": "Fotokopi Akta Kelahiran / KK",
       "raw": true,
@@ -252,54 +203,13 @@
       "hint": "Fotokopi Akta Kelahiran / KK",
       "section": 3,
       "tag": "li",
-      "group": 2292
+      "group": "g2",
+      "zone": "item",
+      "zone_label": "Persyaratan",
+      "order": 2292
     },
     {
-      "id": "t19",
-      "type": "text",
-      "value": "Fotokopi ijazah &amp; SKHUN (atau rapor terakhir untuk kelas awal)",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Fotokopi ijazah & SKHUN (atau rapor terakhir untuk kelas awal)",
-      "section": 3,
-      "tag": "li",
-      "group": 2471
-    },
-    {
-      "id": "t20",
-      "type": "text",
-      "value": "Pas foto berwarna 3×4 (3 lembar)",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Pas foto berwarna 3×4 (3 lembar)",
-      "section": 3,
-      "tag": "li",
-      "group": 2688
-    },
-    {
-      "id": "t21",
-      "type": "text",
-      "value": "Fotokopi kartu vaksinasi / surat sehat",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Fotokopi kartu vaksinasi / surat sehat",
-      "section": 3,
-      "tag": "li",
-      "group": 2871
-    },
-    {
-      "id": "t22",
-      "type": "text",
-      "value": "Mengisi formulir data orang tua &amp; wawancara",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Mengisi formulir data orang tua & wawancara",
-      "section": 3,
-      "tag": "li",
-      "group": 3060
-    },
-    {
-      "id": "t23",
+      "id": "t13",
       "type": "text",
       "value": "* Daftar persyaratan final diinformasikan oleh panitia PPDB saat pendaftaran.",
       "raw": true,
@@ -307,10 +217,11 @@
       "hint": "* Daftar persyaratan final diinformasikan oleh panitia PPDB saat pendaftaran.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 3268,
+      "order": 3268
     },
     {
-      "id": "t24",
+      "id": "t14",
       "type": "text",
       "value": "Agenda Penting",
       "raw": true,
@@ -318,10 +229,11 @@
       "hint": "Agenda Penting",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 3534,
+      "order": 3534
     },
     {
-      "id": "t25",
+      "id": "t15",
       "type": "text",
       "value": "Jadwal <span class=\"tone\">PPDB</span>",
       "raw": true,
@@ -329,10 +241,11 @@
       "hint": "Jadwal PPDB",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 3585,
+      "order": 3585
     },
     {
-      "id": "t26",
+      "id": "t16",
       "type": "text",
       "value": "Gelombang",
       "raw": true,
@@ -340,10 +253,11 @@
       "hint": "Gelombang",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3726,
+      "order": 3726
     },
     {
-      "id": "t27",
+      "id": "t17",
       "type": "text",
       "value": "Periode",
       "raw": true,
@@ -351,10 +265,11 @@
       "hint": "Periode",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3744,
+      "order": 3744
     },
     {
-      "id": "t28",
+      "id": "t18",
       "type": "text",
       "value": "Status",
       "raw": true,
@@ -362,10 +277,11 @@
       "hint": "Status",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3760,
+      "order": 3760
     },
     {
-      "id": "t29",
+      "id": "t19",
       "type": "text",
       "value": "Gel. 1",
       "raw": true,
@@ -373,10 +289,13 @@
       "hint": "Gel. 1",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3830
     },
     {
-      "id": "t30",
+      "id": "t20",
       "type": "text",
       "value": "Januari – Maret",
       "raw": true,
@@ -384,10 +303,13 @@
       "hint": "Januari – Maret",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3830
     },
     {
-      "id": "t31",
+      "id": "t21",
       "type": "text",
       "value": "Dibuka",
       "raw": true,
@@ -395,76 +317,13 @@
       "hint": "Dibuka",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3830
     },
     {
-      "id": "t32",
-      "type": "text",
-      "value": "Gel. 2",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Gel. 2",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t33",
-      "type": "text",
-      "value": "April – Mei",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "April – Mei",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t34",
-      "type": "text",
-      "value": "Dibuka",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Dibuka",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t35",
-      "type": "text",
-      "value": "Gel. 3",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Gel. 3",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t36",
-      "type": "text",
-      "value": "Juni",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Juni",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t37",
-      "type": "text",
-      "value": "Menunggu",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Menunggu",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t38",
+      "id": "t22",
       "type": "text",
       "value": "* Jadwal bersifat contoh — sesuaikan dengan pengumuman resmi panitia tiap tahun ajaran.",
       "raw": true,
@@ -472,10 +331,11 @@
       "hint": "* Jadwal bersifat contoh — sesuaikan dengan pengumuman resmi panitia tiap tahun ajaran.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 4088,
+      "order": 4088
     },
     {
-      "id": "t39",
+      "id": "t23",
       "type": "text",
       "value": "Pertanyaan Umum",
       "raw": true,
@@ -483,10 +343,11 @@
       "hint": "Pertanyaan Umum",
       "section": 4,
       "tag": "span",
-      "group": -1
+      "group": 4425,
+      "order": 4425
     },
     {
-      "id": "t40",
+      "id": "t24",
       "type": "text",
       "value": "FAQ <span class=\"tone\">PPDB</span>",
       "raw": true,
@@ -494,10 +355,11 @@
       "hint": "FAQ PPDB",
       "section": 4,
       "tag": "h2",
-      "group": -1
+      "group": 4475,
+      "order": 4475
     },
     {
-      "id": "t41",
+      "id": "t25",
       "type": "text",
       "value": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
       "raw": true,
@@ -505,10 +367,13 @@
       "hint": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
       "section": 4,
       "tag": "summary",
-      "group": -1
+      "group": "g4",
+      "zone": "item",
+      "zone_label": "FAQ",
+      "order": 4565
     },
     {
-      "id": "t42",
+      "id": "t26",
       "type": "text",
       "value": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan kemampuan masing-masing.",
       "raw": true,
@@ -516,76 +381,13 @@
       "hint": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan…",
       "section": 4,
       "tag": "p",
-      "group": -1
+      "group": "g4",
+      "zone": "item",
+      "zone_label": "FAQ",
+      "order": 4565
     },
     {
-      "id": "t43",
-      "type": "text",
-      "value": "Apakah sekolah menerima siswa non-muslim?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Apakah sekolah menerima siswa non-muslim?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t44",
-      "type": "text",
-      "value": "Sebagai sekolah berbasis Islam dengan pembinaan ibadah harian, silakan hubungi panitia PPDB melalui WhatsApp untuk informasi kebijakan terbaru.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Sebagai sekolah berbasis Islam dengan pembinaan ibadah harian, silakan hubungi panitia PPDB melalui WhatsApp untuk info…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t45",
-      "type": "text",
-      "value": "Bagaimana sistem biaya pendidikan?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Bagaimana sistem biaya pendidikan?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t46",
-      "type": "text",
-      "value": "Informasi rinci biaya pendaftaran dan pendidikan per jenjang dapat ditanyakan langsung ke panitia via WhatsApp +62 811-5051-123 atau datang langsung ke sekolah.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Informasi rinci biaya pendaftaran dan pendidikan per jenjang dapat ditanyakan langsung ke panitia via WhatsApp +62 811-…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t47",
-      "type": "text",
-      "value": "Apa saja jalur prestasi yang tersedia?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Apa saja jalur prestasi yang tersedia?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t48",
-      "type": "text",
-      "value": "Siswa berprestasi akademik/non-akademik (olimpiade, tahfidz, dll.) dapat memperoleh fasilitas khusus. Sampaikan portofolio saat mendaftar.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Siswa berprestasi akademik/non-akademik (olimpiade, tahfidz, dll.) dapat memperoleh fasilitas khusus. Sampaikan portofo…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t49",
+      "id": "t27",
       "type": "text",
       "value": "Kursi Terbatas",
       "raw": true,
@@ -593,10 +395,11 @@
       "hint": "Kursi Terbatas",
       "section": 5,
       "tag": "span",
-      "group": -1
+      "group": 5732,
+      "order": 5732
     },
     {
-      "id": "t50",
+      "id": "t28",
       "type": "text",
       "value": "Amankan Kursi Anak Anda Sekarang",
       "raw": true,
@@ -604,10 +407,11 @@
       "hint": "Amankan Kursi Anak Anda Sekarang",
       "section": 5,
       "tag": "h2",
-      "group": -1
+      "group": 5779,
+      "order": 5779
     },
     {
-      "id": "t51",
+      "id": "t29",
       "type": "text",
       "value": "Kuota setiap angkatan terbatas demi menjaga kualitas pembinaan personal.",
       "raw": true,
@@ -615,10 +419,11 @@
       "hint": "Kuota setiap angkatan terbatas demi menjaga kualitas pembinaan personal.",
       "section": 5,
       "tag": "p",
-      "group": -1
+      "group": 5825,
+      "order": 5825
     },
     {
-      "id": "t52",
+      "id": "t30",
       "type": "text",
       "value": "Daftar Online Sekarang",
       "raw": true,
@@ -626,7 +431,8 @@
       "hint": "Daftar Online Sekarang",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 5974,
+      "order": 5974
     },
     {
       "id": "u3",
@@ -637,10 +443,11 @@
       "hint": "https://psb.almazayaislamicschool.sch.id",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 5974,
+      "order": 5974
     },
     {
-      "id": "t53",
+      "id": "t31",
       "type": "text",
       "value": "Hubungi Kami",
       "raw": true,
@@ -648,7 +455,8 @@
       "hint": "Hubungi Kami",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 6110,
+      "order": 6110
     },
     {
       "id": "u4",
@@ -659,7 +467,276 @@
       "hint": "index.html#kontak-info",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 6110,
+      "order": 6110
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "title": "Alur pendaftaran",
+      "item_label": "Langkah",
+      "section": 2,
+      "order": 995,
+      "zones": [
+        {
+          "name": "step",
+          "label": "Langkah",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t8",
+          "type": "text",
+          "value": "Isi Formulir Online",
+          "raw": true,
+          "label": "Subjudul",
+          "hint": "Isi Formulir Online",
+          "section": 2,
+          "tag": "h3",
+          "group": "g1",
+          "zone": "step",
+          "zone_label": "Langkah",
+          "order": 995
+        },
+        {
+          "id": "t9",
+          "type": "text",
+          "value": "Daftar melalui Portal PSB resmi: <strong>psb.almazayaislamicschool.sch.id</strong> — buat akun, lengkapi data calon siswa.",
+          "raw": true,
+          "label": "Paragraf",
+          "hint": "Daftar melalui Portal PSB resmi: psb.almazayaislamicschool.sch.id — buat akun, lengkapi data calon siswa.",
+          "section": 2,
+          "tag": "p",
+          "group": "g1",
+          "zone": "step",
+          "zone_label": "Langkah",
+          "order": 995
+        }
+      ],
+      "items": [
+        {
+          "_key": "g1-1",
+          "t8": "Isi Formulir Online",
+          "t9": "Daftar melalui Portal PSB resmi: <strong>psb.almazayaislamicschool.sch.id</strong> — buat akun, lengkapi data calon siswa."
+        },
+        {
+          "_key": "g1-2",
+          "t8": "Serahkan Berkas Persyaratan",
+          "t9": "Unggah atau serahkan dokumen persyaratan ke sekolah (daftar lengkap di bawah)."
+        },
+        {
+          "_key": "g1-3",
+          "t8": "Tes Seleksi &amp; Wawancara",
+          "t9": "Mengikuti tes akademik, wawancara orang tua, serta observasi bakat/minat calon siswa."
+        },
+        {
+          "_key": "g1-4",
+          "t8": "Pengumuman &amp; Daftar Ulang",
+          "t9": "Pengumuman hasil seleksi melalui WhatsApp/portal. Daftar ulang untuk mengamankan kursi."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "Dokumen persyaratan",
+      "item_label": "Persyaratan",
+      "section": 3,
+      "order": 2292,
+      "zones": [
+        {
+          "name": "item",
+          "label": "Persyaratan",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t12",
+          "type": "text",
+          "value": "Fotokopi Akta Kelahiran / KK",
+          "raw": true,
+          "label": "Butir daftar",
+          "hint": "Fotokopi Akta Kelahiran / KK",
+          "section": 3,
+          "tag": "li",
+          "group": "g2",
+          "zone": "item",
+          "zone_label": "Persyaratan",
+          "order": 2292
+        }
+      ],
+      "items": [
+        {
+          "_key": "g2-1",
+          "t12": "Fotokopi Akta Kelahiran / KK"
+        },
+        {
+          "_key": "g2-2",
+          "t12": "Fotokopi ijazah &amp; SKHUN (atau rapor terakhir untuk kelas awal)"
+        },
+        {
+          "_key": "g2-3",
+          "t12": "Pas foto berwarna 3×4 (3 lembar)"
+        },
+        {
+          "_key": "g2-4",
+          "t12": "Fotokopi kartu vaksinasi / surat sehat"
+        },
+        {
+          "_key": "g2-5",
+          "t12": "Mengisi formulir data orang tua &amp; wawancara"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "Jadwal PPDB",
+      "item_label": "Baris",
+      "section": 3,
+      "order": 3830,
+      "zones": [
+        {
+          "name": "row",
+          "label": "Baris",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t19",
+          "type": "text",
+          "value": "Gel. 1",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "Gel. 1",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3830
+        },
+        {
+          "id": "t20",
+          "type": "text",
+          "value": "Januari – Maret",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "Januari – Maret",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3830
+        },
+        {
+          "id": "t21",
+          "type": "text",
+          "value": "Dibuka",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "Dibuka",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3830
+        }
+      ],
+      "items": [
+        {
+          "_key": "g3-1",
+          "t19": "Gel. 1",
+          "t20": "Januari – Maret",
+          "t21": "Dibuka"
+        },
+        {
+          "_key": "g3-2",
+          "t19": "Gel. 2",
+          "t20": "April – Mei",
+          "t21": "Dibuka"
+        },
+        {
+          "_key": "g3-3",
+          "t19": "Gel. 3",
+          "t20": "Juni",
+          "t21": "Menunggu"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "Pertanyaan umum",
+      "item_label": "FAQ",
+      "section": 4,
+      "order": 4565,
+      "zones": [
+        {
+          "name": "item",
+          "label": "FAQ",
+          "state": {
+            "type": "attr",
+            "attr": "open",
+            "first": true
+          }
+        }
+      ],
+      "fields": [
+        {
+          "id": "t25",
+          "type": "text",
+          "value": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
+          "raw": true,
+          "label": "Pertanyaan",
+          "hint": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
+          "section": 4,
+          "tag": "summary",
+          "group": "g4",
+          "zone": "item",
+          "zone_label": "FAQ",
+          "order": 4565
+        },
+        {
+          "id": "t26",
+          "type": "text",
+          "value": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan kemampuan masing-masing.",
+          "raw": true,
+          "label": "Paragraf",
+          "hint": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan…",
+          "section": 4,
+          "tag": "p",
+          "group": "g4",
+          "zone": "item",
+          "zone_label": "FAQ",
+          "order": 4565
+        }
+      ],
+      "items": [
+        {
+          "_key": "g4-1",
+          "t25": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
+          "t26": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan kemampuan masing-masing."
+        },
+        {
+          "_key": "g4-2",
+          "t25": "Apakah sekolah menerima siswa non-muslim?",
+          "t26": "Sebagai sekolah berbasis Islam dengan pembinaan ibadah harian, silakan hubungi panitia PPDB melalui WhatsApp untuk informasi kebijakan terbaru."
+        },
+        {
+          "_key": "g4-3",
+          "t25": "Bagaimana sistem biaya pendidikan?",
+          "t26": "Informasi rinci biaya pendaftaran dan pendidikan per jenjang dapat ditanyakan langsung ke panitia via WhatsApp +62 811-5051-123 atau datang langsung ke sekolah."
+        },
+        {
+          "_key": "g4-4",
+          "t25": "Apa saja jalur prestasi yang tersedia?",
+          "t26": "Siswa berprestasi akademik/non-akademik (olimpiade, tahfidz, dll.) dapat memperoleh fasilitas khusus. Sampaikan portofolio saat mendaftar."
+        }
+      ]
     }
   ]
 }

@@ -182,3 +182,147 @@
   color: #50575e;
   font-size: 13px;
 }
+
+/* Repeat groups (collections that staff can add to, reorder and remove) */
+.almazaya-group {
+  margin: 10px 0 16px;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.almazaya-group.is-reset {
+  border-color: #dba617;
+  box-shadow: 0 0 0 1px #dba617;
+}
+
+.almazaya-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f1;
+  background: #f6f7f7;
+  border-radius: 6px 6px 0 0;
+}
+
+.almazaya-group__title {
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.almazaya-group__count {
+  color: #646970;
+  font-size: 12px;
+}
+
+.almazaya-group__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.almazaya-group__actions .button-link {
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.almazaya-group__note {
+  flex-basis: 100%;
+  color: #8a6100;
+  font-size: 12px;
+}
+
+.almazaya-items {
+  padding: 4px 10px 10px;
+}
+
+.almazaya-item {
+  margin: 8px 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fdfdfd;
+}
+
+.almazaya-item[open] {
+  background: #fff;
+}
+
+.almazaya-item > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.almazaya-item > summary:hover {
+  background: #f6f7f7;
+}
+
+.almazaya-item__num {
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #1d2327;
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.almazaya-item__title {
+  flex: 1 1 auto;
+  font-weight: 600;
+  color: #1d2327;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.almazaya-item__key {
+  flex: none;
+  color: #a7aaad;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 10px;
+}
+
+.almazaya-item__body {
+  padding: 0 10px 10px;
+  border-top: 1px solid #f0f0f1;
+}
+
+.almazaya-item__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 2px;
+}
+
+.almazaya-item__tools .button-link-delete {
+  margin-left: auto;
+  text-decoration: none;
+}
+
+.almazaya-zone {
+  margin-top: 6px;
+}
+
+.almazaya-zone__title {
+  margin: 10px 0 0;
+  color: #646970;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.almazaya-item .almazaya-field {
+  padding: 8px 0 10px;
+}

@@ -61,7 +61,8 @@
       "hint": "Home / Programs",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 58,
+      "order": 58
     },
     {
       "id": "t2",
@@ -72,7 +73,8 @@
       "hint": "Our Programs",
       "section": 1,
       "tag": "h1",
-      "group": -1
+      "group": 129,
+      "order": 129
     },
     {
       "id": "t3",
@@ -83,7 +85,8 @@
       "hint": "From early childhood through secondary — Accredited A with the Merdeka Curriculum grounded in Islamic education.",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 181,
+      "order": 181
     },
     {
       "id": "t4",
@@ -94,7 +97,8 @@
       "hint": "Education Levels",
       "section": 2,
       "tag": "span",
-      "group": -1
+      "group": 470,
+      "order": 470
     },
     {
       "id": "t5",
@@ -105,7 +109,8 @@
       "hint": "Al Mazaya Programs",
       "section": 2,
       "tag": "h2",
-      "group": -1
+      "group": 521,
+      "order": 521
     },
     {
       "id": "t6",
@@ -116,7 +121,8 @@
       "hint": "Three levels running, one goal: intellectual, faithful, and worship-loving graduates. SD Al Mazaya follows in 2027.",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": 581,
+      "order": 581
     },
     {
       "id": "t7",
@@ -127,7 +133,8 @@
       "hint": "MMI Preschool · Authentic Montessori",
       "section": 2,
       "tag": "div",
-      "group": 820
+      "group": 820,
+      "order": 820
     },
     {
       "id": "t8",
@@ -138,7 +145,8 @@
       "hint": "Preschool & Playgroup",
       "section": 2,
       "tag": "h3",
-      "group": -1
+      "group": 917,
+      "order": 917
     },
     {
       "id": "t9",
@@ -149,7 +157,8 @@
       "hint": "Kalimantan's only authentic Montessori — partnership with MMI Singapore. Ages 6 months to 6 years with child-led learni…",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": 962,
+      "order": 962
     },
     {
       "id": "t10",
@@ -160,7 +169,8 @@
       "hint": "Learn More",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1102,
+      "order": 1102
     },
     {
       "id": "u1",
@@ -171,7 +181,8 @@
       "hint": "#mmi",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1102,
+      "order": 1102
     },
     {
       "id": "t11",
@@ -182,7 +193,8 @@
       "hint": "JHS · Accredited A",
       "section": 2,
       "tag": "div",
-      "group": 1262
+      "group": 1262,
+      "order": 1262
     },
     {
       "id": "t12",
@@ -193,7 +205,8 @@
       "hint": "Junior High School",
       "section": 2,
       "tag": "h3",
-      "group": -1
+      "group": 1341,
+      "order": 1341
     },
     {
       "id": "t13",
@@ -204,7 +217,8 @@
       "hint": "Strong academic & character foundation: grade-7 English Camp, gradual tahfidz, and daily English & Arabic practice.",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": 1379,
+      "order": 1379
     },
     {
       "id": "t14",
@@ -215,7 +229,8 @@
       "hint": "Learn More",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1520,
+      "order": 1520
     },
     {
       "id": "u2",
@@ -226,7 +241,8 @@
       "hint": "#smp",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1520,
+      "order": 1520
     },
     {
       "id": "t15",
@@ -237,7 +253,8 @@
       "hint": "SHS · Accredited A",
       "section": 2,
       "tag": "div",
-      "group": 1684
+      "group": 1684,
+      "order": 1684
     },
     {
       "id": "t16",
@@ -248,7 +265,8 @@
       "hint": "Senior High School",
       "section": 2,
       "tag": "h3",
-      "group": -1
+      "group": 1763,
+      "order": 1763
     },
     {
       "id": "t17",
@@ -259,7 +277,8 @@
       "hint": "Preparation for top state universities (UI, ULM, ITS, ITB) with science olympiad coaching, debate, and advanced tahfidz.",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": 1801,
+      "order": 1801
     },
     {
       "id": "t18",
@@ -270,7 +289,8 @@
       "hint": "Learn More",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1939,
+      "order": 1939
     },
     {
       "id": "u3",
@@ -281,7 +301,8 @@
       "hint": "#sma",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 1939,
+      "order": 1939
     },
     {
       "id": "u4",
@@ -292,7 +313,8 @@
       "hint": "#sd",
       "section": 2,
       "tag": "a",
-      "group": -1
+      "group": 2040,
+      "order": 2040
     },
     {
       "id": "t19",
@@ -303,7 +325,8 @@
       "hint": "Planned 2027",
       "section": 2,
       "tag": "span",
-      "group": -1
+      "group": 2086,
+      "order": 2086
     },
     {
       "id": "t20",
@@ -314,7 +337,8 @@
       "hint": "SD Al Mazaya — the next level in our education journey.",
       "section": 2,
       "tag": "span",
-      "group": -1
+      "group": 2141,
+      "order": 2141
     },
     {
       "id": "t21",
@@ -325,7 +349,8 @@
       "hint": "Preschool · Modern Montessori International",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2474,
+      "order": 2474
     },
     {
       "id": "t22",
@@ -336,7 +361,8 @@
       "hint": "MMI Al Mazaya Preschool",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 2552,
+      "order": 2552
     },
     {
       "id": "t23",
@@ -347,7 +373,8 @@
       "hint": "In partnership with MMI Singapore , Al Mazaya brings authentic Montessori education to Kalimantan for the first time. T…",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 2617,
+      "order": 2617
     },
     {
       "id": "t24",
@@ -358,7 +385,8 @@
       "hint": "Mum & Me (ages 6–24 months) — early stimulation with parents",
       "section": 3,
       "tag": "li",
-      "group": 2944
+      "group": 2944,
+      "order": 2944
     },
     {
       "id": "t25",
@@ -369,7 +397,8 @@
       "hint": "Playgroup (ages 2–3) — structured Montessori play",
       "section": 3,
       "tag": "li",
-      "group": 3159
+      "group": 3159,
+      "order": 3159
     },
     {
       "id": "t26",
@@ -380,7 +409,8 @@
       "hint": "Montessori Kinderworld (ages 3–6) — full curriculum programme",
       "section": 3,
       "tag": "li",
-      "group": 3359
+      "group": 3359,
+      "order": 3359
     },
     {
       "id": "t27",
@@ -391,7 +421,8 @@
       "hint": "Hands-on learning with authentic Montessori materials",
       "section": 3,
       "tag": "li",
-      "group": 3571
+      "group": 3571,
+      "order": 3571
     },
     {
       "id": "t28",
@@ -402,7 +433,8 @@
       "hint": "0811-465-4040 @modernmontessoribanjarmasin",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 3785,
+      "order": 3785
     },
     {
       "id": "i1",
@@ -413,7 +445,8 @@
       "hint": "../assets/img/overseas-img-8661-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 5034,
+      "order": 5034,
       "alt": "a1"
     },
     {
@@ -425,7 +458,8 @@
       "hint": "MMI Preschool Al Mazaya Photo",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 5034,
+      "order": 5034,
       "image": "i1"
     },
     {
@@ -437,7 +471,8 @@
       "hint": "MMI Preschool Al Mazaya Photo",
       "section": 3,
       "tag": "div",
-      "group": 4966
+      "group": 4966,
+      "order": 4966
     },
     {
       "id": "t30",
@@ -448,7 +483,8 @@
       "hint": "Planned 2027",
       "section": 4,
       "tag": "span",
-      "group": -1
+      "group": 5361,
+      "order": 5361
     },
     {
       "id": "t31",
@@ -459,7 +495,8 @@
       "hint": "Elementary School",
       "section": 4,
       "tag": "h2",
-      "group": -1
+      "group": 5418,
+      "order": 5418
     },
     {
       "id": "t32",
@@ -470,7 +507,8 @@
       "hint": "As part of building a complete educational journey — from early childhood through secondary — SD Al Mazaya is planned t…",
       "section": 4,
       "tag": "p",
-      "group": -1
+      "group": 5479,
+      "order": 5479
     },
     {
       "id": "t33",
@@ -481,7 +519,8 @@
       "hint": "Continues the learning foundation from MMI Preschool",
       "section": 4,
       "tag": "li",
-      "group": 5689
+      "group": 5689,
+      "order": 5689
     },
     {
       "id": "t34",
@@ -492,7 +531,8 @@
       "hint": "Bridges students into Al Mazaya Junior High",
       "section": 4,
       "tag": "li",
-      "group": 5894
+      "group": 5894,
+      "order": 5894
     },
     {
       "id": "t35",
@@ -503,7 +543,8 @@
       "hint": "Planned to open in 2027",
       "section": 4,
       "tag": "li",
-      "group": 6090
+      "group": 6090,
+      "order": 6090
     },
     {
       "id": "t36",
@@ -514,7 +555,8 @@
       "hint": "See the school timeline →",
       "section": 4,
       "tag": "a",
-      "group": -1
+      "group": 6278,
+      "order": 6278
     },
     {
       "id": "u5",
@@ -525,7 +567,8 @@
       "hint": "../tentang.html#sejarah",
       "section": 4,
       "tag": "a",
-      "group": -1
+      "group": 6278,
+      "order": 6278
     },
     {
       "id": "t37",
@@ -536,7 +579,8 @@
       "hint": "2027",
       "section": 4,
       "tag": "span",
-      "group": -1
+      "group": 6466,
+      "order": 6466
     },
     {
       "id": "t38",
@@ -547,7 +591,8 @@
       "hint": "Planned opening",
       "section": 4,
       "tag": "span",
-      "group": -1
+      "group": 6508,
+      "order": 6508
     },
     {
       "id": "t39",
@@ -558,7 +603,8 @@
       "hint": "JHS · Accredited A",
       "section": 5,
       "tag": "span",
-      "group": -1
+      "group": 6711,
+      "order": 6711
     },
     {
       "id": "t40",
@@ -569,7 +615,8 @@
       "hint": "Junior High School",
       "section": 5,
       "tag": "h2",
-      "group": -1
+      "group": 6764,
+      "order": 6764
     },
     {
       "id": "t41",
@@ -580,7 +627,8 @@
       "hint": "Future foundations start in grade 7: the Foundation Program at the start of each year — 2 months of culture-building ma…",
       "section": 5,
       "tag": "p",
-      "group": -1
+      "group": 6824,
+      "order": 6824
     },
     {
       "id": "t42",
@@ -591,7 +639,8 @@
       "hint": "3-month Foundation Program: culture matriculation + English Quarantine",
       "section": 5,
       "tag": "li",
-      "group": 7222
+      "group": 7222,
+      "order": 7222
     },
     {
       "id": "t43",
@@ -602,7 +651,8 @@
       "hint": "English Camp — tutors from Kampung Inggris Pare, Kediri",
       "section": 5,
       "tag": "li",
-      "group": 7443
+      "group": 7443,
+      "order": 7443
     },
     {
       "id": "t44",
@@ -613,7 +663,8 @@
       "hint": "Step-by-step tahfidz with per-semester targets",
       "section": 5,
       "tag": "li",
-      "group": 7649
+      "group": 7649,
+      "order": 7649
     },
     {
       "id": "t45",
@@ -624,7 +675,8 @@
       "hint": "Science Camp — real-world projects (lobster farming)",
       "section": 5,
       "tag": "li",
-      "group": 7846
+      "group": 7846,
+      "order": 7846
     },
     {
       "id": "t46",
@@ -635,7 +687,8 @@
       "hint": "Early science olympiad coaching (4 national medals in 2024)",
       "section": 5,
       "tag": "li",
-      "group": 8049
+      "group": 8049,
+      "order": 8049
     },
     {
       "id": "i2",
@@ -646,7 +699,8 @@
       "hint": "../assets/img/junior-high-school-r0003026.jpg",
       "section": 5,
       "tag": "img",
-      "group": -1,
+      "group": 8346,
+      "order": 8346,
       "alt": "a2"
     },
     {
@@ -658,7 +712,8 @@
       "hint": "JHS Students Photo",
       "section": 5,
       "tag": "img",
-      "group": -1,
+      "group": 8346,
+      "order": 8346,
       "image": "i2"
     },
     {
@@ -670,7 +725,8 @@
       "hint": "JHS Students Photo",
       "section": 5,
       "tag": "div",
-      "group": 8278
+      "group": 8278,
+      "order": 8278
     },
     {
       "id": "t48",
@@ -681,7 +737,8 @@
       "hint": "SHS · Accredited A",
       "section": 6,
       "tag": "span",
-      "group": -1
+      "group": 8613,
+      "order": 8613
     },
     {
       "id": "t49",
@@ -692,7 +749,8 @@
       "hint": "Senior High School",
       "section": 6,
       "tag": "h2",
-      "group": -1
+      "group": 8666,
+      "order": 8666
     },
     {
       "id": "t50",
@@ -703,7 +761,8 @@
       "hint": "Maximum preparation for top state universities. Our graduates have been accepted at UI, ULM, ITS, and ITB — including g…",
       "section": 6,
       "tag": "p",
-      "group": -1
+      "group": 8726,
+      "order": 8726
     },
     {
       "id": "t51",
@@ -714,7 +773,8 @@
       "hint": "Super Camp — project-based learning in Math, Physics, Chemistry",
       "section": 6,
       "tag": "li",
-      "group": 9013
+      "group": 9013,
+      "order": 9013
     },
     {
       "id": "t52",
@@ -725,7 +785,8 @@
       "hint": "Students Club & Enrichment — talent coaching + individual mentoring",
       "section": 6,
       "tag": "li",
-      "group": 9227
+      "group": 9227,
+      "order": 9227
     },
     {
       "id": "t53",
@@ -736,7 +797,8 @@
       "hint": "Intensive UTBK & university-invitation-track coaching",
       "section": 6,
       "tag": "li",
-      "group": 9449
+      "group": 9449,
+      "order": 9449
     },
     {
       "id": "t54",
@@ -747,7 +809,8 @@
       "hint": "Advanced tahfidz & 30-juz hafizh recognition",
       "section": 6,
       "tag": "li",
-      "group": 9657
+      "group": 9657,
+      "order": 9657
     },
     {
       "id": "t55",
@@ -758,7 +821,8 @@
       "hint": "Cambridge English certification for world-standard graduation",
       "section": 6,
       "tag": "li",
-      "group": 9856
+      "group": 9856,
+      "order": 9856
     },
     {
       "id": "i3",
@@ -769,7 +833,8 @@
       "hint": "../assets/img/senior-high-school-p.jpg",
       "section": 6,
       "tag": "img",
-      "group": -1,
+      "group": 10160,
+      "order": 10160,
       "alt": "a3"
     },
     {
@@ -781,7 +846,8 @@
       "hint": "SHS Students Photo",
       "section": 6,
       "tag": "img",
-      "group": -1,
+      "group": 10160,
+      "order": 10160,
       "image": "i3"
     },
     {
@@ -793,7 +859,8 @@
       "hint": "SHS Students Photo",
       "section": 6,
       "tag": "div",
-      "group": 10087
+      "group": 10087,
+      "order": 10087
     },
     {
       "id": "t57",
@@ -804,7 +871,8 @@
       "hint": "Student Life",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 10403,
+      "order": 10403
     },
     {
       "id": "t58",
@@ -815,7 +883,8 @@
       "hint": "Extracurriculars & Traditions",
       "section": 7,
       "tag": "h2",
-      "group": -1
+      "group": 10450,
+      "order": 10450
     },
     {
       "id": "t59",
@@ -826,7 +895,8 @@
       "hint": "Talent discovery and character building through regular school activities.",
       "section": 7,
       "tag": "p",
-      "group": -1
+      "group": 10525,
+      "order": 10525
     },
     {
       "id": "t60",
@@ -837,7 +907,8 @@
       "hint": "✦ Tahfidz Camp & T3Q",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 10660,
+      "order": 10660
     },
     {
       "id": "t61",
@@ -848,7 +919,8 @@
       "hint": "✦ Super Camp (Math, Physics, Chemistry)",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 10735,
+      "order": 10735
     },
     {
       "id": "t62",
@@ -859,7 +931,8 @@
       "hint": "✦ Science Camp & Lobster Farming",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 10825,
+      "order": 10825
     },
     {
       "id": "t63",
@@ -870,7 +943,8 @@
       "hint": "✦ English Camp & English Talent Show",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 10912,
+      "order": 10912
     },
     {
       "id": "t64",
@@ -881,7 +955,8 @@
       "hint": "✦ Science & Language Olympiad",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11003,
+      "order": 11003
     },
     {
       "id": "t65",
@@ -892,7 +967,8 @@
       "hint": "✦ Bilingual Debate Club",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11087,
+      "order": 11087
     },
     {
       "id": "t66",
@@ -903,7 +979,8 @@
       "hint": "✦ Robotics",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11161,
+      "order": 11161
     },
     {
       "id": "t67",
@@ -914,7 +991,8 @@
       "hint": "✦ Archery & Karate",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11222,
+      "order": 11222
     },
     {
       "id": "t68",
@@ -925,7 +1003,8 @@
       "hint": "✦ Saman Dance",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11295,
+      "order": 11295
     },
     {
       "id": "t69",
@@ -936,7 +1015,8 @@
       "hint": "✦ Basketball, Badminton & Futsal",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11359,
+      "order": 11359
     },
     {
       "id": "t70",
@@ -947,7 +1027,8 @@
       "hint": "✦ Digital Economy & Entrepreneurship",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11446,
+      "order": 11446
     },
     {
       "id": "t71",
@@ -958,7 +1039,8 @@
       "hint": "✦ Market Day & Ramadhan Charity Day",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11537,
+      "order": 11537
     },
     {
       "id": "t72",
@@ -969,7 +1051,8 @@
       "hint": "✦ Overseas Trip (6 countries)",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11627,
+      "order": 11627
     },
     {
       "id": "t73",
@@ -980,7 +1063,8 @@
       "hint": "✦ Scouts (Pramuka)",
       "section": 7,
       "tag": "span",
-      "group": -1
+      "group": 11707,
+      "order": 11707
     },
     {
       "id": "t74",
@@ -991,7 +1075,8 @@
       "hint": "Join Us →",
       "section": 7,
       "tag": "a",
-      "group": -1
+      "group": 11856,
+      "order": 11856
     },
     {
       "id": "u6",
@@ -1002,7 +1087,8 @@
       "hint": "ppdb.html",
       "section": 7,
       "tag": "a",
-      "group": -1
+      "group": 11856,
+      "order": 11856
     },
     {
       "id": "t75",
@@ -1013,7 +1099,8 @@
       "hint": "Facilities",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 12079,
+      "order": 12079
     },
     {
       "id": "t76",
@@ -1024,7 +1111,8 @@
       "hint": "Optimal Learning Support",
       "section": 8,
       "tag": "h2",
-      "group": -1
+      "group": 12124,
+      "order": 12124
     },
     {
       "id": "i4",
@@ -1035,7 +1123,8 @@
       "hint": "../assets/img/quran-academy-r0002997.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12304,
+      "order": 12304,
       "alt": "a4"
     },
     {
@@ -1047,7 +1136,8 @@
       "hint": "Musala · Heart of worship &amp; din",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12304,
+      "order": 12304,
       "image": "i4"
     },
     {
@@ -1059,7 +1149,8 @@
       "hint": "Musala · Heart of worship & din",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 12417,
+      "order": 12417
     },
     {
       "id": "i5",
@@ -1070,7 +1161,8 @@
       "hint": "../assets/img/classroom-r0003044.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12545,
+      "order": 12545,
       "alt": "a5"
     },
     {
@@ -1082,7 +1174,8 @@
       "hint": "Computer &amp; IT Lab · Coding &amp; digital literacy",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12545,
+      "order": 12545,
       "image": "i5"
     },
     {
@@ -1094,7 +1187,8 @@
       "hint": "Computer & IT Lab · Coding & digital literacy",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 12672,
+      "order": 12672
     },
     {
       "id": "i6",
@@ -1105,7 +1199,8 @@
       "hint": "../assets/img/hello-world-wis.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12816,
+      "order": 12816,
       "alt": "a6"
     },
     {
@@ -1117,7 +1212,8 @@
       "hint": "Library · References &amp; Islamic literature",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 12816,
+      "order": 12816,
       "image": "i6"
     },
     {
@@ -1129,7 +1225,8 @@
       "hint": "Library · References & Islamic literature",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 12932,
+      "order": 12932
     },
     {
       "id": "i7",
@@ -1140,7 +1237,8 @@
       "hint": "../assets/img/english-talent-show-screenshot-20230829-131851.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13071,
+      "order": 13071,
       "alt": "a7"
     },
     {
@@ -1152,7 +1250,8 @@
       "hint": "English Zone · Cambridge immersion",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13071,
+      "order": 13071,
       "image": "i7"
     },
     {
@@ -1164,7 +1263,8 @@
       "hint": "English Zone · Cambridge immersion",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 13207,
+      "order": 13207
     },
     {
       "id": "i8",
@@ -1175,7 +1275,8 @@
       "hint": "../assets/img/laboratory-r0003078.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13327,
+      "order": 13327,
       "alt": "a8"
     },
     {
@@ -1187,7 +1288,8 @@
       "hint": "Biology Lab · Hands-on science",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13327,
+      "order": 13327,
       "image": "i8"
     },
     {
@@ -1199,7 +1301,8 @@
       "hint": "Biology Lab · Hands-on science",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 13432,
+      "order": 13432
     },
     {
       "id": "i9",
@@ -1210,7 +1313,8 @@
       "hint": "../assets/img/hall-r0003030.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13555,
+      "order": 13555,
       "alt": "a9"
     },
     {
@@ -1222,7 +1326,8 @@
       "hint": "Indoor Field · Sports &amp; ceremonies",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13555,
+      "order": 13555,
       "image": "i9"
     },
     {
@@ -1234,7 +1339,8 @@
       "hint": "Indoor Field · Sports & ceremonies",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 13662,
+      "order": 13662
     },
     {
       "id": "i10",
@@ -1245,7 +1351,8 @@
       "hint": "../assets/img/laboratory-r0003095.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13788,
+      "order": 13788,
       "alt": "a10"
     },
     {
@@ -1257,7 +1364,8 @@
       "hint": "Physics &amp; Chemistry · Experiments",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 13788,
+      "order": 13788,
       "image": "i10"
     },
     {
@@ -1269,7 +1377,8 @@
       "hint": "Physics & Chemistry · Experiments",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 13900,
+      "order": 13900
     },
     {
       "id": "i11",
@@ -1280,7 +1389,8 @@
       "hint": "../assets/img/home-0011.jpg",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 14028,
+      "order": 14028,
       "alt": "a11"
     },
     {
@@ -1292,7 +1402,8 @@
       "hint": "Outdoor Field · Activities &amp; tournaments",
       "section": 8,
       "tag": "img",
-      "group": -1,
+      "group": 14028,
+      "order": 14028,
       "image": "i11"
     },
     {
@@ -1304,7 +1415,8 @@
       "hint": "Outdoor Field · Activities & tournaments",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14137,
+      "order": 14137
     },
     {
       "id": "t85",
@@ -1315,7 +1427,8 @@
       "hint": "English Zone Room",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14277,
+      "order": 14277
     },
     {
       "id": "t86",
@@ -1326,7 +1439,8 @@
       "hint": "Integrated Science Labs",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14338,
+      "order": 14338
     },
     {
       "id": "t87",
@@ -1337,7 +1451,8 @@
       "hint": "Futsal Field",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14405,
+      "order": 14405
     },
     {
       "id": "t88",
@@ -1348,7 +1463,8 @@
       "hint": "Basketball Court",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14461,
+      "order": 14461
     },
     {
       "id": "t89",
@@ -1359,7 +1475,8 @@
       "hint": "Internet & WiFi",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14521,
+      "order": 14521
     },
     {
       "id": "t90",
@@ -1370,7 +1487,8 @@
       "hint": "Air-Conditioned Classrooms",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14584,
+      "order": 14584
     },
     {
       "id": "t91",
@@ -1381,7 +1499,8 @@
       "hint": "Virtual Class",
       "section": 8,
       "tag": "span",
-      "group": -1
+      "group": 14654,
+      "order": 14654
     },
     {
       "id": "t92",
@@ -1392,7 +1511,9 @@
       "hint": "* Facility list will be updated with the latest official school data.",
       "section": 8,
       "tag": "p",
-      "group": -1
+      "group": 14720,
+      "order": 14720
     }
-  ]
+  ],
+  "groups": []
 }

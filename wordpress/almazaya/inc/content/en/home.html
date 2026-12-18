@@ -8,41 +8,28 @@
             <h1>{{t2}}</h1>
             <p>{{t3}}</p>
             <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{u1}}">{{t4}}</a><a class="btn btn-outline btn-lg" href="{{u2}}">{{t5}}</a></div>
-            <ul class="hero-benefits"><li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>{{t6}}</li><li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>{{t7}}</li><li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>{{t8}}</li><li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>{{t9}}</li></ul>
+            <ul class="hero-benefits">{{#g2:item}}<li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>{{t6}}</li>{{/g2:item}}</ul>
           </div>
           <figure class="hero-media">
             <img src="{{i1}}" alt="{{a1}}" fetchpriority="high">
           </figure>
         </div>
       </div>
-      <div class="hero-slide">
+      {{#g1:slide}}<div class="hero-slide">
         <div class="container hero-inner">
           <div class="hero-copy">
-            <span class="kicker">{{t10}}</span>
-            <h2 class="hero-title">{{t11}}</h2>
-            <p>{{t12}}</p>
-            <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{u3}}" target="_blank" rel="noopener">{{t13}}</a><a class="btn btn-outline btn-lg" href="{{u4}}">{{t14}}</a></div>
+            <span class="kicker">{{t7}}</span>
+            <h2 class="hero-title">{{t8}}</h2>
+            <p>{{t9}}</p>
+            <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{u3}}" target="_blank" rel="noopener">{{t10}}</a><a class="btn btn-outline btn-lg" href="{{u4}}">{{t11}}</a></div>
             
           </div>
           <figure class="hero-media">
             <img src="{{i2}}" alt="{{a2}}" loading="lazy">
           </figure>
         </div>
-      </div>
-      <div class="hero-slide">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <span class="kicker">{{t15}}</span>
-            <h2 class="hero-title">{{t16}}</h2>
-            <p>{{t17}}</p>
-            <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{u5}}" target="_blank" rel="noopener">{{t18}}</a><a class="btn btn-outline btn-lg" href="{{u6}}">{{t19}}</a></div>
-            
-          </div>
-          <figure class="hero-media">
-            <img src="{{i3}}" alt="{{a3}}" loading="lazy">
-          </figure>
-        </div>
-      </div>
+      </div>{{/g1:slide}}
+      
     </div>
   </div>
 </section>
@@ -50,10 +37,10 @@
 <div class="stats-strip">
   <div class="container">
     <div class="stats-grid">
-      <div class="stat"><span class="stat-num">{{t20}}</span><span class="stat-label">{{t21}}</span><span class="stat-note">{{t22}}</span></div>
-      <div class="stat"><span class="stat-num">{{t23}}</span><span class="stat-label">{{t24}}</span><span class="stat-note">{{t25}}</span></div>
-      <div class="stat"><span class="stat-num">{{t26}}</span><span class="stat-label">{{t27}}</span><span class="stat-note">{{t28}}</span></div>
-      <div class="stat"><span class="stat-num">{{t29}}</span><span class="stat-label">{{t30}}</span><span class="stat-note">{{t31}}</span></div>
+      {{#g8:item}}<div class="stat"><span class="stat-num">{{t12}}</span><span class="stat-label">{{t13}}</span><span class="stat-note">{{t14}}</span></div>{{/g8:item}}
+      
+      
+      
     </div>
   </div>
 </div>
@@ -62,49 +49,34 @@
   <div class="container">
     <div class="about-hero">
       <div class="about-copy">
-        <span class="kicker">{{t32}}</span>
-        <h2>{{t33}}</h2>
-        <p>{{t34}}</p>
-        <a class="btn btn-outline" href="{{u7}}">{{t35}}</a>
+        <span class="kicker">{{t15}}</span>
+        <h2>{{t16}}</h2>
+        <p>{{t17}}</p>
+        <a class="btn btn-outline" href="{{u5}}">{{t18}}</a>
       </div>
       <figure class="about-photo">
-        <img src="{{i4}}" alt="{{a4}}" loading="lazy">
+        <img src="{{i3}}" alt="{{a3}}" loading="lazy">
       </figure>
     </div>
 
     <div class="island-panel" id="pilar">
       <div class="island-head">
         <div>
-          <span class="island-kicker">{{t36}}</span>
-          <h3>{{t37}}</h3>
+          <span class="island-kicker">{{t19}}</span>
+          <h3>{{t20}}</h3>
         </div>
-        <p>{{t38}}</p>
+        <p>{{t21}}</p>
       </div>
       <div class="island-grid">
-        <article class="island-item">
-          <span class="island-num" aria-hidden="true">{{t39}}</span>
-          <span class="island-label">{{t40}}</span>
-          <h4>{{t41}}</h4>
-          <p>{{t42}}</p>
-        </article>
-        <article class="island-item">
-          <span class="island-num" aria-hidden="true">{{t43}}</span>
-          <span class="island-label">{{t44}}</span>
-          <h4>{{t45}}</h4>
-          <p>{{t46}}</p>
-        </article>
-        <article class="island-item">
-          <span class="island-num" aria-hidden="true">{{t47}}</span>
-          <span class="island-label">{{t48}}</span>
-          <h4>{{t49}}</h4>
-          <p>{{t50}}</p>
-        </article>
-        <article class="island-item">
-          <span class="island-num" aria-hidden="true">{{t51}}</span>
-          <span class="island-label">{{t52}}</span>
-          <h4>{{t53}}</h4>
-          <p>{{t54}}</p>
-        </article>
+        {{#g3:item}}<article class="island-item">
+          <span class="island-num" aria-hidden="true">{{t22}}</span>
+          <span class="island-label">{{t23}}</span>
+          <h4>{{t24}}</h4>
+          <p>{{t25}}</p>
+        </article>{{/g3:item}}
+        
+        
+        
       </div>
     </div>
   </div>
@@ -113,9 +85,9 @@
 <section class="home-section" id="programs">
   <div class="container">
     <div class="section-head">
-      <span class="kicker">{{t55}}</span>
-      <h2>{{t56}}</h2>
-      <p>{{t57}}</p>
+      <span class="kicker">{{t26}}</span>
+      <h2>{{t27}}</h2>
+      <p>{{t28}}</p>
     </div>
 
     <div class="modclass">
@@ -124,267 +96,71 @@
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
         </button>
 
-        <div class="mc-scene active" data-scene="fnd">
-          <span class="modclass-badge">{{t58}}</span>
-          <img class="mc-photo" src="{{i5}}" alt="{{a5}}">
-        </div>
-        <div class="mc-scene" data-scene="ovs">
-          <span class="modclass-badge">{{t59}}</span>
-          <img class="mc-photo" src="{{i6}}" alt="{{a6}}">
-        </div>
-        <div class="mc-scene" data-scene="tfd">
-          <span class="modclass-badge">{{t60}}</span>
-          <img class="mc-photo" src="{{i7}}" alt="{{a7}}">
-        </div>
-        <div class="mc-scene" data-scene="clb">
-          <span class="modclass-badge">{{t61}}</span>
-          <img class="mc-photo" src="{{i8}}" alt="{{a8}}">
-        </div>
-        <div class="mc-scene" data-scene="lsk">
-          <span class="modclass-badge">{{t62}}</span>
-          <img class="mc-photo" src="{{i9}}" alt="{{a9}}">
-        </div>
-        <div class="mc-scene" data-scene="uji">
-          <span class="modclass-badge">{{t63}}</span>
-          <img class="mc-photo" src="{{i10}}" alt="{{a10}}">
-        </div>
-        <div class="mc-scene" data-scene="utb">
-          <span class="modclass-badge">{{t64}}</span>
-          <img class="mc-photo" src="{{i11}}" alt="{{a11}}">
-        </div>
-        <div class="mc-scene" data-scene="otg">
-          <span class="modclass-badge">{{t65}}</span>
-          <img class="mc-photo" src="{{i12}}" alt="{{a12}}">
-        </div>
-        <div class="mc-scene" data-scene="utc">
-          <span class="modclass-badge">{{t66}}</span>
-          <img class="mc-photo" src="{{i13}}" alt="{{a13}}">
-        </div>
-        <div class="mc-scene" data-scene="msc">
-          <span class="modclass-badge">{{t67}}</span>
-          <img class="mc-photo" src="{{i14}}" alt="{{a14}}">
-        </div>
-        <div class="mc-scene" data-scene="enc">
-          <span class="modclass-badge">{{t68}}</span>
-          <img class="mc-photo" src="{{i15}}" alt="{{a15}}">
-        </div>
-        <div class="mc-scene" data-scene="tfc">
-          <span class="modclass-badge">{{t69}}</span>
-          <img class="mc-photo" src="{{i16}}" alt="{{a16}}">
-        </div>
-        <div class="mc-scene" data-scene="mkd">
-          <span class="modclass-badge">{{t70}}</span>
-          <img class="mc-photo" src="{{i17}}" alt="{{a17}}">
-        </div>
-        <div class="mc-scene" data-scene="abl">
-          <span class="modclass-badge">{{t71}}</span>
-          <img class="mc-photo" src="{{i18}}" alt="{{a18}}">
-        </div>
-        <div class="mc-scene" data-scene="ets">
-          <span class="modclass-badge">{{t72}}</span>
-          <img class="mc-photo" src="{{i19}}" alt="{{a19}}">
-        </div>
+        {{#g4:scene}}<div class="mc-scene{{@state}}" data-scene="{{@key}}">
+          <span class="modclass-badge">{{t29}}</span>
+          <img class="mc-photo" src="{{i4}}" alt="{{a4}}">
+        </div>{{/g4:scene}}
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
       </div>
 
-      <div data-panel="fnd" class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t73}}</span>
-        <h3 data-mc="heading">{{t74}}</h3>
-        <p data-mc="desc">{{t75}}</p>
+      {{#g4:panel}}<div data-panel="{{@key}}" class="modclass-panel"{{@state}}>
+        <span class="kicker" data-mc="label">{{t30}}</span>
+        <h3 data-mc="heading">{{t31}}</h3>
+        <p data-mc="desc">{{t32}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t76}}</li><li><span class="mc-dot gold"></span>{{t77}}</li><li><span class="mc-dot teal"></span>{{t78}}</li></ul>
+        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t33}}</li><li><span class="mc-dot gold"></span>{{t34}}</li><li><span class="mc-dot teal"></span>{{t35}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u8}}" data-mc="cta">{{t79}}</a>
-      </div>
-<div data-panel="ovs" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t80}}</span>
-        <h3 data-mc="heading">{{t81}}</h3>
-        <p data-mc="desc">{{t82}}</p>
+        <a class="btn btn-gold" href="{{u6}}" data-mc="cta">{{t36}}</a>
+      </div>{{/g4:panel}}
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t83}}</li><li><span class="mc-dot gold"></span>{{t84}}</li><li><span class="mc-dot teal"></span>{{t85}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u9}}" data-mc="cta">{{t86}}</a>
-      </div>
-<div data-panel="tfd" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t87}}</span>
-        <h3 data-mc="heading">{{t88}}</h3>
-        <p data-mc="desc">{{t89}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t90}}</li><li><span class="mc-dot gold"></span>{{t91}}</li><li><span class="mc-dot teal"></span>{{t92}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u10}}" data-mc="cta">{{t93}}</a>
-      </div>
-<div data-panel="clb" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t94}}</span>
-        <h3 data-mc="heading">{{t95}}</h3>
-        <p data-mc="desc">{{t96}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t97}}</li><li><span class="mc-dot gold"></span>{{t98}}</li><li><span class="mc-dot teal"></span>{{t99}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u11}}" data-mc="cta">{{t100}}</a>
-      </div>
-<div data-panel="lsk" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t101}}</span>
-        <h3 data-mc="heading">{{t102}}</h3>
-        <p data-mc="desc">{{t103}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t104}}</li><li><span class="mc-dot gold"></span>{{t105}}</li><li><span class="mc-dot teal"></span>{{t106}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u12}}" data-mc="cta">{{t107}}</a>
-      </div>
-<div data-panel="uji" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t108}}</span>
-        <h3 data-mc="heading">{{t109}}</h3>
-        <p data-mc="desc">{{t110}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t111}}</li><li><span class="mc-dot gold"></span>{{t112}}</li><li><span class="mc-dot teal"></span>{{t113}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u13}}" data-mc="cta">{{t114}}</a>
-      </div>
-<div data-panel="utb" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t115}}</span>
-        <h3 data-mc="heading">{{t116}}</h3>
-        <p data-mc="desc">{{t117}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t118}}</li><li><span class="mc-dot gold"></span>{{t119}}</li><li><span class="mc-dot teal"></span>{{t120}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u14}}" data-mc="cta">{{t121}}</a>
-      </div>
-<div data-panel="otg" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t122}}</span>
-        <h3 data-mc="heading">{{t123}}</h3>
-        <p data-mc="desc">{{t124}}</p>
 
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t125}}</li><li><span class="mc-dot gold"></span>{{t126}}</li><li><span class="mc-dot teal"></span>{{t127}}</li></ul>
 
-        <a class="btn btn-gold" href="{{u15}}" data-mc="cta">{{t128}}</a>
-      </div>
-<div data-panel="utc" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t129}}</span>
-        <h3 data-mc="heading">{{t130}}</h3>
-        <p data-mc="desc">{{t131}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t132}}</li><li><span class="mc-dot gold"></span>{{t133}}</li><li><span class="mc-dot teal"></span>{{t134}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u16}}" data-mc="cta">{{t135}}</a>
-      </div>
-<div data-panel="msc" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t136}}</span>
-        <h3 data-mc="heading">{{t137}}</h3>
-        <p data-mc="desc">{{t138}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t139}}</li><li><span class="mc-dot gold"></span>{{t140}}</li><li><span class="mc-dot teal"></span>{{t141}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u17}}" data-mc="cta">{{t142}}</a>
-      </div>
-<div data-panel="enc" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t143}}</span>
-        <h3 data-mc="heading">{{t144}}</h3>
-        <p data-mc="desc">{{t145}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t146}}</li><li><span class="mc-dot gold"></span>{{t147}}</li><li><span class="mc-dot teal"></span>{{t148}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u18}}" data-mc="cta">{{t149}}</a>
-      </div>
-<div data-panel="tfc" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t150}}</span>
-        <h3 data-mc="heading">{{t151}}</h3>
-        <p data-mc="desc">{{t152}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t153}}</li><li><span class="mc-dot gold"></span>{{t154}}</li><li><span class="mc-dot teal"></span>{{t155}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u19}}" data-mc="cta">{{t156}}</a>
-      </div>
-<div data-panel="mkd" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t157}}</span>
-        <h3 data-mc="heading">{{t158}}</h3>
-        <p data-mc="desc">{{t159}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t160}}</li><li><span class="mc-dot gold"></span>{{t161}}</li><li><span class="mc-dot teal"></span>{{t162}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u20}}" data-mc="cta">{{t163}}</a>
-      </div>
-<div data-panel="abl" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t164}}</span>
-        <h3 data-mc="heading">{{t165}}</h3>
-        <p data-mc="desc">{{t166}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t167}}</li><li><span class="mc-dot gold"></span>{{t168}}</li><li><span class="mc-dot teal"></span>{{t169}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u21}}" data-mc="cta">{{t170}}</a>
-      </div>
-<div data-panel="ets" hidden class="modclass-panel">
-        <span class="kicker" data-mc="label">{{t171}}</span>
-        <h3 data-mc="heading">{{t172}}</h3>
-        <p data-mc="desc">{{t173}}</p>
-
-        <ul class="modclass-list" data-mc="list"><li><span class="mc-dot"></span>{{t174}}</li><li><span class="mc-dot gold"></span>{{t175}}</li><li><span class="mc-dot teal"></span>{{t176}}</li></ul>
-
-        <a class="btn btn-gold" href="{{u22}}" data-mc="cta">{{t177}}</a>
-      </div>
     </div>
 
     <div class="prog-slider">
       <div class="prog-track" id="prog-track">
-        <button class="mc-peek active" data-target="fnd" onclick="mcSwitch('fnd',this)">
-          <div class="mc-peek-scene"><img src="{{i20}}" alt=""></div>
-          {{t178}}
-        </button>
-        <button class="mc-peek" data-target="ovs" onclick="mcSwitch('ovs',this)">
-          <div class="mc-peek-scene"><img src="{{i21}}" alt=""></div>
-          {{t179}}
-        </button>
-        <button class="mc-peek" data-target="tfd" onclick="mcSwitch('tfd',this)">
-          <div class="mc-peek-scene"><img src="{{i22}}" alt=""></div>
-          {{t180}}
-        </button>
-        <button class="mc-peek" data-target="clb" onclick="mcSwitch('clb',this)">
-          <div class="mc-peek-scene"><img src="{{i23}}" alt=""></div>
-          {{t181}}
-        </button>
-        <button class="mc-peek" data-target="lsk" onclick="mcSwitch('lsk',this)">
-          <div class="mc-peek-scene"><img src="{{i24}}" alt=""></div>
-          {{t182}}
-        </button>
-        <button class="mc-peek" data-target="uji" onclick="mcSwitch('uji',this)">
-          <div class="mc-peek-scene"><img src="{{i25}}" alt=""></div>
-          {{t183}}
-        </button>
-        <button class="mc-peek" data-target="utb" onclick="mcSwitch('utb',this)">
-          <div class="mc-peek-scene"><img src="{{i26}}" alt=""></div>
-          {{t184}}
-        </button>
-        <button class="mc-peek" data-target="otg" onclick="mcSwitch('otg',this)">
-          <div class="mc-peek-scene"><img src="{{i27}}" alt=""></div>
-          {{t185}}
-        </button>
-        <button class="mc-peek" data-target="utc" onclick="mcSwitch('utc',this)">
-          <div class="mc-peek-scene"><img src="{{i28}}" alt=""></div>
-          {{t186}}
-        </button>
-        <button class="mc-peek" data-target="msc" onclick="mcSwitch('msc',this)">
-          <div class="mc-peek-scene"><img src="{{i29}}" alt=""></div>
-          {{t187}}
-        </button>
-        <button class="mc-peek" data-target="enc" onclick="mcSwitch('enc',this)">
-          <div class="mc-peek-scene"><img src="{{i30}}" alt=""></div>
-          {{t188}}
-        </button>
-        <button class="mc-peek" data-target="tfc" onclick="mcSwitch('tfc',this)">
-          <div class="mc-peek-scene"><img src="{{i31}}" alt=""></div>
-          {{t189}}
-        </button>
-        <button class="mc-peek" data-target="mkd" onclick="mcSwitch('mkd',this)">
-          <div class="mc-peek-scene"><img src="{{i32}}" alt=""></div>
-          {{t190}}
-        </button>
-        <button class="mc-peek" data-target="abl" onclick="mcSwitch('abl',this)">
-          <div class="mc-peek-scene"><img src="{{i33}}" alt=""></div>
-          {{t191}}
-        </button>
-        <button class="mc-peek" data-target="ets" onclick="mcSwitch('ets',this)">
-          <div class="mc-peek-scene"><img src="{{i34}}" alt=""></div>
-          {{t192}}
-        </button>
+        {{#g4:peek}}<button class="mc-peek{{@state}}" data-target="{{@key}}" onclick="mcSwitch('{{@key}}',this)">
+          <div class="mc-peek-scene"><img src="{{i5}}" alt=""></div>
+          {{t37}}
+        </button>{{/g4:peek}}
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
       </div>
     </div>
   </div>
@@ -393,9 +169,9 @@
 <section class="home-section on-dark overseas" id="overseas">
   <div class="container">
     <div class="section-head center">
-      <span class="kicker">{{t193}}</span>
-            <h2>{{t194}}</h2>
-      <p>{{t195}}</p>
+      <span class="kicker">{{t38}}</span>
+            <h2>{{t39}}</h2>
+      <p>{{t40}}</p>
     </div>
     <div class="global-split">
       <div class="global-map">
@@ -584,50 +360,38 @@
         <path class="map-partner" data-country="Australia" d="M910 428L912 432L908 438L902 428L910 428Z M850 398L843 404L833 404L828 408L820 405L822 398L815 379L817 363L836 355L850 336L860 339L868 326L880 330L876 339L889 349L894 340L896 325L900 338L904 339L907 353L925 375L925 396L917 416L906 422L903 418L895 420L884 410L884 406L880 409L883 401L878 408L873 400L865 396L850 398Z"/>
         <path class="map-partner" data-country="Malaysia" d="M778 266L786 269L790 284L782 279L778 266Z M827 274L822 273L816 284L805 283L817 272L820 273L824 264L831 269L827 274Z"/>
         <path class="map-partner" data-country="Turkey" d="M624 161L606 161L600 165L600 162L582 164L577 162L573 153L576 149L593 144L607 148L618 145L624 152L624 161Z M573 145L581 146L573 150L573 145Z"/>
-        <g class="map-dest" data-country="turkey" role="button" tabindex="0" aria-label="turkey"><circle cx="596.9" cy="154.4" r="16" class="map-hit"/><circle cx="596.9" cy="154.4" r="6" class="map-marker"/><text x="596.9" y="134.4" class="map-label" text-anchor="middle">{{t196}}</text></g>
-        <g class="map-dest" data-country="japan" role="button" tabindex="0" aria-label="japan"><circle cx="881.0" cy="160.4" r="16" class="map-hit"/><circle cx="881.0" cy="160.4" r="6" class="map-marker"/><text x="865.0" y="147.4" class="map-label" text-anchor="end">{{t197}}</text></g>
-        <g class="map-dest" data-country="malaysia" role="button" tabindex="0" aria-label="malaysia"><circle cx="804.6" cy="274.5" r="16" class="map-hit"/><circle cx="804.6" cy="274.5" r="6" class="map-marker"/><text x="820.6" y="258.5" class="map-label" text-anchor="middle">{{t198}}</text></g>
-        <g class="map-dest" data-country="singapore" role="button" tabindex="0" aria-label="singapore"><circle cx="788.3" cy="283.4" r="16" class="map-hit"/><circle cx="788.3" cy="283.4" r="6" class="map-marker"/><text x="768.3" y="271.4" class="map-label" text-anchor="end">{{t199}}</text></g>
-        <g class="map-dest" data-country="australia" role="button" tabindex="0" aria-label="australia"><circle cx="872.8" cy="374.0" r="16" class="map-hit"/><circle cx="872.8" cy="374.0" r="6" class="map-marker"/><text x="872.8" y="392.0" class="map-label" text-anchor="middle">{{t200}}</text></g>
+        <g class="map-dest" data-country="turkey" role="button" tabindex="0" aria-label="turkey"><circle cx="596.9" cy="154.4" r="16" class="map-hit"/><circle cx="596.9" cy="154.4" r="6" class="map-marker"/><text x="596.9" y="134.4" class="map-label" text-anchor="middle">turkey</text></g>
+        {{#g5:marker}}<g class="map-dest" data-country="{{@key}}" role="button" tabindex="0" aria-label="{{d1}}"><circle cx="{{d2}}" cy="{{d3}}" r="16" class="map-hit"/><circle cx="{{d2}}" cy="{{d3}}" r="6" class="map-marker"/><text x="{{d4}}" y="{{d5}}" class="map-label" text-anchor="{{d6}}">{{t41}}</text></g>{{/g5:marker}}
+        
+        
+        
       </svg>
-      <div class="map-legend"><span class="lg-dot gold"></span>{{t201}}</div>
+      <div class="map-legend"><span class="lg-dot gold"></span>{{t42}}</div>
     </div>
     <div class="overseas-chips">
-      <button class="ov-chip" data-country="singapore">{{t202}}</button> <button class="ov-chip" data-country="japan">{{t203}}</button> <button class="ov-chip" data-country="malaysia">{{t204}}</button> <button class="ov-chip" data-country="australia">{{t205}}</button> <button class="ov-chip" data-country="turkey">{{t206}}</button>
+      {{#g5:chip}}<button class="ov-chip" data-country="{{@key}}">{{t43}}</button>{{/g5:chip}}    <button class="ov-chip" data-country="turkey">{{t44}}</button>
     </div>
   </div>
 
       <div class="global-partners" id="mitra">
         <div class="section-head center">
-              <span class="kicker">{{t207}}</span>
-              <h2>{{t208}}</h2>
-              <p>{{t209}}</p>
+              <span class="kicker">{{t45}}</span>
+              <h2>{{t46}}</h2>
+              <p>{{t47}}</p>
             </div>
             <div class="partner-grid">
-              <a class="partner-card" href="{{u23}}" target="_blank" rel="noopener">
-                <img class="partner-logo" src="{{i35}}" alt="{{a20}}">
-                <h3>{{t210}}</h3>
-                <p>{{t211}}</p>
-              </a>
-              <a class="partner-card" href="{{u24}}" target="_blank" rel="noopener">
-                <img class="partner-logo" src="{{i36}}" alt="{{a21}}">
-                <h3>{{t212}}</h3>
-                <p>{{t213}}</p>
-              </a>
-              <a class="partner-card" href="{{u25}}" target="_blank" rel="noopener">
-                <img class="partner-logo" src="{{i37}}" alt="{{a22}}">
-                <h3>{{t214}}</h3>
-                <p>{{t215}}</p>
-              </a>
-              <a class="partner-card" href="{{u26}}" target="_blank" rel="noopener">
-                <img class="partner-logo" src="{{i38}}" alt="{{a23}}">
-                <h3>{{t216}}</h3>
-                <p>{{t217}}</p>
-              </a>
+              {{#g6:card}}<a class="partner-card" href="{{u7}}" target="_blank" rel="noopener">
+                <img class="partner-logo" src="{{i6}}" alt="{{a5}}">
+                <h3>{{t48}}</h3>
+                <p>{{t49}}</p>
+              </a>{{/g6:card}}
+              
+              
+              
               <div class="partner-card">
-                <img class="partner-logo" src="{{i39}}" alt="{{a24}}">
-                <h3>{{t218}}</h3>
-                <p>{{t219}}</p>
+                <img class="partner-logo" src="{{i7}}" alt="{{a6}}">
+                <h3>{{t50}}</h3>
+                <p>{{t51}}</p>
               </div>
             </div>
         </div>
@@ -638,40 +402,25 @@
       <div class="map-modal-nav">
         <span class="map-nav-spacer" aria-hidden="true"></span>
         <button class="map-nav-btn" data-dir="-1" aria-label="Previous">‹</button>
-        <h3 class="map-modal-country" id="overseasModalCountry">{{t220}}</h3>
+        <h3 class="map-modal-country" id="overseasModalCountry">{{t52}}</h3>
         <button class="map-nav-btn" data-dir="1" aria-label="Next">›</button>
         <button class="map-modal-close" id="overseasModalClose" aria-label="Close">×</button>
       </div>
 
-        <article class="map-modal-card" id="mc-singapore" data-country-name="{{d1}}">
-          <header class="map-modal-head"><span class="map-modal-flag">{{t221}}</span><div><span class="map-modal-tag">{{t222}}</span><h4>{{t223}}</h4></div></header>
-          <img class="map-modal-logo" src="{{i40}}" alt="{{a25}}" loading="lazy">
-          <p class="map-modal-desc">{{t224}}</p>
-          <a class="btn btn-gold map-link" href="{{u27}}" target="_blank" rel="noopener">{{t225}}</a>
-        </article>
-        <article class="map-modal-card" id="mc-japan" data-country-name="{{d2}}">
-          <header class="map-modal-head"><span class="map-modal-flag">{{t226}}</span><div><span class="map-modal-tag">{{t227}}</span><h4>{{t228}}</h4></div></header>
-          <img class="map-modal-logo" src="{{i41}}" alt="{{a26}}" loading="lazy">
-          <p class="map-modal-desc">{{t229}}</p>
-          <a class="btn btn-gold map-link" href="{{u28}}" target="_blank" rel="noopener">{{t230}}</a>
-        </article>
-        <article class="map-modal-card" id="mc-malaysia" data-country-name="{{d3}}">
-          <header class="map-modal-head"><span class="map-modal-flag">{{t231}}</span><div><span class="map-modal-tag">{{t232}}</span><h4>{{t233}}</h4></div></header>
-          <img class="map-modal-logo" src="{{i42}}" alt="{{a27}}" loading="lazy">
-          <p class="map-modal-desc">{{t234}}</p>
-          <a class="btn btn-gold map-link" href="{{u29}}" target="_blank" rel="noopener">{{t235}}</a>
-        </article>
-        <article class="map-modal-card" id="mc-australia" data-country-name="{{d4}}">
-          <header class="map-modal-head"><span class="map-modal-flag">{{t236}}</span><div><span class="map-modal-tag">{{t237}}</span><h4>{{t238}}</h4></div></header>
-          <img class="map-modal-logo" src="{{i43}}" alt="{{a28}}" loading="lazy">
-          <p class="map-modal-desc">{{t239}}</p>
-          <a class="btn btn-gold map-link" href="{{u30}}" target="_blank" rel="noopener">{{t240}}</a>
-        </article>
-        <article class="map-modal-card" id="mc-turkey" data-country-name="{{d5}}">
-          <header class="map-modal-head"><span class="map-modal-flag">{{t241}}</span><div><span class="map-modal-tag">{{t242}}</span><h4>{{t243}}</h4></div></header>
-          <img class="map-modal-logo" src="{{i44}}" alt="{{a29}}" loading="lazy">
-          <p class="map-modal-desc">{{t244}}</p>
-          <span class="map-nolink">{{t245}}</span>
+        {{#g5:card}}<article class="map-modal-card" id="mc-{{@key}}" data-country-name="{{d7}}">
+          <header class="map-modal-head"><span class="map-modal-flag">{{t53}}</span><div><span class="map-modal-tag">{{t54}}</span><h4>{{t55}}</h4></div></header>
+          <img class="map-modal-logo" src="{{i8}}" alt="{{a7}}" loading="lazy">
+          <p class="map-modal-desc">{{t56}}</p>
+          <a class="btn btn-gold map-link" href="{{u8}}" target="_blank" rel="noopener">{{t57}}</a>
+        </article>{{/g5:card}}
+        
+        
+        
+        <article class="map-modal-card" id="mc-turkey" data-country-name="{{d8}}">
+          <header class="map-modal-head"><span class="map-modal-flag">{{t58}}</span><div><span class="map-modal-tag">{{t59}}</span><h4>{{t60}}</h4></div></header>
+          <img class="map-modal-logo" src="{{i9}}" alt="{{a8}}" loading="lazy">
+          <p class="map-modal-desc">{{t61}}</p>
+          <span class="map-nolink">{{t62}}</span>
         </article>
     </div>
   </div>
@@ -679,7 +428,10 @@
   <script>
   (function(){
     
-    var ORDER = ['singapore','japan','malaysia','australia','turkey'];
+    var ORDER = Array.prototype.map.call(
+      document.querySelectorAll('.map-modal-card'),
+      function(card){ return card.id.replace(/^mc-/, ''); }
+    );
     var modal = document.getElementById('overseas-modal');
     var country = document.getElementById('overseasModalCountry');
     var idx = 0;
@@ -723,87 +475,37 @@
   <div class="container">
     <div class="split-head facilities-head">
       <div>
-        <span class="kicker">{{t246}}</span>
-        <h2>{{t247}}</h2>
-        <p>{{t248}}</p>
+        <span class="kicker">{{t63}}</span>
+        <h2>{{t64}}</h2>
+        <p>{{t65}}</p>
       </div>
       <div class="facilities-tools">
-        <a class="head-link" href="{{u31}}">{{t249}}</a>
+        <a class="head-link" href="{{u9}}">{{t66}}</a>
         <div class="facility-nav">
           <button class="facility-navbtn" type="button" data-facrail-prev aria-label="Previous facility" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <span class="facility-count" data-fac-count aria-hidden="true">{{t250}}</span>
+          <span class="facility-count" data-fac-count aria-hidden="true">{{t67}}</span>
           <button class="facility-navbtn" type="button" data-facrail-next aria-label="Next facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
         </div>
       </div>
     </div>
     <div class="facility-rail" role="region" aria-label="Facilities gallery">
       <div class="facility-track" data-fac-track>
-      <a class="facility-slide" href="{{u32}}" data-fac-open="0" aria-label="Library — References &amp; Islamic literature. Open preview">
+      {{#g7:slide}}<a class="facility-slide" href="{{u10}}" data-fac-open="{{@index}}" aria-label="{{d9}}">
         <figure class="facility-photo">
-          <img src="{{i45}}" alt="{{a30}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t251}}</span>
+          <img src="{{i10}}" alt="{{a9}}" width="300" height="200" loading="lazy" decoding="async">
+          <span class="facility-num" aria-hidden="true">{{t68}}</span>
           <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
         </figure>
         <div class="facility-body">
-          <h3>{{t252}}</h3>
-          <p>{{t253}}</p>
+          <h3>{{t69}}</h3>
+          <p>{{t70}}</p>
         </div>
-      </a>
-      <a class="facility-slide" href="{{u33}}" data-fac-open="1" aria-label="Computer &amp; IT Lab — Coding &amp; digital literacy. Open preview">
-        <figure class="facility-photo">
-          <img src="{{i46}}" alt="{{a31}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t254}}</span>
-          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-        </figure>
-        <div class="facility-body">
-          <h3>{{t255}}</h3>
-          <p>{{t256}}</p>
-        </div>
-      </a>
-      <a class="facility-slide" href="{{u34}}" data-fac-open="2" aria-label="Science Lab — Hands-on science. Open preview">
-        <figure class="facility-photo">
-          <img src="{{i47}}" alt="{{a32}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t257}}</span>
-          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-        </figure>
-        <div class="facility-body">
-          <h3>{{t258}}</h3>
-          <p>{{t259}}</p>
-        </div>
-      </a>
-      <a class="facility-slide" href="{{u35}}" data-fac-open="3" aria-label="Classroom — Everyday learning space. Open preview">
-        <figure class="facility-photo">
-          <img src="{{i48}}" alt="{{a33}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t260}}</span>
-          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-        </figure>
-        <div class="facility-body">
-          <h3>{{t261}}</h3>
-          <p>{{t262}}</p>
-        </div>
-      </a>
-      <a class="facility-slide" href="{{u36}}" data-fac-open="4" aria-label="Musala — Prayer &amp; religious learning. Open preview">
-        <figure class="facility-photo">
-          <img src="{{i49}}" alt="{{a34}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t263}}</span>
-          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-        </figure>
-        <div class="facility-body">
-          <h3>{{t264}}</h3>
-          <p>{{t265}}</p>
-        </div>
-      </a>
-      <a class="facility-slide" href="{{u37}}" data-fac-open="5" aria-label="School Garden — Green space on campus. Open preview">
-        <figure class="facility-photo">
-          <img src="{{i50}}" alt="{{a35}}" width="300" height="200" loading="lazy" decoding="async">
-          <span class="facility-num" aria-hidden="true">{{t266}}</span>
-          <span class="facility-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-        </figure>
-        <div class="facility-body">
-          <h3>{{t267}}</h3>
-          <p>{{t268}}</p>
-        </div>
-      </a>
+      </a>{{/g7:slide}}
+      
+      
+      
+      
+      
       </div>
     </div>
     <div class="facility-progress" aria-hidden="true"><span data-fac-bar></span></div>
@@ -820,10 +522,10 @@
       <button class="facility-lightbox-arrow next" type="button" data-faclb-next aria-label="Next facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
     </figure>
     <div class="facility-lightbox-body">
-      <span class="facility-lightbox-count" data-faclb-count>{{t269}}</span>
+      <span class="facility-lightbox-count" data-faclb-count>{{t71}}</span>
       <h3 data-fac-title></h3>
       <p data-fac-note></p>
-      <a class="facility-lightbox-link" href="{{u38}}">{{t270}}</a>
+      <a class="facility-lightbox-link" href="{{u11}}">{{t72}}</a>
     </div>
   </div>
 </div>
@@ -833,55 +535,55 @@
     <div class="home-kabar">
       <div class="kabar-col">
         <div class="section-head">
-              <span class="kicker">{{t271}}</span>
-              <h2>{{t272}}</h2>
-              <p><a class="more-link" href="{{u39}}">{{t273}}</a></p>
+              <span class="kicker">{{t73}}</span>
+              <h2>{{t74}}</h2>
+              <p><a class="more-link" href="{{u12}}">{{t75}}</a></p>
             </div>
             <div class="posts-featured">
               <article class="post-card">
-                <div class="has-photo post-thumb img-slot"><img class="slot-photo" src="{{i51}}" alt="{{a36}}"></div>
+                <div class="has-photo post-thumb img-slot"><img class="slot-photo" src="{{i11}}" alt="{{a10}}"></div>
                 <div class="post-body">
-                  <div class="post-meta"><span class="chip chip-gold">{{t274}}</span> {{t275}}</div>
-                  <h3>{{t276}}</h3>
-                  <p>{{t277}}</p>
-                  <a class="more-link" href="{{u40}}">{{t278}}</a>
+                  <div class="post-meta"><span class="chip chip-gold">{{t76}}</span> {{t77}}</div>
+                  <h3>{{t78}}</h3>
+                  <p>{{t79}}</p>
+                  <a class="more-link" href="{{u13}}">{{t80}}</a>
                 </div>
               </article>
               <article class="post-card">
-                <div class="has-photo post-thumb img-slot warm"><img class="slot-photo" src="{{i52}}" alt="{{a37}}"></div>
+                <div class="has-photo post-thumb img-slot warm"><img class="slot-photo" src="{{i12}}" alt="{{a11}}"></div>
                 <div class="post-body">
-                  <div class="post-meta"><span class="chip chip-gold">{{t279}}</span> {{t280}}</div>
-                  <h3>{{t281}}</h3>
-                  <p>{{t282}}</p>
-                  <a class="more-link" href="{{u41}}">{{t283}}</a>
+                  <div class="post-meta"><span class="chip chip-gold">{{t81}}</span> {{t82}}</div>
+                  <h3>{{t83}}</h3>
+                  <p>{{t84}}</p>
+                  <a class="more-link" href="{{u14}}">{{t85}}</a>
                 </div>
               </article>
               <article class="post-card">
-                <div class="has-photo post-thumb img-slot light"><img class="slot-photo" src="{{i53}}" alt="{{a38}}"></div>
+                <div class="has-photo post-thumb img-slot light"><img class="slot-photo" src="{{i13}}" alt="{{a12}}"></div>
                 <div class="post-body">
-                  <div class="post-meta"><span class="chip">{{t284}}</span> {{t285}}</div>
-                  <h3>{{t286}}</h3>
-                  <p>{{t287}}</p>
-                  <a class="more-link" href="{{u42}}">{{t288}}</a>
+                  <div class="post-meta"><span class="chip">{{t86}}</span> {{t87}}</div>
+                  <h3>{{t88}}</h3>
+                  <p>{{t89}}</p>
+                  <a class="more-link" href="{{u15}}">{{t90}}</a>
                 </div>
               </article>
             </div>
       </div>
       <div class="kabar-col kabar-galeri" id="galeri">
         <div class="section-head center stack">
-              <span class="kicker">{{t289}}</span>
-              <h2>{{t290}}</h2>
-              <p><a class="more-link" href="{{u43}}">{{t291}}</a></p>
+              <span class="kicker">{{t91}}</span>
+              <h2>{{t92}}</h2>
+              <p><a class="more-link" href="{{u16}}">{{t93}}</a></p>
             </div>
             <div class="gallery-grid tall-feature">
-              <div class="has-photo img-slot"><img class="slot-photo" src="{{i54}}" alt="{{a39}}"></div>
-              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i55}}" alt="{{a40}}"></div>
-              <div class="has-photo img-slot light"><img class="slot-photo" src="{{i56}}" alt="{{a41}}"></div>
-              <div class="has-photo img-slot"><img class="slot-photo" src="{{i57}}" alt="{{a42}}"></div>
-              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i58}}" alt="{{a43}}"></div>
-              <div class="has-photo img-slot light"><img class="slot-photo" src="{{i59}}" alt="{{a44}}"></div>
-              <div class="has-photo img-slot"><img class="slot-photo" src="{{i60}}" alt="{{a45}}"></div>
-              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i61}}" alt="{{a46}}"></div>
+              <div class="has-photo img-slot"><img class="slot-photo" src="{{i14}}" alt="{{a13}}"></div>
+              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i15}}" alt="{{a14}}"></div>
+              <div class="has-photo img-slot light"><img class="slot-photo" src="{{i16}}" alt="{{a15}}"></div>
+              <div class="has-photo img-slot"><img class="slot-photo" src="{{i17}}" alt="{{a16}}"></div>
+              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i18}}" alt="{{a17}}"></div>
+              <div class="has-photo img-slot light"><img class="slot-photo" src="{{i19}}" alt="{{a18}}"></div>
+              <div class="has-photo img-slot"><img class="slot-photo" src="{{i20}}" alt="{{a19}}"></div>
+              <div class="has-photo img-slot warm"><img class="slot-photo" src="{{i21}}" alt="{{a20}}"></div>
             </div>
       </div>
     </div>
@@ -891,31 +593,31 @@
 <section class="home-close" id="ppdb-cta">
   <div class="container home-close-grid">
     <div class="close-cta">
-      <span class="kicker">{{t292}}</span>
-          <h2>{{t293}}</h2>
-          <p>{{t294}}</p>
+      <span class="kicker">{{t94}}</span>
+          <h2>{{t95}}</h2>
+          <p>{{t96}}</p>
           <div class="hero-actions">
-            <a class="btn btn-navy btn-lg" href="{{u44}}" target="_blank" rel="noopener">{{t295}}</a>
-            <a class="btn btn-outline btn-lg" href="{{u45}}" target="_blank" rel="noopener">{{t296}}</a>
+            <a class="btn btn-navy btn-lg" href="{{u17}}" target="_blank" rel="noopener">{{t97}}</a>
+            <a class="btn btn-outline btn-lg" href="{{u18}}" target="_blank" rel="noopener">{{t98}}</a>
           </div>
     </div>
     <div class="close-contact" id="kontak-info">
       <div class="section-head center">
-            <span class="kicker">{{t297}}</span>
-            <h2>{{t298}}</h2>
+            <span class="kicker">{{t99}}</span>
+            <h2>{{t100}}</h2>
           </div>
       <div class="contact-list">
         <div class="contact-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div>{{t299}}<p>{{t300}}</p></div>
+        <div>{{t101}}<p>{{t102}}</p></div>
         </div>
         <div class="contact-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-4-.9L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5Z"/></svg>
-        <div>{{t301}}<p>{{t302}}</p></div>
+        <div>{{t103}}<p>{{t104}}</p></div>
         </div>
         <div class="contact-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        <div>{{t303}}<p>{{t304}}</p></div>
+        <div>{{t105}}<p>{{t106}}</p></div>
         </div>
       </div>
     </div>
@@ -947,66 +649,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')mcCloseLB()}
 <!-- lightbox -->
 <div class="mc-lightbox" id="mc-lightbox" onclick="if(event.target===this)mcCloseLB()">
   <div class="mc-lightbox-inner">
-        <div class="mc-scene active" data-scene="fnd">
-      <span class="modclass-badge">{{t305}}</span>
-      <img class="mc-photo" src="{{i62}}" alt="{{a47}}">
-    </div>
-    <div class="mc-scene" data-scene="ovs">
-      <span class="modclass-badge">{{t306}}</span>
-      <img class="mc-photo" src="{{i63}}" alt="{{a48}}">
-    </div>
-    <div class="mc-scene" data-scene="tfd">
-      <span class="modclass-badge">{{t307}}</span>
-      <img class="mc-photo" src="{{i64}}" alt="{{a49}}">
-    </div>
-    <div class="mc-scene" data-scene="clb">
-      <span class="modclass-badge">{{t308}}</span>
-      <img class="mc-photo" src="{{i65}}" alt="{{a50}}">
-    </div>
-    <div class="mc-scene" data-scene="lsk">
-      <span class="modclass-badge">{{t309}}</span>
-      <img class="mc-photo" src="{{i66}}" alt="{{a51}}">
-    </div>
-    <div class="mc-scene" data-scene="uji">
-      <span class="modclass-badge">{{t310}}</span>
-      <img class="mc-photo" src="{{i67}}" alt="{{a52}}">
-    </div>
-    <div class="mc-scene" data-scene="utb">
-      <span class="modclass-badge">{{t311}}</span>
-      <img class="mc-photo" src="{{i68}}" alt="{{a53}}">
-    </div>
-    <div class="mc-scene" data-scene="otg">
-      <span class="modclass-badge">{{t312}}</span>
-      <img class="mc-photo" src="{{i69}}" alt="{{a54}}">
-    </div>
-    <div class="mc-scene" data-scene="utc">
-      <span class="modclass-badge">{{t313}}</span>
-      <img class="mc-photo" src="{{i70}}" alt="{{a55}}">
-    </div>
-    <div class="mc-scene" data-scene="msc">
-      <span class="modclass-badge">{{t314}}</span>
-      <img class="mc-photo" src="{{i71}}" alt="{{a56}}">
-    </div>
-    <div class="mc-scene" data-scene="enc">
-      <span class="modclass-badge">{{t315}}</span>
-      <img class="mc-photo" src="{{i72}}" alt="{{a57}}">
-    </div>
-    <div class="mc-scene" data-scene="tfc">
-      <span class="modclass-badge">{{t316}}</span>
-      <img class="mc-photo" src="{{i73}}" alt="{{a58}}">
-    </div>
-    <div class="mc-scene" data-scene="mkd">
-      <span class="modclass-badge">{{t317}}</span>
-      <img class="mc-photo" src="{{i74}}" alt="{{a59}}">
-    </div>
-    <div class="mc-scene" data-scene="abl">
-      <span class="modclass-badge">{{t318}}</span>
-      <img class="mc-photo" src="{{i75}}" alt="{{a60}}">
-    </div>
-    <div class="mc-scene" data-scene="ets">
-      <span class="modclass-badge">{{t319}}</span>
-      <img class="mc-photo" src="{{i76}}" alt="{{a61}}">
-    </div>
+        {{#g4:lightbox}}<div class="mc-scene{{@state}}" data-scene="{{@key}}">
+      <span class="modclass-badge">{{t107}}</span>
+      <img class="mc-photo" src="{{i22}}" alt="{{a21}}">
+    </div>{{/g4:lightbox}}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   </div>
   <button class="mc-lb-close" onclick="mcCloseLB()" aria-label="Tutup">×</button>
 </div>

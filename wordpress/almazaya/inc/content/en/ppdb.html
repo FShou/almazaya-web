@@ -17,26 +17,14 @@
       <h2>{{t7}}</h2>
     </div>
     <div class="timeline reveal">
-      <div class="step">
+      {{#g1:step}}<div class="step">
         <span class="step-num"></span>
         <h3>{{t8}}</h3>
         <p>{{t9}}</p>
-      </div>
-      <div class="step">
-        <span class="step-num"></span>
-        <h3>{{t10}}</h3>
-        <p>{{t11}}</p>
-      </div>
-      <div class="step">
-        <span class="step-num"></span>
-        <h3>{{t12}}</h3>
-        <p>{{t13}}</p>
-      </div>
-      <div class="step">
-        <span class="step-num"></span>
-        <h3>{{t14}}</h3>
-        <p>{{t15}}</p>
-      </div>
+      </div>{{/g1:step}}
+      
+      
+      
     </div>
   </div>
 </section>
@@ -45,34 +33,34 @@
   <div class="container grid grid-2" style="gap:2rem;">
     <div class="reveal">
       <div class="section-head" style="margin-bottom:1.4rem;">
-        <span class="kicker">{{t16}}</span>
-        <h2>{{t17}}</h2>
+        <span class="kicker">{{t10}}</span>
+        <h2>{{t11}}</h2>
       </div>
       <ul class="checklist">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t18}}</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t19}}</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t20}}</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t21}}</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t22}}</li>
+        {{#g2:item}}<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>{{t12}}</li>{{/g2:item}}
+        
+        
+        
+        
       </ul>
-      <p style="margin-top:1.1rem; font-size:.85rem; color:var(--slate-light);">{{t23}}</p>
+      <p style="margin-top:1.1rem; font-size:.85rem; color:var(--slate-light);">{{t13}}</p>
     </div>
     <div class="reveal d1">
       <div class="section-head" style="margin-bottom:1.4rem;">
-        <span class="kicker">{{t24}}</span>
-        <h2>{{t25}}</h2>
+        <span class="kicker">{{t14}}</span>
+        <h2>{{t15}}</h2>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>{{t26}}</th><th>{{t27}}</th><th>{{t28}}</th></tr></thead>
+          <thead><tr><th>{{t16}}</th><th>{{t17}}</th><th>{{t18}}</th></tr></thead>
           <tbody>
-            <tr><td>{{t29}}</td><td>{{t30}}</td><td>{{t31}}</td></tr>
-            <tr><td>{{t32}}</td><td>{{t33}}</td><td>{{t34}}</td></tr>
-            <tr><td>{{t35}}</td><td>{{t36}}</td><td>{{t37}}</td></tr>
+            {{#g3:row}}<tr><td>{{t19}}</td><td>{{t20}}</td><td>{{t21}}</td></tr>{{/g3:row}}
+            
+            
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1rem; font-size:.85rem; color:var(--slate-light);">{{t38}}</p>
+      <p style="margin-top:1rem; font-size:.85rem; color:var(--slate-light);">{{t22}}</p>
     </div>
   </div>
 </section>
@@ -80,38 +68,29 @@
 <section class="section">
   <div class="container" style="max-width:760px;">
     <div class="section-head center reveal">
-      <span class="kicker">{{t39}}</span>
-      <h2>{{t40}}</h2>
+      <span class="kicker">{{t23}}</span>
+      <h2>{{t24}}</h2>
     </div>
     <div class="faq reveal">
-      <details open>
-        <summary>{{t41}}</summary>
-        <p>{{t42}}</p>
-      </details>
-      <details>
-        <summary>{{t43}}</summary>
-        <p>{{t44}}</p>
-      </details>
-      <details>
-        <summary>{{t45}}</summary>
-        <p>{{t46}}</p>
-      </details>
-      <details>
-        <summary>{{t47}}</summary>
-        <p>{{t48}}</p>
-      </details>
+      {{#g4:item}}<details{{@state}}>
+        <summary>{{t25}}</summary>
+        <p>{{t26}}</p>
+      </details>{{/g4:item}}
+      
+      
+      
     </div>
   </div>
 </section>
 
 <section class="cta-band on-dark">
   <div class="container">
-    <span class="kicker">{{t49}}</span>
-    <h2>{{t50}}</h2>
-    <p>{{t51}}</p>
+    <span class="kicker">{{t27}}</span>
+    <h2>{{t28}}</h2>
+    <p>{{t29}}</p>
     <div class="hero-actions" style="justify-content:center;">
-      <a class="btn btn-gold" href="{{u3}}" target="_blank" rel="noopener">{{t52}}</a>
-      <a class="btn btn-outline" href="{{u4}}">{{t53}}</a>
+      <a class="btn btn-gold" href="{{u3}}" target="_blank" rel="noopener">{{t30}}</a>
+      <a class="btn btn-outline" href="{{u4}}">{{t31}}</a>
     </div>
   </div>
 </section>

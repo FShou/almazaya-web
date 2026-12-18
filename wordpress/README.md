@@ -16,8 +16,9 @@ wordpress/
 
 ## Requirements
 
-- **PHP 7.4 or newer** — the theme uses no PHP 8 syntax (`Requires PHP: 7.4`).
-  It was linted with PHP 7.4.33 and previewed on PHP 7.4.
+- **PHP 7.4 or newer** on the server — the theme uses no PHP 8 syntax
+  (`Requires PHP: 7.4`). It was linted with PHP 7.4.33 and previewed on PHP 7.4.
+  On a workstation without PHP, `run.sh` downloads a portable PHP 8.3 CLI.
 - WordPress 6.1+ (6.4+ recommended).
 - MySQL/MariaDB (what WordPress normally uses). The theme adds no schema of
   its own — just pages, menus, options and post meta — so it runs on the
@@ -27,8 +28,9 @@ wordpress/
 ## Local preview (MySQL, like production)
 
 ```bash
-./run.sh                 # MySQL, http://127.0.0.1:8080
-./run.sh --sqlite        # SQLite fallback, no MySQL server needed
+./run.sh                 # MySQL when reachable, otherwise SQLite
+./run.sh --mysql         # require MySQL (no SQLite fallback)
+./run.sh --sqlite        # SQLite, no MySQL server needed
 ./run.sh --port 8081
 ./run.sh --reset         # drop/rebuild the preview database
 ./run.sh --fresh         # delete wordpress/.preview and start over
@@ -36,10 +38,14 @@ wordpress/
 PHP_BIN=/usr/bin/php7.4 ./run.sh
 ```
 
-The preview uses **MySQL by default** because the production server does. The
-first run downloads WordPress, creates the `almazaya_preview` database, installs
-the theme, and imports all ID/EN pages plus the sample news posts. Later runs
-reuse the database and only sync the theme files.
+The preview prefers **MySQL** because the production server uses it. When
+nothing is listening on the MySQL port it automatically uses **SQLite**, so a
+fresh WSL install works without a database server. `--mysql` makes MySQL
+mandatory.
+
+The first run downloads WordPress (and a portable PHP 8.3 CLI when PHP is not
+installed), installs the theme, and imports all ID/EN pages plus the sample
+news posts. Later runs reuse the database and only sync the theme files.
 
 MySQL defaults: `root@127.0.0.1:3306`, empty password. Override them:
 
@@ -68,11 +74,12 @@ sudo apt install php7.4-mysql php7.4-mbstring php7.4-curl php7.4-xml php7.4-zip
 
 Admin: <http://127.0.0.1:8080/wp-admin/> — `admin` / `adminpass123`.
 
-If MySQL is not available, use `--sqlite`:
+If MySQL is not available, the preview falls back to SQLite automatically. To
+force it (or if PHP has no MySQL extension):
 
 ```bash
 ./run.sh --sqlite
-sudo apt install php7.4-sqlite3   # if pdo_sqlite/sqlite3 is missing
+sudo apt install php7.4-sqlite3   # if pdo_sqlite is missing from system PHP
 ```
 
 ## Build the upload package

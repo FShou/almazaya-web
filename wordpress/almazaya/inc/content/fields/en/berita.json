@@ -25,7 +25,8 @@
       "hint": "Home / News & Activities",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 58,
+      "order": 58
     },
     {
       "id": "t2",
@@ -36,7 +37,8 @@
       "hint": "News & Activities",
       "section": 1,
       "tag": "h1",
-      "group": -1
+      "group": 142,
+      "order": 142
     },
     {
       "id": "t3",
@@ -47,7 +49,8 @@
       "hint": "The latest on student achievements, school events, and photo documentation of student life.",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 203,
+      "order": 203
     },
     {
       "id": "t4",
@@ -58,7 +61,8 @@
       "hint": "Student Activities",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 556,
+      "order": 556
     },
     {
       "id": "t5",
@@ -69,7 +73,8 @@
       "hint": "Memorable Moments",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 609,
+      "order": 609
     },
     {
       "id": "t6",
@@ -80,7 +85,8 @@
       "hint": "Photo documentation of Al Mazaya students inside and outside the classroom.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 668,
+      "order": 668
     },
     {
       "id": "i1",
@@ -91,7 +97,8 @@
       "hint": "../assets/img/english-talent-show-screenshot-20230829-151444.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 836,
+      "order": 836,
       "alt": "a1"
     },
     {
@@ -103,7 +110,8 @@
       "hint": "English Talent Show · Monthly student talent stage",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 836,
+      "order": 836,
       "image": "i1"
     },
     {
@@ -115,7 +123,8 @@
       "hint": "English Talent Show · Monthly student talent stage",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 988,
+      "order": 988
     },
     {
       "id": "i2",
@@ -126,7 +135,8 @@
       "hint": "../assets/img/market-day-20221214111711-img-7128.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1134,
+      "order": 1134,
       "alt": "a2"
     },
     {
@@ -138,7 +148,8 @@
       "hint": "Market Day · Entrepreneurship practice",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1134,
+      "order": 1134,
       "image": "i2"
     },
     {
@@ -150,7 +161,8 @@
       "hint": "Market Day · Entrepreneurship practice",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1262,
+      "order": 1262
     },
     {
       "id": "i3",
@@ -161,7 +173,8 @@
       "hint": "../assets/img/overseas-img-8730-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1392,
+      "order": 1392,
       "alt": "a3"
     },
     {
@@ -173,7 +186,8 @@
       "hint": "Overseas Program · Singapore &amp; Malaysia",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1392,
+      "order": 1392,
       "image": "i3"
     },
     {
@@ -185,7 +199,8 @@
       "hint": "Overseas Program · Singapore & Malaysia",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1512,
+      "order": 1512
     },
     {
       "id": "i4",
@@ -196,7 +211,8 @@
       "hint": "../assets/img/overseas-img-8809-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1644,
+      "order": 1644,
       "alt": "a4"
     },
     {
@@ -208,7 +224,8 @@
       "hint": "Independence Day · Fun competitions",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1644,
+      "order": 1644,
       "image": "i4"
     },
     {
@@ -220,7 +237,8 @@
       "hint": "Independence Day · Fun competitions",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1756,
+      "order": 1756
     },
     {
       "id": "i5",
@@ -231,7 +249,8 @@
       "hint": "../assets/img/ramadhan-charity-day-img-5423.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1877,
+      "order": 1877,
       "alt": "a5"
     },
     {
@@ -243,7 +262,8 @@
       "hint": "Ramadhan Charity Day · Sharing with others",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1877,
+      "order": 1877,
       "image": "i5"
     },
     {
@@ -255,7 +275,8 @@
       "hint": "Ramadhan Charity Day · Sharing with others",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2004,
+      "order": 2004
     },
     {
       "id": "i6",
@@ -266,7 +287,8 @@
       "hint": "../assets/img/hello-world-wis.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2137,
+      "order": 2137,
       "alt": "a6"
     },
     {
@@ -278,7 +300,8 @@
       "hint": "Haflah Khatmil Qur'an · Tahfidz graduation",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2137,
+      "order": 2137,
       "image": "i6"
     },
     {
@@ -290,7 +313,8 @@
       "hint": "Haflah Khatmil Qur'an · Tahfidz graduation",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2250,
+      "order": 2250
     },
     {
       "id": "i7",
@@ -301,7 +325,8 @@
       "hint": "../assets/img/overseas-img-8816-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2380,
+      "order": 2380,
       "alt": "a7"
     },
     {
@@ -313,7 +338,8 @@
       "hint": "Science Olympiad · National champion coaching",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2380,
+      "order": 2380,
       "image": "i7"
     },
     {
@@ -325,7 +351,8 @@
       "hint": "Science Olympiad · National champion coaching",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2502,
+      "order": 2502
     },
     {
       "id": "i8",
@@ -336,7 +363,8 @@
       "hint": "../assets/img/english-talent-show-screenshot-20230825-132133-1.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2633,
+      "order": 2633,
       "alt": "a8"
     },
     {
@@ -348,7 +376,8 @@
       "hint": "English Camp · Grade-7 language immersion",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2633,
+      "order": 2633,
       "image": "i8"
     },
     {
@@ -360,7 +389,8 @@
       "hint": "English Camp · Grade-7 language immersion",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2778,
+      "order": 2778
     },
     {
       "id": "i9",
@@ -371,7 +401,8 @@
       "hint": "../assets/img/school-debate-competition-aq3.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2916,
+      "order": 2916,
       "alt": "a9"
     },
     {
@@ -383,7 +414,8 @@
       "hint": "Bilingual Debate · 2nd Place UIN Antasari",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2916,
+      "order": 2916,
       "image": "i9"
     },
     {
@@ -395,7 +427,8 @@
       "hint": "Bilingual Debate · 2nd Place UIN Antasari",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 3042,
+      "order": 3042
     },
     {
       "id": "t16",
@@ -406,7 +439,8 @@
       "hint": "Watch Videos on YouTube ↗",
       "section": 3,
       "tag": "a",
-      "group": -1
+      "group": 3208,
+      "order": 3208
     },
     {
       "id": "u1",
@@ -417,7 +451,9 @@
       "hint": "https://www.youtube.com/@almazayaislamicschool1244",
       "section": 3,
       "tag": "a",
-      "group": -1
+      "group": 3208,
+      "order": 3208
     }
-  ]
+  ],
+  "groups": []
 }

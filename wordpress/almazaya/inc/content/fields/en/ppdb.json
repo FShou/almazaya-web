@@ -12,19 +12,19 @@
       "id": 2,
       "title": "Easy Steps",
       "subtitle": "Registration Process",
-      "fields": 10
+      "fields": 4
     },
     {
       "id": 3,
       "title": "Documents",
       "subtitle": "General Requirements",
-      "fields": 23
+      "fields": 13
     },
     {
       "id": 4,
       "title": "Common Questions",
       "subtitle": "Admission FAQ",
-      "fields": 10
+      "fields": 4
     },
     {
       "id": 5,
@@ -43,7 +43,8 @@
       "hint": "Home / Admission",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 58,
+      "order": 58
     },
     {
       "id": "t2",
@@ -54,7 +55,8 @@
       "hint": "New Student Admission",
       "section": 1,
       "tag": "h1",
-      "group": -1
+      "group": 130,
+      "order": 130
     },
     {
       "id": "t3",
@@ -65,7 +67,8 @@
       "hint": "Register your beloved child now and help them achieve their dreams of becoming intellectual and religious individuals.",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 191,
+      "order": 191
     },
     {
       "id": "t4",
@@ -76,7 +79,8 @@
       "hint": "Register via PSB Portal ↗",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 354,
+      "order": 354
     },
     {
       "id": "u1",
@@ -87,7 +91,8 @@
       "hint": "https://psb.almazayaislamicschool.sch.id",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 354,
+      "order": 354
     },
     {
       "id": "t5",
@@ -98,7 +103,8 @@
       "hint": "Ask via WhatsApp",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 493,
+      "order": 493
     },
     {
       "id": "u2",
@@ -109,7 +115,8 @@
       "hint": "https://wa.me/628115051123?text=Assalamualaikum%2C%20I%20would%20like%20to%20ask%20about%20admission",
       "section": 1,
       "tag": "a",
-      "group": -1
+      "group": 493,
+      "order": 493
     },
     {
       "id": "t6",
@@ -120,7 +127,8 @@
       "hint": "Easy Steps",
       "section": 2,
       "tag": "span",
-      "group": -1
+      "group": 827,
+      "order": 827
     },
     {
       "id": "t7",
@@ -131,7 +139,8 @@
       "hint": "Registration Process",
       "section": 2,
       "tag": "h2",
-      "group": -1
+      "group": 872,
+      "order": 872
     },
     {
       "id": "t8",
@@ -142,7 +151,10 @@
       "hint": "Fill in the Online Form",
       "section": 2,
       "tag": "h3",
-      "group": -1
+      "group": "g1",
+      "zone": "step",
+      "zone_label": "Langkah",
+      "order": 979
     },
     {
       "id": "t9",
@@ -153,76 +165,13 @@
       "hint": "Register through the official PSB Portal: psb.almazayaislamicschool.sch.id — create an account and complete the applica…",
       "section": 2,
       "tag": "p",
-      "group": -1
+      "group": "g1",
+      "zone": "step",
+      "zone_label": "Langkah",
+      "order": 979
     },
     {
       "id": "t10",
-      "type": "text",
-      "value": "Submit Required Documents",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Submit Required Documents",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t11",
-      "type": "text",
-      "value": "Upload or hand over the required documents to the school (full list below).",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Upload or hand over the required documents to the school (full list below).",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "Selection Test &amp; Interview",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Selection Test & Interview",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t13",
-      "type": "text",
-      "value": "Academic tests, parent interviews, and observation of the applicant's talents and interests.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Academic tests, parent interviews, and observation of the applicant's talents and interests.",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t14",
-      "type": "text",
-      "value": "Announcement &amp; Re-registration",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Announcement & Re-registration",
-      "section": 2,
-      "tag": "h3",
-      "group": -1
-    },
-    {
-      "id": "t15",
-      "type": "text",
-      "value": "Results are announced via WhatsApp/portal. Complete re-registration to secure the seat.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Results are announced via WhatsApp/portal. Complete re-registration to secure the seat.",
-      "section": 2,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t16",
       "type": "text",
       "value": "Documents",
       "raw": true,
@@ -230,10 +179,11 @@
       "hint": "Documents",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2145,
+      "order": 2145
     },
     {
-      "id": "t17",
+      "id": "t11",
       "type": "text",
       "value": "General <span class=\"tone\">Requirements</span>",
       "raw": true,
@@ -241,10 +191,11 @@
       "hint": "General Requirements",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 2191,
+      "order": 2191
     },
     {
-      "id": "t18",
+      "id": "t12",
       "type": "text",
       "value": "Copy of birth certificate / family card (KK)",
       "raw": true,
@@ -252,54 +203,13 @@
       "hint": "Copy of birth certificate / family card (KK)",
       "section": 3,
       "tag": "li",
-      "group": 2297
+      "group": "g2",
+      "zone": "item",
+      "zone_label": "Persyaratan",
+      "order": 2297
     },
     {
-      "id": "t19",
-      "type": "text",
-      "value": "Copies of diploma &amp; SKHUN (or latest report card for early grades)",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Copies of diploma & SKHUN (or latest report card for early grades)",
-      "section": 3,
-      "tag": "li",
-      "group": 2492
-    },
-    {
-      "id": "t20",
-      "type": "text",
-      "value": "Color photos 3×4 cm (3 pieces)",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Color photos 3×4 cm (3 pieces)",
-      "section": 3,
-      "tag": "li",
-      "group": 2713
-    },
-    {
-      "id": "t21",
-      "type": "text",
-      "value": "Copy of vaccination card / health certificate",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Copy of vaccination card / health certificate",
-      "section": 3,
-      "tag": "li",
-      "group": 2894
-    },
-    {
-      "id": "t22",
-      "type": "text",
-      "value": "Completed parents' data form &amp; interview",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Completed parents' data form & interview",
-      "section": 3,
-      "tag": "li",
-      "group": 3090
-    },
-    {
-      "id": "t23",
+      "id": "t13",
       "type": "text",
       "value": "* Final requirements are informed by the admission committee upon registration.",
       "raw": true,
@@ -307,10 +217,11 @@
       "hint": "* Final requirements are informed by the admission committee upon registration.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 3295,
+      "order": 3295
     },
     {
-      "id": "t24",
+      "id": "t14",
       "type": "text",
       "value": "Key Dates",
       "raw": true,
@@ -318,10 +229,11 @@
       "hint": "Key Dates",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 3563,
+      "order": 3563
     },
     {
-      "id": "t25",
+      "id": "t15",
       "type": "text",
       "value": "Admission <span class=\"tone\">Schedule</span>",
       "raw": true,
@@ -329,10 +241,11 @@
       "hint": "Admission Schedule",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 3609,
+      "order": 3609
     },
     {
-      "id": "t26",
+      "id": "t16",
       "type": "text",
       "value": "Wave",
       "raw": true,
@@ -340,10 +253,11 @@
       "hint": "Wave",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3744,
+      "order": 3744
     },
     {
-      "id": "t27",
+      "id": "t17",
       "type": "text",
       "value": "Period",
       "raw": true,
@@ -351,10 +265,11 @@
       "hint": "Period",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3757,
+      "order": 3757
     },
     {
-      "id": "t28",
+      "id": "t18",
       "type": "text",
       "value": "Status",
       "raw": true,
@@ -362,10 +277,11 @@
       "hint": "Status",
       "section": 3,
       "tag": "th",
-      "group": -1
+      "group": 3772,
+      "order": 3772
     },
     {
-      "id": "t29",
+      "id": "t19",
       "type": "text",
       "value": "Wave 1",
       "raw": true,
@@ -373,10 +289,13 @@
       "hint": "Wave 1",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3831
     },
     {
-      "id": "t30",
+      "id": "t20",
       "type": "text",
       "value": "January – March",
       "raw": true,
@@ -384,10 +303,13 @@
       "hint": "January – March",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3831
     },
     {
-      "id": "t31",
+      "id": "t21",
       "type": "text",
       "value": "Open",
       "raw": true,
@@ -395,76 +317,13 @@
       "hint": "Open",
       "section": 3,
       "tag": "td",
-      "group": -1
+      "group": "g3",
+      "zone": "row",
+      "zone_label": "Baris",
+      "order": 3831
     },
     {
-      "id": "t32",
-      "type": "text",
-      "value": "Wave 2",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Wave 2",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t33",
-      "type": "text",
-      "value": "April – May",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "April – May",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t34",
-      "type": "text",
-      "value": "Open",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Open",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t35",
-      "type": "text",
-      "value": "Wave 3",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Wave 3",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t36",
-      "type": "text",
-      "value": "June",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "June",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t37",
-      "type": "text",
-      "value": "Pending",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Pending",
-      "section": 3,
-      "tag": "td",
-      "group": -1
-    },
-    {
-      "id": "t38",
+      "id": "t22",
       "type": "text",
       "value": "* Example schedule — follow each academic year's official committee announcements.",
       "raw": true,
@@ -472,10 +331,11 @@
       "hint": "* Example schedule — follow each academic year's official committee announcements.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 4084,
+      "order": 4084
     },
     {
-      "id": "t39",
+      "id": "t23",
       "type": "text",
       "value": "Common Questions",
       "raw": true,
@@ -483,10 +343,11 @@
       "hint": "Common Questions",
       "section": 4,
       "tag": "span",
-      "group": -1
+      "group": 4403,
+      "order": 4403
     },
     {
-      "id": "t40",
+      "id": "t24",
       "type": "text",
       "value": "Admission <span class=\"tone\">FAQ</span>",
       "raw": true,
@@ -494,10 +355,11 @@
       "hint": "Admission FAQ",
       "section": 4,
       "tag": "h2",
-      "group": -1
+      "group": 4454,
+      "order": 4454
     },
     {
-      "id": "t41",
+      "id": "t25",
       "type": "text",
       "value": "Must applicants already be able to read the Qur'an?",
       "raw": true,
@@ -505,10 +367,13 @@
       "hint": "Must applicants already be able to read the Qur'an?",
       "section": 4,
       "tag": "summary",
-      "group": -1
+      "group": "g4",
+      "zone": "item",
+      "zone_label": "FAQ",
+      "order": 4549
     },
     {
-      "id": "t42",
+      "id": "t26",
       "type": "text",
       "value": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student's ability.",
       "raw": true,
@@ -516,76 +381,13 @@
       "hint": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student…",
       "section": 4,
       "tag": "p",
-      "group": -1
+      "group": "g4",
+      "zone": "item",
+      "zone_label": "FAQ",
+      "order": 4549
     },
     {
-      "id": "t43",
-      "type": "text",
-      "value": "Does the school accept non-Muslim students?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Does the school accept non-Muslim students?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t44",
-      "type": "text",
-      "value": "As an Islamic school with daily worship guidance, please contact the admission committee via WhatsApp for the latest policy information.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "As an Islamic school with daily worship guidance, please contact the admission committee via WhatsApp for the latest po…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t45",
-      "type": "text",
-      "value": "How does the tuition system work?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "How does the tuition system work?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t46",
-      "type": "text",
-      "value": "Detailed registration and education fees per level can be asked directly to the committee via WhatsApp +62 811-5051-123 or by visiting the school.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Detailed registration and education fees per level can be asked directly to the committee via WhatsApp +62 811-5051-123…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t47",
-      "type": "text",
-      "value": "Is there an achievement pathway?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Is there an achievement pathway?",
-      "section": 4,
-      "tag": "summary",
-      "group": -1
-    },
-    {
-      "id": "t48",
-      "type": "text",
-      "value": "Students with academic/non-academic achievements (olympiads, tahfidz, etc.) may receive special provisions. Submit the portfolio during registration.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Students with academic/non-academic achievements (olympiads, tahfidz, etc.) may receive special provisions. Submit the…",
-      "section": 4,
-      "tag": "p",
-      "group": -1
-    },
-    {
-      "id": "t49",
+      "id": "t27",
       "type": "text",
       "value": "Limited Seats",
       "raw": true,
@@ -593,10 +395,11 @@
       "hint": "Limited Seats",
       "section": 5,
       "tag": "span",
-      "group": -1
+      "group": 5673,
+      "order": 5673
     },
     {
-      "id": "t50",
+      "id": "t28",
       "type": "text",
       "value": "Secure Your Child's Seat Today",
       "raw": true,
@@ -604,10 +407,11 @@
       "hint": "Secure Your Child's Seat Today",
       "section": 5,
       "tag": "h2",
-      "group": -1
+      "group": 5719,
+      "order": 5719
     },
     {
-      "id": "t51",
+      "id": "t29",
       "type": "text",
       "value": "Quotas per cohort are limited to maintain personal coaching quality.",
       "raw": true,
@@ -615,10 +419,11 @@
       "hint": "Quotas per cohort are limited to maintain personal coaching quality.",
       "section": 5,
       "tag": "p",
-      "group": -1
+      "group": 5763,
+      "order": 5763
     },
     {
-      "id": "t52",
+      "id": "t30",
       "type": "text",
       "value": "Register Online Now",
       "raw": true,
@@ -626,7 +431,8 @@
       "hint": "Register Online Now",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 5908,
+      "order": 5908
     },
     {
       "id": "u3",
@@ -637,10 +443,11 @@
       "hint": "https://psb.almazayaislamicschool.sch.id",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 5908,
+      "order": 5908
     },
     {
-      "id": "t53",
+      "id": "t31",
       "type": "text",
       "value": "Contact Us",
       "raw": true,
@@ -648,7 +455,8 @@
       "hint": "Contact Us",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 6041,
+      "order": 6041
     },
     {
       "id": "u4",
@@ -659,7 +467,276 @@
       "hint": "index.html#kontak-info",
       "section": 5,
       "tag": "a",
-      "group": -1
+      "group": 6041,
+      "order": 6041
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "title": "Alur pendaftaran",
+      "item_label": "Langkah",
+      "section": 2,
+      "order": 979,
+      "zones": [
+        {
+          "name": "step",
+          "label": "Langkah",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t8",
+          "type": "text",
+          "value": "Fill in the Online Form",
+          "raw": true,
+          "label": "Subjudul",
+          "hint": "Fill in the Online Form",
+          "section": 2,
+          "tag": "h3",
+          "group": "g1",
+          "zone": "step",
+          "zone_label": "Langkah",
+          "order": 979
+        },
+        {
+          "id": "t9",
+          "type": "text",
+          "value": "Register through the official PSB Portal: <strong>psb.almazayaislamicschool.sch.id</strong> — create an account and complete the applicant data.",
+          "raw": true,
+          "label": "Paragraf",
+          "hint": "Register through the official PSB Portal: psb.almazayaislamicschool.sch.id — create an account and complete the applica…",
+          "section": 2,
+          "tag": "p",
+          "group": "g1",
+          "zone": "step",
+          "zone_label": "Langkah",
+          "order": 979
+        }
+      ],
+      "items": [
+        {
+          "_key": "g1-1",
+          "t8": "Fill in the Online Form",
+          "t9": "Register through the official PSB Portal: <strong>psb.almazayaislamicschool.sch.id</strong> — create an account and complete the applicant data."
+        },
+        {
+          "_key": "g1-2",
+          "t8": "Submit Required Documents",
+          "t9": "Upload or hand over the required documents to the school (full list below)."
+        },
+        {
+          "_key": "g1-3",
+          "t8": "Selection Test &amp; Interview",
+          "t9": "Academic tests, parent interviews, and observation of the applicant's talents and interests."
+        },
+        {
+          "_key": "g1-4",
+          "t8": "Announcement &amp; Re-registration",
+          "t9": "Results are announced via WhatsApp/portal. Complete re-registration to secure the seat."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "Dokumen persyaratan",
+      "item_label": "Persyaratan",
+      "section": 3,
+      "order": 2297,
+      "zones": [
+        {
+          "name": "item",
+          "label": "Persyaratan",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t12",
+          "type": "text",
+          "value": "Copy of birth certificate / family card (KK)",
+          "raw": true,
+          "label": "Butir daftar",
+          "hint": "Copy of birth certificate / family card (KK)",
+          "section": 3,
+          "tag": "li",
+          "group": "g2",
+          "zone": "item",
+          "zone_label": "Persyaratan",
+          "order": 2297
+        }
+      ],
+      "items": [
+        {
+          "_key": "g2-1",
+          "t12": "Copy of birth certificate / family card (KK)"
+        },
+        {
+          "_key": "g2-2",
+          "t12": "Copies of diploma &amp; SKHUN (or latest report card for early grades)"
+        },
+        {
+          "_key": "g2-3",
+          "t12": "Color photos 3×4 cm (3 pieces)"
+        },
+        {
+          "_key": "g2-4",
+          "t12": "Copy of vaccination card / health certificate"
+        },
+        {
+          "_key": "g2-5",
+          "t12": "Completed parents' data form &amp; interview"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "Jadwal PPDB",
+      "item_label": "Baris",
+      "section": 3,
+      "order": 3831,
+      "zones": [
+        {
+          "name": "row",
+          "label": "Baris",
+          "state": null
+        }
+      ],
+      "fields": [
+        {
+          "id": "t19",
+          "type": "text",
+          "value": "Wave 1",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "Wave 1",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3831
+        },
+        {
+          "id": "t20",
+          "type": "text",
+          "value": "January – March",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "January – March",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3831
+        },
+        {
+          "id": "t21",
+          "type": "text",
+          "value": "Open",
+          "raw": true,
+          "label": "Sel tabel",
+          "hint": "Open",
+          "section": 3,
+          "tag": "td",
+          "group": "g3",
+          "zone": "row",
+          "zone_label": "Baris",
+          "order": 3831
+        }
+      ],
+      "items": [
+        {
+          "_key": "g3-1",
+          "t19": "Wave 1",
+          "t20": "January – March",
+          "t21": "Open"
+        },
+        {
+          "_key": "g3-2",
+          "t19": "Wave 2",
+          "t20": "April – May",
+          "t21": "Open"
+        },
+        {
+          "_key": "g3-3",
+          "t19": "Wave 3",
+          "t20": "June",
+          "t21": "Pending"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "Pertanyaan umum",
+      "item_label": "FAQ",
+      "section": 4,
+      "order": 4549,
+      "zones": [
+        {
+          "name": "item",
+          "label": "FAQ",
+          "state": {
+            "type": "attr",
+            "attr": "open",
+            "first": true
+          }
+        }
+      ],
+      "fields": [
+        {
+          "id": "t25",
+          "type": "text",
+          "value": "Must applicants already be able to read the Qur'an?",
+          "raw": true,
+          "label": "Pertanyaan",
+          "hint": "Must applicants already be able to read the Qur'an?",
+          "section": 4,
+          "tag": "summary",
+          "group": "g4",
+          "zone": "item",
+          "zone_label": "FAQ",
+          "order": 4549
+        },
+        {
+          "id": "t26",
+          "type": "text",
+          "value": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student's ability.",
+          "raw": true,
+          "label": "Paragraf",
+          "hint": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student…",
+          "section": 4,
+          "tag": "p",
+          "group": "g4",
+          "zone": "item",
+          "zone_label": "FAQ",
+          "order": 4549
+        }
+      ],
+      "items": [
+        {
+          "_key": "g4-1",
+          "t25": "Must applicants already be able to read the Qur'an?",
+          "t26": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student's ability."
+        },
+        {
+          "_key": "g4-2",
+          "t25": "Does the school accept non-Muslim students?",
+          "t26": "As an Islamic school with daily worship guidance, please contact the admission committee via WhatsApp for the latest policy information."
+        },
+        {
+          "_key": "g4-3",
+          "t25": "How does the tuition system work?",
+          "t26": "Detailed registration and education fees per level can be asked directly to the committee via WhatsApp +62 811-5051-123 or by visiting the school."
+        },
+        {
+          "_key": "g4-4",
+          "t25": "Is there an achievement pathway?",
+          "t26": "Students with academic/non-academic achievements (olympiads, tahfidz, etc.) may receive special provisions. Submit the portfolio during registration."
+        }
+      ]
     }
   ]
 }

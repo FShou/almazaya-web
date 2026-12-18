@@ -25,7 +25,8 @@
       "hint": "Beranda / Berita & Aktivitas",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 58,
+      "order": 58
     },
     {
       "id": "t2",
@@ -36,7 +37,8 @@
       "hint": "Berita & Aktivitas",
       "section": 1,
       "tag": "h1",
-      "group": -1
+      "group": 146,
+      "order": 146
     },
     {
       "id": "t3",
@@ -47,7 +49,8 @@
       "hint": "Kabar terbaru seputar prestasi siswa, kegiatan sekolah, dan dokumentasi aktivitas siswa.",
       "section": 1,
       "tag": "p",
-      "group": -1
+      "group": 208,
+      "order": 208
     },
     {
       "id": "t4",
@@ -58,7 +61,8 @@
       "hint": "Aktivitas Siswa",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 558,
+      "order": 558
     },
     {
       "id": "t5",
@@ -69,7 +73,8 @@
       "hint": "Momen Berkesan",
       "section": 3,
       "tag": "h2",
-      "group": -1
+      "group": 608,
+      "order": 608
     },
     {
       "id": "t6",
@@ -80,7 +85,8 @@
       "hint": "Dokumentasi kegiatan siswa Al Mazaya di dalam dan luar kelas.",
       "section": 3,
       "tag": "p",
-      "group": -1
+      "group": 664,
+      "order": 664
     },
     {
       "id": "i1",
@@ -91,7 +97,8 @@
       "hint": "assets/img/english-talent-show-screenshot-20230829-151444.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 818,
+      "order": 818,
       "alt": "a1"
     },
     {
@@ -103,7 +110,8 @@
       "hint": "English Talent Show · Panggung bulanan bakat siswa",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 818,
+      "order": 818,
       "image": "i1"
     },
     {
@@ -115,7 +123,8 @@
       "hint": "English Talent Show · Panggung bulanan bakat siswa",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 967,
+      "order": 967
     },
     {
       "id": "i2",
@@ -126,7 +135,8 @@
       "hint": "assets/img/market-day-20221214111711-img-7128.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1113,
+      "order": 1113,
       "alt": "a2"
     },
     {
@@ -138,7 +148,8 @@
       "hint": "Market Day · Belajar wirausaha",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1113,
+      "order": 1113,
       "image": "i2"
     },
     {
@@ -150,7 +161,8 @@
       "hint": "Market Day · Belajar wirausaha",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1230,
+      "order": 1230
     },
     {
       "id": "i3",
@@ -161,7 +173,8 @@
       "hint": "assets/img/overseas-img-8730-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1352,
+      "order": 1352,
       "alt": "a3"
     },
     {
@@ -173,7 +186,8 @@
       "hint": "Overseas Program · Singapura &amp; Malaysia",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1352,
+      "order": 1352,
       "image": "i3"
     },
     {
@@ -185,7 +199,8 @@
       "hint": "Overseas Program · Singapura & Malaysia",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1469,
+      "order": 1469
     },
     {
       "id": "i4",
@@ -196,7 +211,8 @@
       "hint": "assets/img/overseas-img-8809-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1601,
+      "order": 1601,
       "alt": "a4"
     },
     {
@@ -208,7 +224,8 @@
       "hint": "HUT Kemerdekaan RI · Lomba seru",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1601,
+      "order": 1601,
       "image": "i4"
     },
     {
@@ -220,7 +237,8 @@
       "hint": "HUT Kemerdekaan RI · Lomba seru",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1706,
+      "order": 1706
     },
     {
       "id": "i5",
@@ -231,7 +249,8 @@
       "hint": "assets/img/ramadhan-charity-day-img-5423.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1823,
+      "order": 1823,
       "alt": "a5"
     },
     {
@@ -243,7 +262,8 @@
       "hint": "Ramadhan Charity Day · Berbagi ke sesama",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 1823,
+      "order": 1823,
       "image": "i5"
     },
     {
@@ -255,7 +275,8 @@
       "hint": "Ramadhan Charity Day · Berbagi ke sesama",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 1945,
+      "order": 1945
     },
     {
       "id": "i6",
@@ -266,7 +287,8 @@
       "hint": "assets/img/hello-world-wis.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2076,
+      "order": 2076,
       "alt": "a6"
     },
     {
@@ -278,7 +300,8 @@
       "hint": "Haflah Khatmil Qur'an · Wisuda tahfidz",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2076,
+      "order": 2076,
       "image": "i6"
     },
     {
@@ -290,7 +313,8 @@
       "hint": "Haflah Khatmil Qur'an · Wisuda tahfidz",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2182,
+      "order": 2182
     },
     {
       "id": "i7",
@@ -301,7 +325,8 @@
       "hint": "assets/img/overseas-img-8816-min.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2308,
+      "order": 2308,
       "alt": "a7"
     },
     {
@@ -313,7 +338,8 @@
       "hint": "Olimpiade Sains · Pembinaan juara nasional",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2308,
+      "order": 2308,
       "image": "i7"
     },
     {
@@ -325,7 +351,8 @@
       "hint": "Olimpiade Sains · Pembinaan juara nasional",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2424,
+      "order": 2424
     },
     {
       "id": "i8",
@@ -336,7 +363,8 @@
       "hint": "assets/img/english-talent-show-screenshot-20230825-132133-1.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2552,
+      "order": 2552,
       "alt": "a8"
     },
     {
@@ -348,7 +376,8 @@
       "hint": "English Camp · Imersi bahasa kelas 7",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2552,
+      "order": 2552,
       "image": "i8"
     },
     {
@@ -360,7 +389,8 @@
       "hint": "English Camp · Imersi bahasa kelas 7",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2689,
+      "order": 2689
     },
     {
       "id": "i9",
@@ -371,7 +401,8 @@
       "hint": "assets/img/school-debate-competition-aq3.jpg",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2822,
+      "order": 2822,
       "alt": "a9"
     },
     {
@@ -383,7 +414,8 @@
       "hint": "Debat Bilingual · Juara 2 UIN Antasari",
       "section": 3,
       "tag": "img",
-      "group": -1,
+      "group": 2822,
+      "order": 2822,
       "image": "i9"
     },
     {
@@ -395,7 +427,8 @@
       "hint": "Debat Bilingual · Juara 2 UIN Antasari",
       "section": 3,
       "tag": "span",
-      "group": -1
+      "group": 2942,
+      "order": 2942
     },
     {
       "id": "t16",
@@ -406,7 +439,8 @@
       "hint": "Tonton Video di YouTube ↗",
       "section": 3,
       "tag": "a",
-      "group": -1
+      "group": 3105,
+      "order": 3105
     },
     {
       "id": "u1",
@@ -417,7 +451,9 @@
       "hint": "https://www.youtube.com/@almazayaislamicschool1244",
       "section": 3,
       "tag": "a",
-      "group": -1
+      "group": 3105,
+      "order": 3105
     }
-  ]
+  ],
+  "groups": []
 }

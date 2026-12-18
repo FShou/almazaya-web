@@ -252,7 +252,207 @@ function almazaya_field_is_default( $field, $value ) {
 		isset( $field['value'] ) ? (string) $field['value'] : ''
 	);
 
-	return (string) $value === $default;
+	$value = (string) $value;
+
+	if ( $value === $default ) {
+		return true;
+	}
+
+	// Rich inline HTML may contain a bare & in the approved source while
+	// KSES stores the same text as &amp; after a save. Treat both as the
+	// approved default so untouched content is never saved as an override.
+	if ( ! empty( $field['raw'] ) ) {
+		return html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' )
+			=== html_entity_decode( $default, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	return false;
+}
+
+/**
+ * Escape one field value for output.
+ *
+ * Defaults are approved markup and stay byte-for-byte identical; edited
+ * values are sanitized again at render time so a bad database value can never
+ * break the page.
+ *
+ * @param array  $field      Field metadata.
+ * @param string $value      Value.
+ * @param bool   $is_default Whether this is still the approved default.
+ * @return string
+ */
+function almazaya_render_value( $field, $value, $is_default ) {
+	$type = isset( $field['type'] ) ? $field['type'] : 'text';
+	$raw  = ! empty( $field['raw'] );
+
+	if ( 'text' === $type ) {
+		if ( $is_default ) {
+			return $raw ? (string) $value : esc_html( (string) $value );
+		}
+		return $raw ? almazaya_kses_inline( (string) $value ) : esc_html( (string) $value );
+	}
+
+	return esc_attr( (string) $value );
+}
+
+/**
+ * Items for one repeat group, with saved overrides applied.
+ *
+ * @param array $group     Group manifest.
+ * @param array $overrides Saved page fields.
+ * @return array
+ */
+function almazaya_group_items( $group, $overrides ) {
+	$gid = isset( $group['id'] ) ? (string) $group['id'] : '';
+
+	if ( '' === $gid ) {
+		return array();
+	}
+
+	if ( isset( $overrides[ $gid ] ) && is_array( $overrides[ $gid ] ) ) {
+		return array_values( $overrides[ $gid ] );
+	}
+
+	return isset( $group['items'] ) && is_array( $group['items'] ) ? $group['items'] : array();
+}
+
+/**
+ * State class/attribute for one item of a repeat zone.
+ *
+ * @param array $zone  Zone metadata.
+ * @param int   $index Item index.
+ * @return string
+ */
+function almazaya_group_state( $zone, $index ) {
+	if ( empty( $zone['state'] ) || ! is_array( $zone['state'] ) ) {
+		return '';
+	}
+
+	$state = $zone['state'];
+	$on    = ( 0 === (int) $index ) ? ! empty( $state['first'] ) : empty( $state['first'] );
+
+	if ( ! $on ) {
+		return '';
+	}
+
+	if ( isset( $state['type'] ) && 'class' === $state['type'] ) {
+		$value = isset( $state['class'] ) ? (string) $state['class'] : '';
+	} else {
+		$value = isset( $state['attr'] ) ? (string) $state['attr'] : '';
+	}
+
+	// Templates place the placeholder straight after the existing class
+	// list or attributes, so the leading space is part of the state.
+	return '' !== $value ? ' ' . $value : '';
+}
+
+/**
+ * Stable, safe key for one repeat item.
+ *
+ * @param array $item  Item values.
+ * @param int   $index Item index.
+ * @return string
+ */
+function almazaya_group_key( $item, $index ) {
+	$key = isset( $item['_key'] ) ? (string) $item['_key'] : '';
+	$key = preg_replace( '/[^A-Za-z0-9_-]/', '', $key );
+
+	return '' !== $key ? $key : 'item-' . ( (int) $index + 1 );
+}
+
+/**
+ * Render one repeat group into the page template.
+ *
+ * @param string $template  Page template.
+ * @param array  $group     Group manifest.
+ * @param array  $overrides Saved page fields.
+ * @return string
+ */
+function almazaya_render_group( $template, $group, $overrides ) {
+	$gid = isset( $group['id'] ) ? (string) $group['id'] : '';
+
+	if ( '' === $gid || empty( $group['zones'] ) || empty( $group['fields'] ) ) {
+		return $template;
+	}
+
+	$fields = array();
+	foreach ( $group['fields'] as $field ) {
+		if ( ! empty( $field['id'] ) ) {
+			$fields[ (string) $field['id'] ] = $field;
+		}
+	}
+
+	$zones = array();
+	foreach ( $group['zones'] as $zone ) {
+		$name   = isset( $zone['name'] ) ? (string) $zone['name'] : '';
+		$open   = '{{#' . $gid . ':' . $name . '}}';
+		$close  = '{{/' . $gid . ':' . $name . '}}';
+		$start  = strpos( $template, $open );
+		$finish = false === $start ? false : strpos( $template, $close, $start + strlen( $open ) );
+
+		if ( false === $start || false === $finish ) {
+			continue;
+		}
+
+		$zones[ $name ] = array(
+			'zone'     => $zone,
+			'open'     => $open,
+			'close'    => $close,
+			'fragment' => substr( $template, $start + strlen( $open ), $finish - $start - strlen( $open ) ),
+			'html'     => '',
+		);
+	}
+
+	if ( ! $zones ) {
+		return $template;
+	}
+
+	$items = almazaya_group_items( $group, $overrides );
+	$used  = array();
+
+	foreach ( $items as $index => $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+
+		$key = almazaya_group_key( $item, $index );
+
+		// Duplicate keys would make two cards share one id; keep them unique.
+		$base = $key;
+		$n    = 2;
+		while ( isset( $used[ $key ] ) ) {
+			$key = $base . '-' . $n;
+			$n++;
+		}
+		$used[ $key ] = true;
+
+		$map = array(
+			'{{@key}}'   => esc_attr( $key ),
+			'{{@index}}' => (string) $index,
+		);
+
+		foreach ( $fields as $id => $field ) {
+			$default = isset( $field['value'] ) ? (string) $field['value'] : '';
+			$value   = array_key_exists( $id, $item ) && is_string( $item[ $id ] ) ? $item[ $id ] : $default;
+			$map[ '{{' . $id . '}}' ] = almazaya_render_value( $field, $value, (string) $value === $default );
+		}
+
+		foreach ( $zones as $name => $data ) {
+			$zone_map                 = $map;
+			$zone_map['{{@state}}']   = almazaya_group_state( $data['zone'], $index );
+			$zones[ $name ]['html'] .= strtr( $data['fragment'], $zone_map );
+		}
+	}
+
+	foreach ( $zones as $data ) {
+		$template = str_replace(
+			$data['open'] . $data['fragment'] . $data['close'],
+			$data['html'],
+			$template
+		);
+	}
+
+	return $template;
 }
 
 /**
@@ -282,6 +482,13 @@ function almazaya_render_page( $post_id = 0, $key = '', $lang = '' ) {
 		$overrides = array();
 	}
 
+	// Repeat groups first: their loops contain field tokens of their own.
+	$groups = isset( $manifest['groups'] ) && is_array( $manifest['groups'] ) ? $manifest['groups'] : array();
+
+	foreach ( $groups as $group ) {
+		$template = almazaya_render_group( $template, $group, $overrides );
+	}
+
 	$map = array();
 
 	foreach ( $manifest['fields'] as $field ) {
@@ -290,8 +497,6 @@ function almazaya_render_page( $post_id = 0, $key = '', $lang = '' ) {
 		}
 
 		$id      = (string) $field['id'];
-		$type    = isset( $field['type'] ) ? $field['type'] : 'text';
-		$raw     = ! empty( $field['raw'] );
 		$changed = array_key_exists( $id, $overrides );
 		$value   = $changed ? $overrides[ $id ] : ( isset( $field['value'] ) ? $field['value'] : '' );
 
@@ -299,20 +504,7 @@ function almazaya_render_page( $post_id = 0, $key = '', $lang = '' ) {
 			$value = (string) $value;
 		}
 
-		if ( $changed ) {
-			if ( 'text' === $type ) {
-				$value = $raw ? almazaya_kses_inline( $value ) : esc_html( $value );
-			} else {
-				$value = esc_attr( $value );
-			}
-		} elseif ( 'text' === $type ) {
-			// Raw defaults are approved markup; plain defaults are text.
-			$value = $raw ? $value : esc_html( $value );
-		} else {
-			$value = esc_attr( $value );
-		}
-
-		$map[ '{{' . $id . '}}' ] = $value;
+		$map[ '{{' . $id . '}}' ] = almazaya_render_value( $field, $value, ! $changed );
 	}
 
 	$html = strtr( $template, $map );
@@ -404,6 +596,210 @@ function almazaya_field_image_url( $value ) {
 }
 
 /**
+ * Render one editable field row.
+ *
+ * @param array  $field       Field metadata.
+ * @param string $value       Current value.
+ * @param string $name        Input name.
+ * @param string $dom_id      Input id.
+ * @param string $default     Approved default.
+ * @param bool   $changed     Whether the value differs from the default.
+ * @param string $search_extra Extra search text.
+ */
+function almazaya_render_field_row( $field, $value, $name, $dom_id, $default, $changed, $search_extra = '' ) {
+	$id    = isset( $field['id'] ) ? (string) $field['id'] : '';
+	$type  = isset( $field['type'] ) ? $field['type'] : 'text';
+	$raw   = ! empty( $field['raw'] );
+	$label = isset( $field['label'] ) ? $field['label'] : $id;
+	$hint  = isset( $field['hint'] ) ? $field['hint'] : '';
+	$value = (string) $value;
+	$search = strtolower( $label . ' ' . $hint . ' ' . $value . ' ' . $id . ' ' . $search_extra );
+
+	echo '<div class="almazaya-field' . ( $changed ? ' is-changed' : '' ) . '" data-type="' . esc_attr( $type ) . '" data-search="' . esc_attr( $search ) . '">';
+	echo '<div class="almazaya-field__head"><label for="' . esc_attr( $dom_id ) . '">' . esc_html( $label ) . '</label>';
+	echo '<span class="almazaya-field__id" title="' . esc_attr__( 'ID field', 'almazaya' ) . '">' . esc_html( $id ) . '</span>';
+	echo '<button type="button" class="button-link almazaya-reset" title="' . esc_attr__( 'Kembalikan ke konten asli', 'almazaya' ) . '">' . esc_html__( 'Asli', 'almazaya' ) . '</button></div>';
+	echo '<div class="almazaya-field__control">';
+
+	if ( 'image' === $type ) {
+		echo '<div class="almazaya-field__image">';
+		if ( '' !== $value ) {
+			echo '<img src="' . esc_url( almazaya_field_image_url( $value ) ) . '" alt="" loading="lazy" decoding="async" width="84" height="60">';
+		}
+		echo '<div class="almazaya-field__image-input">';
+		echo '<input type="text" id="' . esc_attr( $dom_id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
+		echo '<button type="button" class="button almazaya-pick">' . esc_html__( 'Pilih gambar', 'almazaya' ) . '</button>';
+		echo '</div></div>';
+	} elseif ( 'text' === $type && ! almazaya_field_is_long( $field ) && false === strpos( $default, "\n" ) ) {
+		echo '<input type="text" id="' . esc_attr( $dom_id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
+	} elseif ( 'text' === $type ) {
+		echo '<textarea id="' . esc_attr( $dom_id ) . '" name="' . esc_attr( $name ) . '" rows="' . esc_attr( $raw ? '4' : '3' ) . '" data-default="' . esc_attr( $default ) . '">' . esc_textarea( $value ) . '</textarea>';
+	} else {
+		echo '<input type="text" id="' . esc_attr( $dom_id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
+	}
+
+	echo '</div>';
+
+	if ( '' !== $hint && $hint !== $value ) {
+		echo '<p class="almazaya-field__hint">' . esc_html( $hint ) . '</p>';
+	}
+
+	echo '</div>';
+}
+
+/**
+ * Summary line for one repeat item.
+ *
+ * @param array $group Group manifest.
+ * @param array $item  Item values.
+ * @return string
+ */
+function almazaya_group_item_summary( $group, $item ) {
+	if ( empty( $group['fields'] ) ) {
+		return '';
+	}
+
+	foreach ( $group['fields'] as $field ) {
+		if ( isset( $field['type'] ) && 'text' !== $field['type'] ) {
+			continue;
+		}
+
+		$id = isset( $field['id'] ) ? (string) $field['id'] : '';
+
+		if ( '' === $id || ! isset( $item[ $id ] ) ) {
+			continue;
+		}
+
+		$text = trim( wp_strip_all_tags( (string) $item[ $id ] ) );
+
+		if ( '' !== $text ) {
+			return wp_html_excerpt( $text, 70, '…' );
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Render one repeat item panel.
+ *
+ * @param array $group        Group manifest.
+ * @param array $item         Item values.
+ * @param int|string $index   Item index (or __i__ for the template).
+ * @param array $default_item Approved defaults for this item.
+ * @param bool  $is_template  Whether this is the hidden prototype.
+ */
+function almazaya_render_group_item( $group, $item, $index, $default_item, $is_template = false ) {
+	$gid       = isset( $group['id'] ) ? (string) $group['id'] : '';
+	$label     = isset( $group['item_label'] ) ? $group['item_label'] : 'Item';
+	$key       = isset( $item['_key'] ) ? (string) $item['_key'] : '';
+	$summary   = almazaya_group_item_summary( $group, $item );
+	$num       = $is_template ? '' : (string) ( (int) $index + 1 );
+	$zone_open = '';
+
+	echo '<details class="almazaya-item" data-index="' . esc_attr( (string) $index ) . '">';
+	echo '<summary><span class="almazaya-item__num">' . esc_html( $num ) . '</span>';
+	echo '<span class="almazaya-item__title">' . esc_html( $label ) . ( '' !== $summary ? ' — ' . esc_html( $summary ) : '' ) . '</span>';
+	echo '<span class="almazaya-item__key">' . esc_html( $key ) . '</span></summary>';
+	echo '<div class="almazaya-item__body">';
+	echo '<div class="almazaya-item__tools">';
+	echo '<button type="button" class="button button-small" data-move="-1" title="' . esc_attr__( 'Naikkan', 'almazaya' ) . '">↑</button>';
+	echo '<button type="button" class="button button-small" data-move="1" title="' . esc_attr__( 'Turunkan', 'almazaya' ) . '">↓</button>';
+	echo '<button type="button" class="button button-small" data-duplicate>' . esc_html__( 'Duplikat', 'almazaya' ) . '</button>';
+	echo '<button type="button" class="button button-small button-link-delete" data-remove>' . esc_html__( 'Hapus item', 'almazaya' ) . '</button>';
+	echo '</div>';
+	echo '<input type="hidden" class="almazaya-item__key-input" name="almazaya_group[' . esc_attr( $gid ) . '][' . esc_attr( (string) $index ) . '][_key]" value="' . esc_attr( $key ) . '">';
+
+	foreach ( $group['fields'] as $field ) {
+		$fid     = isset( $field['id'] ) ? (string) $field['id'] : '';
+		$zone    = isset( $field['zone_label'] ) ? (string) $field['zone_label'] : '';
+		$default = isset( $default_item[ $fid ] ) ? (string) $default_item[ $fid ] : ( isset( $field['value'] ) ? (string) $field['value'] : '' );
+		$value   = array_key_exists( $fid, $item ) ? (string) $item[ $fid ] : $default;
+
+		if ( '' !== $zone && $zone !== $zone_open ) {
+			if ( '' !== $zone_open ) {
+				echo '</div>';
+			}
+			echo '<div class="almazaya-zone" data-zone="' . esc_attr( $zone ) . '"><h4 class="almazaya-zone__title">' . esc_html( $zone ) . '</h4>';
+			$zone_open = $zone;
+		}
+
+		$name   = 'almazaya_group[' . $gid . '][' . $index . '][' . $fid . ']';
+		$dom_id = 'almazaya-group-' . $gid . '-' . $index . '-' . $fid;
+		$extra  = $group['title'] . ' ' . $label . ' ' . $summary . ' ' . $key;
+
+		almazaya_render_field_row( $field, $value, $name, $dom_id, $default, $value !== $default, $extra );
+	}
+
+	if ( '' !== $zone_open ) {
+		echo '</div>';
+	}
+
+	echo '</div></details>';
+}
+
+/**
+ * Render one repeat group with its items and hidden prototype.
+ *
+ * @param WP_Post $post   Current page.
+ * @param array   $group  Group manifest.
+ * @param array   $saved  Saved page fields.
+ */
+function almazaya_render_group_box( $post, $group, $saved ) {
+	$gid   = isset( $group['id'] ) ? (string) $group['id'] : '';
+	$title = isset( $group['title'] ) ? $group['title'] : $gid;
+	$label = isset( $group['item_label'] ) ? $group['item_label'] : 'Item';
+
+	if ( '' === $gid ) {
+		return;
+	}
+
+	$items    = almazaya_group_items( $group, $saved );
+	$defaults = array();
+
+	foreach ( isset( $group['items'] ) ? $group['items'] : array() as $default ) {
+		if ( isset( $default['_key'] ) ) {
+			$defaults[ (string) $default['_key'] ] = $default;
+		}
+	}
+
+	echo '<div class="almazaya-group" data-group="' . esc_attr( $gid ) . '" data-label="' . esc_attr( $label ) . '">';
+	echo '<input type="hidden" name="almazaya_group_present[' . esc_attr( $gid ) . ']" value="1">';
+	echo '<input type="hidden" class="almazaya-group__reset-flag" name="almazaya_group_reset[' . esc_attr( $gid ) . ']" value="" disabled>';
+	echo '<div class="almazaya-group__head"><span class="almazaya-group__title">' . esc_html( $title ) . '</span>';
+	echo '<span class="almazaya-group__count" data-count>' . esc_html( sprintf( '%d item', count( $items ) ) ) . '</span>';
+	echo '<span class="almazaya-group__actions">';
+	echo '<button type="button" class="button almazaya-add">+ ' . esc_html( $label ) . '</button>';
+	echo '<button type="button" class="button-link almazaya-group-reset" title="' . esc_attr__( 'Kembalikan seluruh daftar ke konten asli', 'almazaya' ) . '">' . esc_html__( 'Asli', 'almazaya' ) . '</button>';
+	echo '</span>';
+	echo '<span class="almazaya-group__note" hidden>' . esc_html__( 'Daftar akan dikembalikan ke konten asli saat halaman disimpan.', 'almazaya' ) . '</span>';
+	echo '</div>';
+	echo '<div class="almazaya-items">';
+
+	foreach ( $items as $index => $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+
+		$key      = isset( $item['_key'] ) ? (string) $item['_key'] : '';
+		$defaults_for = isset( $defaults[ $key ] ) ? $defaults[ $key ] : array();
+		almazaya_render_group_item( $group, $item, $index, $defaults_for );
+	}
+
+	echo '</div>';
+
+	$prototype = array( '_key' => '' );
+	foreach ( $group['fields'] as $field ) {
+		$prototype[ (string) $field['id'] ] = isset( $field['value'] ) ? $field['value'] : '';
+	}
+
+	echo '<template class="almazaya-item-template">';
+	almazaya_render_group_item( $group, $prototype, '__i__', array(), true );
+	echo '</template>';
+	echo '</div>';
+}
+
+/**
  * Render the meta box.
  *
  * @param WP_Post $post Current page.
@@ -420,7 +816,7 @@ function almazaya_render_fields_metabox( $post ) {
 
 	$manifest = almazaya_page_manifest( $key, $lang );
 
-	if ( empty( $manifest['fields'] ) ) {
+	if ( empty( $manifest['fields'] ) && empty( $manifest['groups'] ) ) {
 		echo '<p>' . esc_html__( 'Data konten halaman tidak ditemukan. Jalankan ulang generator tema.', 'almazaya' ) . '</p>';
 		return;
 	}
@@ -430,12 +826,30 @@ function almazaya_render_fields_metabox( $post ) {
 		$saved = array();
 	}
 
+	$groups = isset( $manifest['groups'] ) && is_array( $manifest['groups'] ) ? $manifest['groups'] : array();
 	$by_section = array();
 
 	foreach ( $manifest['fields'] as $field ) {
 		$section = isset( $field['section'] ) ? (int) $field['section'] : -1;
-		$by_section[ $section ][] = $field;
+		$order   = isset( $field['order'] ) ? (int) $field['order'] : 0;
+		$by_section[ $section ][] = array( 'kind' => 'field', 'order' => $order, 'field' => $field );
 	}
+
+	foreach ( $groups as $group ) {
+		$section = isset( $group['section'] ) ? (int) $group['section'] : -1;
+		$order   = isset( $group['order'] ) ? (int) $group['order'] : 0;
+		$by_section[ $section ][] = array( 'kind' => 'group', 'order' => $order, 'group' => $group );
+	}
+
+	foreach ( $by_section as &$entries ) {
+		usort(
+			$entries,
+			function ( $a, $b ) {
+				return $a['order'] <=> $b['order'];
+			}
+		);
+	}
+	unset( $entries );
 
 	wp_nonce_field( 'almazaya_fields_' . $post->ID, 'almazaya_fields_nonce' );
 
@@ -450,12 +864,12 @@ function almazaya_render_fields_metabox( $post ) {
 	echo '<div class="almazaya-fields" data-key="' . esc_attr( $key ) . '" data-lang="' . esc_attr( $lang ) . '" data-theme-uri="' . esc_url( get_theme_file_uri( 'assets/img/' ) ) . '">';
 	echo '<div class="almazaya-fields__bar">';
 	echo '<input type="search" class="almazaya-fields__search" placeholder="' . esc_attr__( 'Cari teks, gambar atau tautan…', 'almazaya' ) . '" aria-label="' . esc_attr__( 'Cari field', 'almazaya' ) . '">';
-	echo '<span class="almazaya-fields__count">' . esc_html( sprintf( '%d field', count( $manifest['fields'] ) ) ) . '</span>';
+	echo '<span class="almazaya-fields__count">' . esc_html( sprintf( '%d isian, %d koleksi', count( $manifest['fields'] ), count( $groups ) ) ) . '</span>';
 	echo '<button type="button" class="button" data-action="expand">' . esc_html__( 'Buka semua', 'almazaya' ) . '</button>';
 	echo '<button type="button" class="button" data-action="collapse">' . esc_html__( 'Tutup semua', 'almazaya' ) . '</button>';
 	echo '<a class="button" href="' . esc_url( get_permalink( $post ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Lihat halaman', 'almazaya' ) . '</a>';
 	echo '</div>';
-	echo '<p class="almazaya-fields__intro">' . esc_html__( 'Ubah teks, foto, dan tautan di bawah. Klik “Asli” untuk mengembalikan satu isian ke konten yang disetujui. Teks boleh memakai HTML sebaris seperti <span class="tone">…</span>.', 'almazaya' ) . '</p>';
+	echo '<p class="almazaya-fields__intro">' . esc_html__( 'Ubah teks, foto, dan tautan di bawah. “Asli” mengembalikan satu isian ke konten yang disetujui. Bagian berulang (slide, program, mitra, destinasi, fasilitas, FAQ) bisa ditambah, dihapus, diduplikat, dan diurutkan.', 'almazaya' ) . '</p>';
 	echo '<p class="almazaya-fields__empty" hidden>' . esc_html__( 'Tidak ada field yang cocok.', 'almazaya' ) . '</p>';
 
 	$section_meta = array();
@@ -463,66 +877,97 @@ function almazaya_render_fields_metabox( $post ) {
 		$section_meta[ (int) $section['id'] ] = $section;
 	}
 
-	foreach ( $by_section as $section_id => $fields ) {
-		$meta     = isset( $section_meta[ $section_id ] ) ? $section_meta[ $section_id ] : array( 'title' => 'Lainnya', 'subtitle' => '', 'fields' => count( $fields ) );
+	foreach ( $by_section as $section_id => $entries ) {
+		$meta     = isset( $section_meta[ $section_id ] ) ? $section_meta[ $section_id ] : array( 'title' => 'Lainnya', 'subtitle' => '' );
 		$title    = isset( $meta['title'] ) && '' !== $meta['title'] ? $meta['title'] : 'Lainnya';
 		$subtitle = isset( $meta['subtitle'] ) ? $meta['subtitle'] : '';
+		$count    = 0;
+
+		foreach ( $entries as $entry ) {
+			$count += 'group' === $entry['kind'] ? 1 : 1;
+		}
 
 		echo '<details class="almazaya-section" data-section="' . esc_attr( $section_id ) . '"' . ( $section_id === $open_section ? ' open' : '' ) . '>';
 		echo '<summary><span class="almazaya-section__title">' . esc_html( $title ) . '</span>';
 		if ( '' !== $subtitle ) {
 			echo ' <span class="almazaya-section__subtitle">' . esc_html( $subtitle ) . '</span>';
 		}
-		echo ' <span class="almazaya-section__count">' . esc_html( sprintf( '%d field', count( $fields ) ) ) . '</span></summary>';
+		echo ' <span class="almazaya-section__count">' . esc_html( sprintf( '%d isian', $count ) ) . '</span></summary>';
 		echo '<div class="almazaya-section__body">';
 
-		foreach ( $fields as $field ) {
+		foreach ( $entries as $entry ) {
+			if ( 'group' === $entry['kind'] ) {
+				almazaya_render_group_box( $post, $entry['group'], $saved );
+				continue;
+			}
+
+			$field   = $entry['field'];
 			$id      = (string) $field['id'];
-			$type    = isset( $field['type'] ) ? $field['type'] : 'text';
-			$raw     = ! empty( $field['raw'] );
 			$default = isset( $field['value'] ) ? (string) $field['value'] : '';
 			$value   = array_key_exists( $id, $saved ) ? (string) $saved[ $id ] : $default;
-			$label   = isset( $field['label'] ) ? $field['label'] : $id;
-			$hint    = isset( $field['hint'] ) ? $field['hint'] : '';
-			$search  = strtolower( $label . ' ' . $hint . ' ' . $value . ' ' . $id );
-			$changed = array_key_exists( $id, $saved );
 
-			echo '<div class="almazaya-field' . ( $changed ? ' is-changed' : '' ) . '" data-type="' . esc_attr( $type ) . '" data-search="' . esc_attr( $search ) . '">';
-			echo '<div class="almazaya-field__head"><label for="almazaya-field-' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
-			echo '<span class="almazaya-field__id" title="' . esc_attr__( 'ID field', 'almazaya' ) . '">' . esc_html( $id ) . '</span>';
-			echo '<button type="button" class="button-link almazaya-reset" title="' . esc_attr__( 'Kembalikan ke konten asli', 'almazaya' ) . '">' . esc_html__( 'Asli', 'almazaya' ) . '</button></div>';
-			echo '<div class="almazaya-field__control">';
-
-			if ( 'image' === $type ) {
-				echo '<div class="almazaya-field__image">';
-				if ( '' !== $value ) {
-					echo '<img src="' . esc_url( almazaya_field_image_url( $value ) ) . '" alt="" loading="lazy" decoding="async" width="84" height="60">';
-				}
-				echo '<div class="almazaya-field__image-input">';
-				echo '<input type="text" id="almazaya-field-' . esc_attr( $id ) . '" name="almazaya_field[' . esc_attr( $id ) . ']" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
-				echo '<button type="button" class="button almazaya-pick">' . esc_html__( 'Pilih gambar', 'almazaya' ) . '</button>';
-				echo '</div></div>';
-			} elseif ( 'text' === $type && ! almazaya_field_is_long( $field ) && false === strpos( $default, "\n" ) ) {
-				echo '<input type="text" id="almazaya-field-' . esc_attr( $id ) . '" name="almazaya_field[' . esc_attr( $id ) . ']" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
-			} elseif ( 'text' === $type ) {
-				echo '<textarea id="almazaya-field-' . esc_attr( $id ) . '" name="almazaya_field[' . esc_attr( $id ) . ']" rows="' . esc_attr( $raw ? '4' : '3' ) . '" data-default="' . esc_attr( $default ) . '">' . esc_textarea( $value ) . '</textarea>';
-			} else {
-				echo '<input type="text" id="almazaya-field-' . esc_attr( $id ) . '" name="almazaya_field[' . esc_attr( $id ) . ']" value="' . esc_attr( $value ) . '" data-default="' . esc_attr( $default ) . '">';
-			}
-
-			echo '</div>';
-
-			if ( '' !== $hint && $hint !== $value ) {
-				echo '<p class="almazaya-field__hint">' . esc_html( $hint ) . '</p>';
-			}
-
-			echo '</div>';
+			almazaya_render_field_row(
+				$field,
+				$value,
+				'almazaya_field[' . $id . ']',
+				'almazaya-field-' . $id,
+				$default,
+				array_key_exists( $id, $saved )
+			);
 		}
 
 		echo '</div></details>';
 	}
 
 	echo '</div>';
+}
+
+/**
+ * Does one submitted repeat item still match the approved item?
+ *
+ * @param array $item    Submitted item.
+ * @param array $default Approved item.
+ * @return bool
+ */
+function almazaya_group_item_is_default( $item, $default ) {
+	foreach ( $default as $key => $value ) {
+		if ( ! array_key_exists( $key, $item ) || (string) $item[ $key ] !== (string) $value ) {
+			return false;
+		}
+	}
+
+	foreach ( $item as $key => $value ) {
+		if ( ! array_key_exists( $key, $default ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+/**
+ * Is a whole repeat group still at its approved default?
+ *
+ * @param array $group Group manifest.
+ * @param array $items Submitted items.
+ * @return bool
+ */
+function almazaya_group_is_default( $group, $items ) {
+	$defaults = isset( $group['items'] ) && is_array( $group['items'] )
+		? array_values( $group['items'] )
+		: array();
+
+	if ( count( $items ) !== count( $defaults ) ) {
+		return false;
+	}
+
+	foreach ( $items as $index => $item ) {
+		if ( ! is_array( $item ) || ! almazaya_group_item_is_default( $item, $defaults[ $index ] ) ) {
+			return false;
+		}
+	}
+
+	return true;
 }
 
 /**
@@ -564,7 +1009,7 @@ function almazaya_save_fields_metabox( $post_id, $post, $update ) {
 	$lang = ( 'en' === $lang ) ? 'en' : 'id';
 	$manifest = almazaya_page_manifest( $key, $lang );
 
-	if ( empty( $manifest['fields'] ) ) {
+	if ( empty( $manifest['fields'] ) && empty( $manifest['groups'] ) ) {
 		return;
 	}
 
@@ -602,6 +1047,121 @@ function almazaya_save_fields_metabox( $post_id, $post, $update ) {
 		}
 
 		$saved[ $id ] = $clean;
+	}
+
+	// Repeat groups: every group posts its items as an ordered list. Items are
+	// stored in full (not only changed fields) because staff can add, remove
+	// and reorder them.
+	$group_raw = isset( $_POST['almazaya_group'] ) && is_array( $_POST['almazaya_group'] )
+		? wp_unslash( $_POST['almazaya_group'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		: array();
+	$group_present = isset( $_POST['almazaya_group_present'] ) && is_array( $_POST['almazaya_group_present'] )
+		? wp_unslash( $_POST['almazaya_group_present'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		: array();
+	$group_reset = isset( $_POST['almazaya_group_reset'] ) && is_array( $_POST['almazaya_group_reset'] )
+		? wp_unslash( $_POST['almazaya_group_reset'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		: array();
+
+	$groups = isset( $manifest['groups'] ) && is_array( $manifest['groups'] ) ? $manifest['groups'] : array();
+
+	foreach ( $groups as $group ) {
+		$gid = isset( $group['id'] ) ? (string) $group['id'] : '';
+
+		if ( '' === $gid || empty( $group_present[ $gid ] ) ) {
+			continue;
+		}
+
+		// "Asli" on the group header discards every change in this list.
+		if ( ! empty( $group_reset[ $gid ] ) ) {
+			continue;
+		}
+
+		$fields = array();
+		foreach ( isset( $group['fields'] ) ? $group['fields'] : array() as $field ) {
+			if ( ! empty( $field['id'] ) ) {
+				$fields[ (string) $field['id'] ] = $field;
+			}
+		}
+
+		// Approved defaults are per item, not per shared field definition.
+		$defaults_by_key = array();
+		foreach ( isset( $group['items'] ) && is_array( $group['items'] ) ? $group['items'] : array() as $default_item ) {
+			if ( is_array( $default_item ) && isset( $default_item['_key'] ) ) {
+				$defaults_by_key[ (string) $default_item['_key'] ] = $default_item;
+			}
+		}
+
+		$raw_items = isset( $group_raw[ $gid ] ) && is_array( $group_raw[ $gid ] )
+			? $group_raw[ $gid ]
+			: array();
+
+		$items = array();
+		$used  = array();
+
+		foreach ( array_values( $raw_items ) as $raw_item ) {
+			if ( ! is_array( $raw_item ) ) {
+				continue;
+			}
+
+			$key = isset( $raw_item['_key'] ) && is_string( $raw_item['_key'] ) ? $raw_item['_key'] : '';
+			$key = preg_replace( '/[^A-Za-z0-9_-]/', '', $key );
+
+			if ( '' === $key ) {
+				$key = 'item-' . ( count( $items ) + 1 );
+			}
+
+			$base = $key;
+			$n    = 2;
+			while ( isset( $used[ $key ] ) ) {
+				$key = $base . '-' . $n;
+				$n++;
+			}
+			$used[ $key ] = true;
+
+			$item      = array( '_key' => $key );
+			$defaults  = isset( $defaults_by_key[ $key ] ) ? $defaults_by_key[ $key ] : array();
+
+			foreach ( $fields as $fid => $field ) {
+				$default = array_key_exists( $fid, $defaults )
+					? (string) $defaults[ $fid ]
+					: ( isset( $field['value'] ) ? (string) $field['value'] : '' );
+				$input   = isset( $raw_item[ $fid ] ) && is_string( $raw_item[ $fid ] )
+					? str_replace( array( "\r\n", "\r" ), "\n", $raw_item[ $fid ] )
+					: $default;
+
+				$cmp           = $field;
+				$cmp['value']  = $default;
+
+				if ( almazaya_field_is_default( $cmp, $input ) ) {
+					$item[ $fid ] = $default;
+					continue;
+				}
+
+				$clean = almazaya_sanitize_field_value( $field, $input );
+				$type  = isset( $field['type'] ) ? $field['type'] : 'text';
+
+				// Empty image, link or label would break the item; keep the
+				// approved value instead.
+				if ( in_array( $type, array( 'image', 'url', 'attr' ), true ) && '' === $clean ) {
+					$clean = $default;
+				}
+
+				if ( almazaya_field_is_default( $cmp, $clean ) ) {
+					$item[ $fid ] = $default;
+					continue;
+				}
+
+				$item[ $fid ] = $clean;
+			}
+
+			$items[] = $item;
+		}
+
+		if ( almazaya_group_is_default( $group, $items ) ) {
+			continue;
+		}
+
+		$saved[ $gid ] = $items;
 	}
 
 	if ( $saved ) {

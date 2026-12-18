@@ -681,6 +681,53 @@ function almazaya_group_item_summary( $group, $item ) {
 }
 
 /**
+ * Country picker for one overseas destination.
+ *
+ * Choosing a country fills the map marker/label coordinates in JavaScript so
+ * staff never edit raw SVG numbers.
+ *
+ * @param array $item        Destination item values.
+ * @param bool  $is_template Whether this is the hidden prototype.
+ */
+function almazaya_render_overseas_country_picker( $item, $is_template = false ) {
+	$countries = almazaya_overseas_countries();
+	$overrides = almazaya_overseas_country_overrides();
+	$selected  = $is_template ? '' : almazaya_overseas_country_code_for_item( $item );
+
+	echo '<div class="almazaya-country">';
+	echo '<label class="almazaya-country__label"><span>' . esc_html__( 'Negara destinasi', 'almazaya' ) . '</span>';
+	echo '<select class="almazaya-country__pick" data-selected="' . esc_attr( $selected ) . '"' . ( $is_template ? ' required' : '' ) . '>';
+	echo '<option value="">' . esc_html__( '— Pilih negara —', 'almazaya' ) . '</option>';
+
+	foreach ( $countries as $code => $country ) {
+		$flag  = almazaya_overseas_flag( $code );
+		$text  = trim( $flag . ' ' . $country[0] . ( $country[1] !== $country[0] ? ' — ' . $country[1] : '' ) );
+		$attrs = ' value="' . esc_attr( $code ) . '"'
+			. ' data-en="' . esc_attr( $country[1] ) . '"'
+			. ' data-idn="' . esc_attr( $country[0] ) . '"'
+			. ' data-lat="' . esc_attr( (string) $country[2] ) . '"'
+			. ' data-lng="' . esc_attr( (string) $country[3] ) . '"'
+			. ' data-flag="' . esc_attr( $flag ) . '"';
+
+		if ( isset( $overrides[ $code ] ) ) {
+			foreach ( array( 'x', 'y', 'lx', 'ly', 'anchor' ) as $coord_key ) {
+				$attrs .= ' data-' . $coord_key . '="' . esc_attr( $overrides[ $code ][ $coord_key ] ) . '"';
+			}
+		}
+
+		if ( $code === $selected ) {
+			$attrs .= ' selected';
+		}
+
+		echo '<option' . $attrs . '>' . esc_html( $text ) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	echo '</select></label>';
+	echo '<p class="almazaya-country__hint">' . esc_html__( 'Posisi penanda dan label peta terisi otomatis dari negara yang dipilih.', 'almazaya' ) . '</p>';
+	echo '</div>';
+}
+
+/**
  * Render one repeat item panel.
  *
  * @param array $group        Group manifest.
@@ -710,11 +757,23 @@ function almazaya_render_group_item( $group, $item, $index, $default_item, $is_t
 	echo '</div>';
 	echo '<input type="hidden" class="almazaya-item__key-input" name="almazaya_group[' . esc_attr( $gid ) . '][' . esc_attr( (string) $index ) . '][_key]" value="' . esc_attr( $key ) . '">';
 
+	if ( 'g5' === $gid ) {
+		almazaya_render_overseas_country_picker( $item, $is_template );
+	}
+
 	foreach ( $group['fields'] as $field ) {
 		$fid     = isset( $field['id'] ) ? (string) $field['id'] : '';
 		$zone    = isset( $field['zone_label'] ) ? (string) $field['zone_label'] : '';
 		$default = isset( $default_item[ $fid ] ) ? (string) $default_item[ $fid ] : ( isset( $field['value'] ) ? (string) $field['value'] : '' );
 		$value   = array_key_exists( $fid, $item ) ? (string) $item[ $fid ] : $default;
+		$name    = 'almazaya_group[' . $gid . '][' . $index . '][' . $fid . ']';
+
+		// Overseas map coordinates come from the country picker, not hand-typed
+		// SVG numbers. Keep them in the form as hidden values for saving.
+		if ( 'g5' === $gid && in_array( $fid, array( 'd2', 'd3', 'd4', 'd5', 'd6' ), true ) ) {
+			echo '<input type="hidden" class="almazaya-auto-field" data-auto-field="' . esc_attr( $fid ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+			continue;
+		}
 
 		if ( '' !== $zone && $zone !== $zone_open ) {
 			if ( '' !== $zone_open ) {
@@ -724,7 +783,6 @@ function almazaya_render_group_item( $group, $item, $index, $default_item, $is_t
 			$zone_open = $zone;
 		}
 
-		$name   = 'almazaya_group[' . $gid . '][' . $index . '][' . $fid . ']';
 		$dom_id = 'almazaya-group-' . $gid . '-' . $index . '-' . $fid;
 		$extra  = $group['title'] . ' ' . $label . ' ' . $summary . ' ' . $key;
 
@@ -971,6 +1029,144 @@ function almazaya_group_is_default( $group, $items ) {
 }
 
 /**
+ * Sanitize one submitted repeat group into full item arrays.
+ *
+ * Items are stored in full (not only changed fields) because staff can add,
+ * remove and reorder them.
+ *
+ * @param array $group     Group manifest.
+ * @param array $raw_items Submitted items.
+ * @return array
+ */
+function almazaya_prepare_group_items( $group, $raw_items ) {
+	$fields = array();
+
+	foreach ( isset( $group['fields'] ) ? $group['fields'] : array() as $field ) {
+		if ( ! empty( $field['id'] ) ) {
+			$fields[ (string) $field['id'] ] = $field;
+		}
+	}
+
+	// Approved defaults are per item, not per shared field definition.
+	$defaults_by_key = array();
+
+	foreach ( isset( $group['items'] ) && is_array( $group['items'] ) ? $group['items'] : array() as $default_item ) {
+		if ( is_array( $default_item ) && isset( $default_item['_key'] ) ) {
+			$defaults_by_key[ (string) $default_item['_key'] ] = $default_item;
+		}
+	}
+
+	$items = array();
+	$used  = array();
+
+	foreach ( array_values( is_array( $raw_items ) ? $raw_items : array() ) as $raw_item ) {
+		if ( ! is_array( $raw_item ) ) {
+			continue;
+		}
+
+		$key = isset( $raw_item['_key'] ) && is_string( $raw_item['_key'] ) ? $raw_item['_key'] : '';
+		$key = preg_replace( '/[^A-Za-z0-9_-]/', '', $key );
+
+		if ( '' === $key ) {
+			$key = 'item-' . ( count( $items ) + 1 );
+		}
+
+		$base = $key;
+		$n    = 2;
+
+		while ( isset( $used[ $key ] ) ) {
+			$key = $base . '-' . $n;
+			$n++;
+		}
+
+		$used[ $key ] = true;
+
+		$item     = array( '_key' => $key );
+		$defaults = isset( $defaults_by_key[ $key ] ) ? $defaults_by_key[ $key ] : array();
+
+		foreach ( $fields as $fid => $field ) {
+			$default = array_key_exists( $fid, $defaults )
+				? (string) $defaults[ $fid ]
+				: ( isset( $field['value'] ) ? (string) $field['value'] : '' );
+			$input   = isset( $raw_item[ $fid ] ) && is_string( $raw_item[ $fid ] )
+				? str_replace( array( "\r\n", "\r" ), "\n", $raw_item[ $fid ] )
+				: $default;
+
+			$cmp          = $field;
+			$cmp['value'] = $default;
+
+			if ( almazaya_field_is_default( $cmp, $input ) ) {
+				$item[ $fid ] = $default;
+				continue;
+			}
+
+			$clean = almazaya_sanitize_field_value( $field, $input );
+			$type  = isset( $field['type'] ) ? $field['type'] : 'text';
+
+			// Empty image, link or label would break the item; keep the
+			// approved value instead.
+			if ( in_array( $type, array( 'image', 'url', 'attr' ), true ) && '' === $clean ) {
+				$clean = $default;
+			}
+
+			if ( almazaya_field_is_default( $cmp, $clean ) ) {
+				$item[ $fid ] = $default;
+				continue;
+			}
+
+			$item[ $fid ] = $clean;
+		}
+
+		$items[] = $item;
+	}
+
+	return $items;
+}
+
+/**
+ * Save one repeat group without touching the page's other content.
+ *
+ * @param int   $post_id   Page ID.
+ * @param array $group     Group manifest.
+ * @param array $raw_items Submitted items.
+ * @param bool  $reset     Whether to discard overrides for this group.
+ * @return bool
+ */
+function almazaya_update_group( $post_id, $group, $raw_items, $reset = false ) {
+	$gid = isset( $group['id'] ) ? (string) $group['id'] : '';
+
+	if ( '' === $gid ) {
+		return false;
+	}
+
+	$saved = get_post_meta( $post_id, '_almazaya_fields', true );
+
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+
+	if ( $reset ) {
+		unset( $saved[ $gid ] );
+	} else {
+		$items = almazaya_prepare_group_items( $group, $raw_items );
+
+		if ( almazaya_group_is_default( $group, $items ) ) {
+			unset( $saved[ $gid ] );
+		} else {
+			$saved[ $gid ] = $items;
+		}
+	}
+
+	if ( $saved ) {
+		update_post_meta( $post_id, '_almazaya_fields', $saved );
+	} else {
+		delete_post_meta( $post_id, '_almazaya_fields' );
+	}
+
+	return true;
+}
+
+/**
  * Save the meta box fields.
  *
  * @param int     $post_id Post ID.
@@ -1076,88 +1272,14 @@ function almazaya_save_fields_metabox( $post_id, $post, $update ) {
 			continue;
 		}
 
-		$fields = array();
-		foreach ( isset( $group['fields'] ) ? $group['fields'] : array() as $field ) {
-			if ( ! empty( $field['id'] ) ) {
-				$fields[ (string) $field['id'] ] = $field;
-			}
-		}
-
-		// Approved defaults are per item, not per shared field definition.
-		$defaults_by_key = array();
-		foreach ( isset( $group['items'] ) && is_array( $group['items'] ) ? $group['items'] : array() as $default_item ) {
-			if ( is_array( $default_item ) && isset( $default_item['_key'] ) ) {
-				$defaults_by_key[ (string) $default_item['_key'] ] = $default_item;
-			}
-		}
-
 		$raw_items = isset( $group_raw[ $gid ] ) && is_array( $group_raw[ $gid ] )
 			? $group_raw[ $gid ]
 			: array();
 
-		$items = array();
-		$used  = array();
-
-		foreach ( array_values( $raw_items ) as $raw_item ) {
-			if ( ! is_array( $raw_item ) ) {
-				continue;
-			}
-
-			$key = isset( $raw_item['_key'] ) && is_string( $raw_item['_key'] ) ? $raw_item['_key'] : '';
-			$key = preg_replace( '/[^A-Za-z0-9_-]/', '', $key );
-
-			if ( '' === $key ) {
-				$key = 'item-' . ( count( $items ) + 1 );
-			}
-
-			$base = $key;
-			$n    = 2;
-			while ( isset( $used[ $key ] ) ) {
-				$key = $base . '-' . $n;
-				$n++;
-			}
-			$used[ $key ] = true;
-
-			$item      = array( '_key' => $key );
-			$defaults  = isset( $defaults_by_key[ $key ] ) ? $defaults_by_key[ $key ] : array();
-
-			foreach ( $fields as $fid => $field ) {
-				$default = array_key_exists( $fid, $defaults )
-					? (string) $defaults[ $fid ]
-					: ( isset( $field['value'] ) ? (string) $field['value'] : '' );
-				$input   = isset( $raw_item[ $fid ] ) && is_string( $raw_item[ $fid ] )
-					? str_replace( array( "\r\n", "\r" ), "\n", $raw_item[ $fid ] )
-					: $default;
-
-				$cmp           = $field;
-				$cmp['value']  = $default;
-
-				if ( almazaya_field_is_default( $cmp, $input ) ) {
-					$item[ $fid ] = $default;
-					continue;
-				}
-
-				$clean = almazaya_sanitize_field_value( $field, $input );
-				$type  = isset( $field['type'] ) ? $field['type'] : 'text';
-
-				// Empty image, link or label would break the item; keep the
-				// approved value instead.
-				if ( in_array( $type, array( 'image', 'url', 'attr' ), true ) && '' === $clean ) {
-					$clean = $default;
-				}
-
-				if ( almazaya_field_is_default( $cmp, $clean ) ) {
-					$item[ $fid ] = $default;
-					continue;
-				}
-
-				$item[ $fid ] = $clean;
-			}
-
-			$items[] = $item;
-		}
+		$items = almazaya_prepare_group_items( $group, $raw_items );
 
 		if ( almazaya_group_is_default( $group, $items ) ) {
+			unset( $saved[ $gid ] );
 			continue;
 		}
 
@@ -1178,20 +1300,25 @@ add_action( 'save_post_page', 'almazaya_save_fields_metabox', 10, 3 );
  * @param string $hook Current admin page.
  */
 function almazaya_fields_admin_assets( $hook ) {
-	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
-		return;
-	}
+	$page             = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$is_content_admin = 0 === strpos( $page, 'almazaya-content' );
 
-	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $is_content_admin ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
 
-	if ( ! $screen || 'page' !== $screen->post_type ) {
-		return;
-	}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-	$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! $screen || 'page' !== $screen->post_type ) {
+			return;
+		}
 
-	if ( ! $post_id || ! get_post_meta( $post_id, '_almazaya_content_key', true ) ) {
-		return;
+		$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
+
+		if ( ! $post_id || ! get_post_meta( $post_id, '_almazaya_content_key', true ) ) {
+			return;
+		}
 	}
 
 	$css = get_theme_file_path( 'assets/css/admin-fields.css' );

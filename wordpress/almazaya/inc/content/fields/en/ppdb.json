@@ -143,34 +143,6 @@
       "order": 872
     },
     {
-      "id": "t8",
-      "type": "text",
-      "value": "Fill in the Online Form",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Fill in the Online Form",
-      "section": 2,
-      "tag": "h3",
-      "group": "g1",
-      "zone": "step",
-      "zone_label": "Langkah",
-      "order": 979
-    },
-    {
-      "id": "t9",
-      "type": "text",
-      "value": "Register through the official PSB Portal: <strong>psb.almazayaislamicschool.sch.id</strong> — create an account and complete the applicant data.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Register through the official PSB Portal: psb.almazayaislamicschool.sch.id — create an account and complete the applica…",
-      "section": 2,
-      "tag": "p",
-      "group": "g1",
-      "zone": "step",
-      "zone_label": "Langkah",
-      "order": 979
-    },
-    {
       "id": "t10",
       "type": "text",
       "value": "Documents",
@@ -193,20 +165,6 @@
       "tag": "h2",
       "group": 2191,
       "order": 2191
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "Copy of birth certificate / family card (KK)",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Copy of birth certificate / family card (KK)",
-      "section": 3,
-      "tag": "li",
-      "group": "g2",
-      "zone": "item",
-      "zone_label": "Persyaratan",
-      "order": 2297
     },
     {
       "id": "t13",
@@ -281,48 +239,6 @@
       "order": 3772
     },
     {
-      "id": "t19",
-      "type": "text",
-      "value": "Wave 1",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Wave 1",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3831
-    },
-    {
-      "id": "t20",
-      "type": "text",
-      "value": "January – March",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "January – March",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3831
-    },
-    {
-      "id": "t21",
-      "type": "text",
-      "value": "Open",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Open",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3831
-    },
-    {
       "id": "t22",
       "type": "text",
       "value": "* Example schedule — follow each academic year's official committee announcements.",
@@ -357,34 +273,6 @@
       "tag": "h2",
       "group": 4454,
       "order": 4454
-    },
-    {
-      "id": "t25",
-      "type": "text",
-      "value": "Must applicants already be able to read the Qur'an?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Must applicants already be able to read the Qur'an?",
-      "section": 4,
-      "tag": "summary",
-      "group": "g4",
-      "zone": "item",
-      "zone_label": "FAQ",
-      "order": 4549
-    },
-    {
-      "id": "t26",
-      "type": "text",
-      "value": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student's ability.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "No. Students are guided from the basics through tahsin and gradual tahfidz programs with targets suited to each student…",
-      "section": 4,
-      "tag": "p",
-      "group": "g4",
-      "zone": "item",
-      "zone_label": "FAQ",
-      "order": 4549
     },
     {
       "id": "t27",

@@ -143,34 +143,6 @@
       "order": 892
     },
     {
-      "id": "t8",
-      "type": "text",
-      "value": "Isi Formulir Online",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Isi Formulir Online",
-      "section": 2,
-      "tag": "h3",
-      "group": "g1",
-      "zone": "step",
-      "zone_label": "Langkah",
-      "order": 995
-    },
-    {
-      "id": "t9",
-      "type": "text",
-      "value": "Daftar melalui Portal PSB resmi: <strong>psb.almazayaislamicschool.sch.id</strong> — buat akun, lengkapi data calon siswa.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Daftar melalui Portal PSB resmi: psb.almazayaislamicschool.sch.id — buat akun, lengkapi data calon siswa.",
-      "section": 2,
-      "tag": "p",
-      "group": "g1",
-      "zone": "step",
-      "zone_label": "Langkah",
-      "order": 995
-    },
-    {
       "id": "t10",
       "type": "text",
       "value": "Dokumen",
@@ -193,20 +165,6 @@
       "tag": "h2",
       "group": 2190,
       "order": 2190
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "Fotokopi Akta Kelahiran / KK",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Fotokopi Akta Kelahiran / KK",
-      "section": 3,
-      "tag": "li",
-      "group": "g2",
-      "zone": "item",
-      "zone_label": "Persyaratan",
-      "order": 2292
     },
     {
       "id": "t13",
@@ -281,48 +239,6 @@
       "order": 3760
     },
     {
-      "id": "t19",
-      "type": "text",
-      "value": "Gel. 1",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Gel. 1",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3830
-    },
-    {
-      "id": "t20",
-      "type": "text",
-      "value": "Januari – Maret",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Januari – Maret",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3830
-    },
-    {
-      "id": "t21",
-      "type": "text",
-      "value": "Dibuka",
-      "raw": true,
-      "label": "Sel tabel",
-      "hint": "Dibuka",
-      "section": 3,
-      "tag": "td",
-      "group": "g3",
-      "zone": "row",
-      "zone_label": "Baris",
-      "order": 3830
-    },
-    {
       "id": "t22",
       "type": "text",
       "value": "* Jadwal bersifat contoh — sesuaikan dengan pengumuman resmi panitia tiap tahun ajaran.",
@@ -357,34 +273,6 @@
       "tag": "h2",
       "group": 4475,
       "order": 4475
-    },
-    {
-      "id": "t25",
-      "type": "text",
-      "value": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
-      "raw": true,
-      "label": "Pertanyaan",
-      "hint": "Apakah harus bisa membaca Al-Qur'an untuk mendaftar?",
-      "section": 4,
-      "tag": "summary",
-      "group": "g4",
-      "zone": "item",
-      "zone_label": "FAQ",
-      "order": 4565
-    },
-    {
-      "id": "t26",
-      "type": "text",
-      "value": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan kemampuan masing-masing.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Tidak wajib. Siswa akan dibimbing dari dasar melalui program tahsin dan tahfidz bertahap dengan target yang disesuaikan…",
-      "section": 4,
-      "tag": "p",
-      "group": "g4",
-      "zone": "item",
-      "zone_label": "FAQ",
-      "order": 4565
     },
     {
       "id": "t27",

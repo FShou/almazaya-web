@@ -158,7 +158,19 @@ anchors (`prestasi-onsa`, `prestasi-debat`, …) so existing deep links to
 
 The approved markup lives in `almazaya/inc/content/{id,en}/{key}.html` and every
 editable value has a stable ID (`t12`, `i3`, `u1`, …). You do not edit those
-files on production: use the panel.
+files on production: use the panel or the dedicated menus.
+
+### Menu per konten (Al Mazaya)
+
+The **Al Mazaya** admin menu (sidebar) has a separate screen for every repeatable
+collection: **Slide Beranda, Keunggulan Beranda, Pilar Beranda, Program Beranda,
+Destinasi Overseas, Mitra Beranda, Fasilitas Beranda, Statistik Beranda, Sejarah
+Tentang, Explorer Fasilitas, Chip Fasilitas, Langkah PPDB, Checklist PPDB,
+Jadwal PPDB** and **FAQ PPDB**. Each screen has **Indonesia / English** tabs and
+the same add, duplicate, reorder, remove and **Asli** (reset) controls. Both
+routes edit the same saved data, so use whichever is easier. One-off headings,
+paragraphs, photos and links for a whole page stay in **Konten halaman**.
+Foreign destinations use a country picker, so you never edit map coordinates by hand.
 
 1. **Pages → All Pages** → edit a page, for example **Tentang Kami**.
 2. Scroll to **Konten halaman** below the editor. Fields are grouped by the
@@ -174,6 +186,10 @@ Notes for editors:
 - Clearing a text field hides that copy. Image, link and map-country fields keep
   the approved value when left empty, so a section cannot break by accident.
   **Asli** removes the saved override entirely.
+- In **Destinasi Overseas**, choose a country from the dropdown instead of
+  typing map coordinates. The marker and label positions fill in automatically,
+  along with the flag, map label and country name (all still editable). Manual
+  X/Y coordinate fields are hidden.
 - Text fields accept the inline HTML already used by the design (`<span
   class="tone">`, `<strong>`, `<em>`, `<br>`, `<a>` and the small inline SVG
   icons). Scripts and other tags are stripped on save.

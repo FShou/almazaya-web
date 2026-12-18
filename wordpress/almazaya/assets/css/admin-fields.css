@@ -326,3 +326,64 @@
 .almazaya-item .almazaya-field {
   padding: 8px 0 10px;
 }
+
+/* Dedicated collection screens (Al Mazaya admin menu) */
+.almazaya-admin__intro {
+  max-width: 920px;
+  color: #50575e;
+}
+
+.almazaya-admin__tabs {
+  margin: 14px 0 16px;
+}
+
+.almazaya-admin .almazaya-fields {
+  margin: 0 0 16px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.almazaya-admin .almazaya-group {
+  margin: 12px;
+}
+
+.almazaya-admin__table {
+  max-width: 1100px;
+}
+
+.almazaya-admin__table td {
+  vertical-align: middle;
+}
+
+.almazaya-admin__table .button + .button {
+  margin-left: 4px;
+}
+
+/* Overseas destination country picker */
+.almazaya-country {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #f6f7f7;
+}
+
+.almazaya-country__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.almazaya-country__pick {
+  max-width: 420px;
+}
+
+.almazaya-country__hint {
+  margin: 5px 0 0;
+  color: #646970;
+  font-size: 11px;
+}

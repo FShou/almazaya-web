@@ -101,190 +101,6 @@
       "order": 581
     },
     {
-      "id": "t7",
-      "type": "text",
-      "value": "Ruang Kelas",
-      "raw": true,
-      "label": "Badge fasilitas",
-      "hint": "Ruang Kelas",
-      "section": 2,
-      "tag": "span",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1049
-    },
-    {
-      "id": "i1",
-      "type": "image",
-      "value": "assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "assets/img/classroom-r0003050.jpg",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1049,
-      "alt": "a1"
-    },
-    {
-      "id": "a1",
-      "type": "alt",
-      "value": "Ruang kelas Al Mazaya",
-      "raw": false,
-      "label": "Teks alternatif gambar",
-      "hint": "Ruang kelas Al Mazaya",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1049,
-      "image": "i1"
-    },
-    {
-      "id": "t8",
-      "type": "text",
-      "value": "Ruang Kelas",
-      "raw": true,
-      "label": "Label kecil",
-      "hint": "Ruang Kelas",
-      "section": 2,
-      "tag": "span",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t9",
-      "type": "text",
-      "value": "Belajar <span class=\"tone\">Harian</span>",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Belajar Harian",
-      "section": 2,
-      "tag": "h3",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t10",
-      "type": "text",
-      "value": "Ruang kelas untuk pembelajaran harian, diskusi kelompok, dan presentasi siswa.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "Ruang kelas untuk pembelajaran harian, diskusi kelompok, dan presentasi siswa.",
-      "section": 2,
-      "tag": "p",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t11",
-      "type": "text",
-      "value": "<b>Pembelajaran Harian</b> — kelas &amp; diskusi",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Pembelajaran Harian — kelas & diskusi",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "<b>Presentasi</b> — ruang tampil siswa",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Presentasi — ruang tampil siswa",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t13",
-      "type": "text",
-      "value": "<b>Belajar Bersama</b> — kerja kelompok",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Belajar Bersama — kerja kelompok",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "t14",
-      "type": "text",
-      "value": "Info PPDB →",
-      "raw": true,
-      "label": "Teks tautan",
-      "hint": "Info PPDB →",
-      "section": 2,
-      "tag": "a",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "u1",
-      "type": "url",
-      "value": "ppdb.html",
-      "raw": false,
-      "label": "Tautan — Info PPDB →",
-      "hint": "ppdb.html",
-      "section": 2,
-      "tag": "a",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1049
-    },
-    {
-      "id": "i2",
-      "type": "image",
-      "value": "assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "assets/img/classroom-r0003050.jpg",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "peek",
-      "zone_label": "Thumbnail pemilih",
-      "order": 1049
-    },
-    {
-      "id": "t15",
-      "type": "text",
-      "value": "<span>Ruang Kelas</span>",
-      "raw": true,
-      "label": "Teks tombol",
-      "hint": "Ruang Kelas",
-      "section": 2,
-      "tag": "button",
-      "group": "g1",
-      "zone": "peek",
-      "zone_label": "Thumbnail pemilih",
-      "order": 1049
-    },
-    {
       "id": "t16",
       "type": "text",
       "value": "Fasilitas Pendukung",
@@ -319,20 +135,6 @@
       "tag": "p",
       "group": 10874,
       "order": 10874
-    },
-    {
-      "id": "t19",
-      "type": "text",
-      "value": "English Zone",
-      "raw": true,
-      "label": "Chip",
-      "hint": "English Zone",
-      "section": 3,
-      "tag": "span",
-      "group": "g2",
-      "zone": "chip",
-      "zone_label": "Chip",
-      "order": 11036
     },
     {
       "id": "t20",
@@ -417,50 +219,6 @@
       "tag": "a",
       "group": 11991,
       "order": 11991
-    },
-    {
-      "id": "t25",
-      "type": "text",
-      "value": "Ruang Kelas",
-      "raw": true,
-      "label": "Badge fasilitas",
-      "hint": "Ruang Kelas",
-      "section": -1,
-      "tag": "span",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1049
-    },
-    {
-      "id": "i3",
-      "type": "image",
-      "value": "assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "assets/img/classroom-r0003050.jpg",
-      "section": -1,
-      "tag": "img",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1049,
-      "alt": "a2"
-    },
-    {
-      "id": "a2",
-      "type": "alt",
-      "value": "Ruang kelas Al Mazaya",
-      "raw": false,
-      "label": "Teks alternatif gambar",
-      "hint": "Ruang kelas Al Mazaya",
-      "section": -1,
-      "tag": "img",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1049,
-      "image": "i3"
     }
   ],
   "groups": [
@@ -535,8 +293,7 @@
           "group": "g1",
           "zone": "scene",
           "zone_label": "Gambar panggung",
-          "order": 1049,
-          "alt": "a1"
+          "order": 1049
         },
         {
           "id": "a1",
@@ -550,8 +307,7 @@
           "group": "g1",
           "zone": "scene",
           "zone_label": "Gambar panggung",
-          "order": 1049,
-          "image": "i1"
+          "order": 1049
         },
         {
           "id": "t8",
@@ -719,8 +475,7 @@
           "group": "g1",
           "zone": "lightbox",
           "zone_label": "Gambar layar penuh",
-          "order": 1049,
-          "alt": "a2"
+          "order": 1049
         },
         {
           "id": "a2",
@@ -734,8 +489,7 @@
           "group": "g1",
           "zone": "lightbox",
           "zone_label": "Gambar layar penuh",
-          "order": 1049,
-          "image": "i3"
+          "order": 1049
         }
       ],
       "items": [

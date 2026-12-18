@@ -930,7 +930,6 @@ class Builder:
                 "zone_label": self._zone_label(gid, zone),
                 "order": self._zone_order(gid, zone),
             }
-            self.fields.append(field)
             self.zone_fields.setdefault((gid, zone), []).append(field)
             self.group_fields.setdefault(gid, []).append(field)
             self.group_items[gid][index][field_id] = value

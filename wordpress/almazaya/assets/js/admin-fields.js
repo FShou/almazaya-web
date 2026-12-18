@@ -211,6 +211,115 @@
     }
   }
 
+  function itemField( item, fid ) {
+    var suffix = '[' + fid + ']';
+    var inputs = item.querySelectorAll( 'input, textarea' );
+
+    for ( var i = 0; i < inputs.length; i++ ) {
+      var name = inputs[i].name || '';
+
+      if ( name.slice( -suffix.length ) === suffix ) {
+        return inputs[i];
+      }
+    }
+
+    return null;
+  }
+
+  function setItemField( item, fid, value ) {
+    var input = itemField( item, fid );
+
+    if ( ! input || input.value === value ) {
+      return;
+    }
+
+    input.value = value;
+    input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+  }
+
+  function countryCoords( option ) {
+    if ( option.hasAttribute( 'data-x' ) ) {
+      return {
+        x: option.getAttribute( 'data-x' ),
+        y: option.getAttribute( 'data-y' ),
+        lx: option.getAttribute( 'data-lx' ),
+        ly: option.getAttribute( 'data-ly' ),
+        anchor: option.getAttribute( 'data-anchor' )
+      };
+    }
+
+    var lat = parseFloat( option.getAttribute( 'data-lat' ) );
+    var lng = parseFloat( option.getAttribute( 'data-lng' ) );
+    var x = Math.min( 1000, Math.max( 0, 2.4526 * lng + 533.87 ) );
+    var y = Math.min( 480, Math.max( 0, -2.9005 * lat + 274.46 ) );
+
+    return {
+      x: x.toFixed( 1 ),
+      y: y.toFixed( 1 ),
+      lx: x.toFixed( 1 ),
+      ly: Math.max( 14, y - 20 ).toFixed( 1 ),
+      anchor: 'middle'
+    };
+  }
+
+  function applyCountryPick( select ) {
+    var item = select.closest( '.almazaya-item' );
+    var option = select.options[ select.selectedIndex ];
+
+    if ( ! item || ! option || ! option.value ) {
+      return;
+    }
+
+    var group = select.closest( '.almazaya-group' );
+    var coords = countryCoords( option );
+    var name = option.getAttribute( 'data-en' ) || '';
+    var flag = option.getAttribute( 'data-flag' ) || '';
+    var previous = select.getAttribute( 'data-selected' ) || '';
+    var previousOption = null;
+
+    for ( var i = 0; i < select.options.length; i++ ) {
+      if ( select.options[i].value === previous ) {
+        previousOption = select.options[i];
+        break;
+      }
+    }
+
+    setItemField( item, 'd2', coords.x );
+    setItemField( item, 'd3', coords.y );
+    setItemField( item, 'd4', coords.lx );
+    setItemField( item, 'd5', coords.ly );
+    setItemField( item, 'd6', coords.anchor );
+    setItemField( item, 'd7', name );
+    setItemField( item, 't41', name.toLowerCase() );
+    setItemField( item, 'd1', name.toLowerCase() );
+    setItemField( item, 't43', ( flag ? flag + ' ' : '' ) + name );
+    setItemField( item, 't53', flag );
+
+    var keyInput = item.querySelector( '.almazaya-item__key-input' );
+
+    if ( keyInput && group ) {
+      var oldCode = previous.toLowerCase();
+      var oldName = previousOption
+        ? ( previousOption.getAttribute( 'data-en' ) || '' ).toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-+|-+$/g, '' )
+        : '';
+      var newName = name.toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-+|-+$/g, '' );
+      var rename = ! keyInput.value || /^item(-\d+)?$/.test( keyInput.value ) || keyInput.value === oldCode || ( oldName && keyInput.value === oldName );
+
+      if ( rename ) {
+        keyInput.value = uniqueKey( group, newName || option.value.toLowerCase() );
+        updateItemKey( item );
+      }
+    }
+
+    select.setAttribute( 'data-selected', option.value );
+
+    if ( group ) {
+      clearReset( group );
+    }
+
+    markItem( item );
+  }
+
   function templateItem( group ) {
     var template = group.querySelector( 'template.almazaya-item-template' );
     return template && template.content ? template.content.firstElementChild : null;
@@ -403,6 +512,14 @@
     // The search box sits inside the post form; Enter would publish the page.
     if ( target && target.classList.contains( 'almazaya-fields__search' ) ) {
       event.preventDefault();
+    }
+  } );
+
+  document.addEventListener( 'change', function ( event ) {
+    var select = event.target;
+
+    if ( select && select.classList && select.classList.contains( 'almazaya-country__pick' ) ) {
+      applyCountryPick( select );
     }
   } );
 

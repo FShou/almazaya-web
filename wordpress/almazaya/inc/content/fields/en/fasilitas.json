@@ -101,190 +101,6 @@
       "order": 570
     },
     {
-      "id": "t7",
-      "type": "text",
-      "value": "Classroom",
-      "raw": true,
-      "label": "Badge fasilitas",
-      "hint": "Classroom",
-      "section": 2,
-      "tag": "span",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1034
-    },
-    {
-      "id": "i1",
-      "type": "image",
-      "value": "../assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "../assets/img/classroom-r0003050.jpg",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1034,
-      "alt": "a1"
-    },
-    {
-      "id": "a1",
-      "type": "alt",
-      "value": "An Al Mazaya classroom",
-      "raw": false,
-      "label": "Teks alternatif gambar",
-      "hint": "An Al Mazaya classroom",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "scene",
-      "zone_label": "Gambar panggung",
-      "order": 1034,
-      "image": "i1"
-    },
-    {
-      "id": "t8",
-      "type": "text",
-      "value": "Classroom",
-      "raw": true,
-      "label": "Label kecil",
-      "hint": "Classroom",
-      "section": 2,
-      "tag": "span",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t9",
-      "type": "text",
-      "value": "Everyday <span class=\"tone\">Learning</span>",
-      "raw": true,
-      "label": "Subjudul",
-      "hint": "Everyday Learning",
-      "section": 2,
-      "tag": "h3",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t10",
-      "type": "text",
-      "value": "A classroom for daily lessons, group discussion, and student presentations.",
-      "raw": true,
-      "label": "Paragraf",
-      "hint": "A classroom for daily lessons, group discussion, and student presentations.",
-      "section": 2,
-      "tag": "p",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t11",
-      "type": "text",
-      "value": "<b>Daily Learning</b> — lessons &amp; discussion",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Daily Learning — lessons & discussion",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t12",
-      "type": "text",
-      "value": "<b>Presentations</b> — a stage for students",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Presentations — a stage for students",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t13",
-      "type": "text",
-      "value": "<b>Learning Together</b> — group work",
-      "raw": true,
-      "label": "Butir daftar",
-      "hint": "Learning Together — group work",
-      "section": 2,
-      "tag": "li",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "t14",
-      "type": "text",
-      "value": "Admission Info →",
-      "raw": true,
-      "label": "Teks tautan",
-      "hint": "Admission Info →",
-      "section": 2,
-      "tag": "a",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "u1",
-      "type": "url",
-      "value": "ppdb.html",
-      "raw": false,
-      "label": "Tautan — Admission Info →",
-      "hint": "ppdb.html",
-      "section": 2,
-      "tag": "a",
-      "group": "g1",
-      "zone": "panel",
-      "zone_label": "Teks panel",
-      "order": 1034
-    },
-    {
-      "id": "i2",
-      "type": "image",
-      "value": "../assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "../assets/img/classroom-r0003050.jpg",
-      "section": 2,
-      "tag": "img",
-      "group": "g1",
-      "zone": "peek",
-      "zone_label": "Thumbnail pemilih",
-      "order": 1034
-    },
-    {
-      "id": "t15",
-      "type": "text",
-      "value": "<span>Classroom</span>",
-      "raw": true,
-      "label": "Teks tombol",
-      "hint": "Classroom",
-      "section": 2,
-      "tag": "button",
-      "group": "g1",
-      "zone": "peek",
-      "zone_label": "Thumbnail pemilih",
-      "order": 1034
-    },
-    {
       "id": "t16",
       "type": "text",
       "value": "Supporting Facilities",
@@ -319,20 +135,6 @@
       "tag": "p",
       "group": 11005,
       "order": 11005
-    },
-    {
-      "id": "t19",
-      "type": "text",
-      "value": "English Zone Room",
-      "raw": true,
-      "label": "Chip",
-      "hint": "English Zone Room",
-      "section": 3,
-      "tag": "span",
-      "group": "g2",
-      "zone": "chip",
-      "zone_label": "Chip",
-      "order": 11158
     },
     {
       "id": "t20",
@@ -417,50 +219,6 @@
       "tag": "a",
       "group": 12134,
       "order": 12134
-    },
-    {
-      "id": "t25",
-      "type": "text",
-      "value": "Classroom",
-      "raw": true,
-      "label": "Badge fasilitas",
-      "hint": "Classroom",
-      "section": -1,
-      "tag": "span",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1034
-    },
-    {
-      "id": "i3",
-      "type": "image",
-      "value": "../assets/img/classroom-r0003050.jpg",
-      "raw": false,
-      "label": "Gambar",
-      "hint": "../assets/img/classroom-r0003050.jpg",
-      "section": -1,
-      "tag": "img",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1034,
-      "alt": "a2"
-    },
-    {
-      "id": "a2",
-      "type": "alt",
-      "value": "An Al Mazaya classroom",
-      "raw": false,
-      "label": "Teks alternatif gambar",
-      "hint": "An Al Mazaya classroom",
-      "section": -1,
-      "tag": "img",
-      "group": "g1",
-      "zone": "lightbox",
-      "zone_label": "Gambar layar penuh",
-      "order": 1034,
-      "image": "i3"
     }
   ],
   "groups": [
@@ -535,8 +293,7 @@
           "group": "g1",
           "zone": "scene",
           "zone_label": "Gambar panggung",
-          "order": 1034,
-          "alt": "a1"
+          "order": 1034
         },
         {
           "id": "a1",
@@ -550,8 +307,7 @@
           "group": "g1",
           "zone": "scene",
           "zone_label": "Gambar panggung",
-          "order": 1034,
-          "image": "i1"
+          "order": 1034
         },
         {
           "id": "t8",
@@ -719,8 +475,7 @@
           "group": "g1",
           "zone": "lightbox",
           "zone_label": "Gambar layar penuh",
-          "order": 1034,
-          "alt": "a2"
+          "order": 1034
         },
         {
           "id": "a2",
@@ -734,8 +489,7 @@
           "group": "g1",
           "zone": "lightbox",
           "zone_label": "Gambar layar penuh",
-          "order": 1034,
-          "image": "i3"
+          "order": 1034
         }
       ],
       "items": [

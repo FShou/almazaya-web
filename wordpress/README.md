@@ -95,6 +95,11 @@ build artifact and is git-ignored; run `package.py` after every change.
 
 ## Deploy
 
+Migrating an existing site with modified pages and its own menus? Follow the
+Indonesian checklist in [`MIGRATION.md`](MIGRATION.md) — including why old pages
+are not deleted automatically, how to clean them safely, and how to rebuild
+the `Primary (ID/EN)` menus so they match the new pages.
+
 1. Back up the database and keep the current theme installed.
 2. **Appearance → Themes → Add New → Upload Theme** → `almazaya.zip` → Install.
 3. Activate **Al Mazaya**. The old theme stays installed for instant rollback.
@@ -105,6 +110,9 @@ build artifact and is git-ignored; run `package.py` after every change.
      duplicated as `-2`.
    - Tick **Timpa konten halaman** the first time so the approved design replaces
      the old page bodies.
+   - If the old site already has menus named `Primary (ID)` / `Primary (EN)`
+     pointing at old pages, also tick **Bangun ulang menu** so those menus are
+     rebuilt for the imported pages.
    - Leave **Buat 12 berita contoh** unticked on production. Existing news posts
      are never modified and stay in the Berita listing.
    - If demo posts were imported by mistake, use **Hapus berita contoh** on the

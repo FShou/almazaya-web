@@ -139,12 +139,15 @@ function almazaya_delete_demo_posts() {
 /**
  * Create/update all demo content.
  *
- * @param bool $force     Overwrite existing imported pages with the new design.
- * @param bool $seed_news Create the twelve demo news posts. Off by default:
- *                        a live site keeps its existing posts.
+ * @param bool $force         Overwrite existing imported pages with the new design.
+ * @param bool $seed_news     Create the twelve demo news posts. Off by default:
+ *                            a live site keeps its existing posts.
+ * @param bool $rebuild_menus Empty and rebuild the Primary (ID/EN) menus so they
+ *                            point only at the imported pages. Old pages and
+ *                            posts are not deleted.
  * @return array
  */
-function almazaya_run_import( $force = false, $seed_news = false ) {
+function almazaya_run_import( $force = false, $seed_news = false, $rebuild_menus = false ) {
 	$report = array(
 		'pages'   => 0,
 		'adopted' => 0,
@@ -307,6 +310,20 @@ function almazaya_run_import( $force = false, $seed_news = false ) {
 
 		$menus[ $lang ] = (int) $menu_id;
 
+		// On migration, an old menu may already have the same name but point
+		// at old pages. Rebuild it explicitly so its items match the new pages.
+		if ( $rebuild_menus ) {
+			$old_items = wp_get_nav_menu_items( $menu_id );
+
+			if ( is_array( $old_items ) ) {
+				foreach ( $old_items as $old_item ) {
+					if ( isset( $old_item->ID ) ) {
+						wp_delete_post( (int) $old_item->ID, true );
+					}
+				}
+			}
+		}
+
 		if ( ! wp_get_nav_menu_items( $menu_id ) ) {
 			$labels = array();
 			foreach ( $pages as $page ) {
@@ -392,7 +409,8 @@ add_action(
 
 		$force  = ! empty( $_POST['force'] );
 		$seed   = ! empty( $_POST['seed_news'] );
-		$report = almazaya_run_import( $force, $seed );
+		$menus  = ! empty( $_POST['rebuild_menus'] );
+		$report = almazaya_run_import( $force, $seed, $menus );
 
 		set_transient( 'almazaya_import_report_' . get_current_user_id(), $report, 120 );
 
@@ -454,7 +472,7 @@ function almazaya_setup_page() {
 					<?php echo esc_html( $report['pages'] ); ?> halaman dibuat,
 					<?php echo esc_html( $report['adopted'] ); ?> halaman lama dipakai ulang,
 					<?php echo esc_html( $report['posts'] ); ?> berita contoh diproses,
-					<?php echo esc_html( $report['menus'] ); ?> menu dibuat.
+					<?php echo esc_html( $report['menus'] ); ?> menu dibuat/diperbarui.
 				</p>
 				<?php if ( ! empty( $report['errors'] ) ) : ?>
 					<p><strong>Catatan:</strong> <?php echo esc_html( implode( ' · ', $report['errors'] ) ); ?></p>
@@ -524,6 +542,13 @@ function almazaya_setup_page() {
 			</p>
 			<p>
 				<label>
+					<input type="checkbox" name="rebuild_menus" value="1">
+					Bangun ulang menu <code>Primary (ID)</code> / <code>Primary (EN)</code>
+					agar hanya berisi halaman baru (untuk migrasi dari situs lama).
+				</label>
+			</p>
+			<p>
+				<label>
 					<input type="checkbox" name="seed_news" value="1">
 					Buat 12 berita contoh untuk demo (jangan dicentang di situs produksi).
 				</label>
@@ -550,6 +575,8 @@ function almazaya_setup_page() {
 			<li>Berita contoh hanya berisi ringkasan kartu statis. Gunakan tombol hapus di atas untuk membuangnya.</li>
 			<li>Gambar masih dilayani dari folder tema (<code>assets/img/</code>). Pindahkan ke Media Library saat konten final.</li>
 			<li>Halaman dapat diedit di editor blok; setiap section adalah blok HTML agar desain tetap identik.</li>
+			<li>Header/footer tema ini memakai markup tetap, bukan menu WordPress. Menu <code>Primary (ID/EN)</code> disediakan untuk kompatibilitas dan cadangan; centang <strong>Bangun ulang menu</strong> bila menu lama bernama sama masih menunjuk halaman lama.</li>
+			<li>Halaman lama yang slug-nya berbeda tidak dihapus otomatis. Lihat panduan migrasi di <code>wordpress/MIGRATION.md</code> untuk langkah membersihkannya dengan aman.</li>
 			<li>Menu Polylang belum aktif. Bila plugin dipasang, tema sudah memakai bahasa Polylang untuk header/footer.</li>
 		</ul>
 	</div>

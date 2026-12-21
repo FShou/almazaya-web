@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'ALMAZAYA_VERSION', '1.0.0' );
 
 require get_theme_file_path( 'inc/setup.php' );
+require get_theme_file_path( 'inc/ppdb.php' );
 require get_theme_file_path( 'inc/chrome.php' );
 require get_theme_file_path( 'inc/news.php' );
 require get_theme_file_path( 'inc/countries.php' );

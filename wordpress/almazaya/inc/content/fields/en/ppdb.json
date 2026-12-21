@@ -92,7 +92,8 @@
       "section": 1,
       "tag": "a",
       "group": 354,
-      "order": 354
+      "order": 354,
+      "ppdb_link": true
     },
     {
       "id": "t5",
@@ -332,7 +333,8 @@
       "section": 5,
       "tag": "a",
       "group": 5908,
-      "order": 5908
+      "order": 5908,
+      "ppdb_link": true
     },
     {
       "id": "t31",

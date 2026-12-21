@@ -24,6 +24,14 @@ import re
 from collections import OrderedDict
 from typing import Any
 
+# Registration links that should follow the single PPDB form setting in
+# Appearance/WP admin instead of being edited one page at a time.
+PPDB_FORM_URL = "https://psb.almazayaislamicschool.sch.id"
+
+
+def is_ppdb_form_link(kind: str, value: str) -> bool:
+    return kind == "url" and value.rstrip("/") == PPDB_FORM_URL
+
 # --------------------------------------------------------------------------- #
 # HTML vocabulary
 # --------------------------------------------------------------------------- #
@@ -930,6 +938,8 @@ class Builder:
                 "zone_label": self._zone_label(gid, zone),
                 "order": self._zone_order(gid, zone),
             }
+            if is_ppdb_form_link(kind, value):
+                field["ppdb_link"] = True
             self.zone_fields.setdefault((gid, zone), []).append(field)
             self.group_fields.setdefault(gid, []).append(field)
             self.group_items[gid][index][field_id] = value
@@ -945,7 +955,7 @@ class Builder:
             if -1 not in self.sections:
                 self.sections[-1] = {"id": -1, "title": "Lainnya", "subtitle": "", "fields": 0}
             section = -1
-        self.fields.append({
+        field = {
             "id": field_id,
             "type": kind,
             "value": value,
@@ -956,7 +966,10 @@ class Builder:
             "tag": tag,
             "group": group,
             "order": group,
-        })
+        }
+        if is_ppdb_form_link(kind, value):
+            field["ppdb_link"] = True
+        self.fields.append(field)
         if section in self.sections:
             self.sections[section]["fields"] += 1
         return field_id, "{{" + field_id + "}}"

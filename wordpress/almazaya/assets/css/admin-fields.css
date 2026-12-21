@@ -387,3 +387,12 @@
   color: #646970;
   font-size: 11px;
 }
+
+/* PPDB registration link notice inside the page panel */
+.almazaya-fields__ppdb {
+  margin: 8px 0 14px;
+  padding: 9px 12px;
+  border-left: 3px solid #b8860b;
+  background: #fff8e5;
+  color: #3c434a;
+}

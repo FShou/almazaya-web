@@ -282,6 +282,10 @@ function almazaya_field_is_default( $field, $value ) {
  * @return string
  */
 function almazaya_render_value( $field, $value, $is_default ) {
+	if ( ! empty( $field['ppdb_link'] ) ) {
+		return esc_url( almazaya_ppdb_form_url() );
+	}
+
 	$type = isset( $field['type'] ) ? $field['type'] : 'text';
 	$raw  = ! empty( $field['raw'] );
 
@@ -768,6 +772,11 @@ function almazaya_render_group_item( $group, $item, $index, $default_item, $is_t
 		$value   = array_key_exists( $fid, $item ) ? (string) $item[ $fid ] : $default;
 		$name    = 'almazaya_group[' . $gid . '][' . $index . '][' . $fid . ']';
 
+		// Registration links are managed from one screen (Link Formulir PPDB).
+		if ( ! empty( $field['ppdb_link'] ) ) {
+			continue;
+		}
+
 		// Overseas map coordinates come from the country picker, not hand-typed
 		// SVG numbers. Keep them in the form as hidden values for saving.
 		if ( 'g5' === $gid && in_array( $fid, array( 'd2', 'd3', 'd4', 'd5', 'd6' ), true ) ) {
@@ -928,6 +937,30 @@ function almazaya_render_fields_metabox( $post ) {
 	echo '<a class="button" href="' . esc_url( get_permalink( $post ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Lihat halaman', 'almazaya' ) . '</a>';
 	echo '</div>';
 	echo '<p class="almazaya-fields__intro">' . esc_html__( 'Ubah teks, foto, dan tautan di bawah. “Asli” mengembalikan satu isian ke konten yang disetujui. Bagian berulang (slide, program, mitra, destinasi, fasilitas, FAQ) bisa ditambah, dihapus, diduplikat, dan diurutkan.', 'almazaya' ) . '</p>';
+
+	$has_ppdb_link = false;
+	foreach ( $manifest['fields'] as $check_field ) {
+		if ( ! empty( $check_field['ppdb_link'] ) ) {
+			$has_ppdb_link = true;
+			break;
+		}
+	}
+	foreach ( $groups as $check_group ) {
+		if ( $has_ppdb_link ) {
+			break;
+		}
+		foreach ( isset( $check_group['fields'] ) ? $check_group['fields'] : array() as $check_field ) {
+			if ( ! empty( $check_field['ppdb_link'] ) ) {
+				$has_ppdb_link = true;
+				break;
+			}
+		}
+	}
+
+	if ( $has_ppdb_link ) {
+		echo '<p class="almazaya-fields__ppdb">' . esc_html__( 'Tautan pendaftaran PPDB diatur dari satu tempat agar semua tombol mengikuti alamat yang sama.', 'almazaya' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=almazaya-content-ppdb-link' ) ) . '">' . esc_html__( 'Buka Link Formulir PPDB', 'almazaya' ) . '</a></p>';
+	}
+
 	echo '<p class="almazaya-fields__empty" hidden>' . esc_html__( 'Tidak ada field yang cocok.', 'almazaya' ) . '</p>';
 
 	$section_meta = array();
@@ -963,6 +996,10 @@ function almazaya_render_fields_metabox( $post ) {
 			$id      = (string) $field['id'];
 			$default = isset( $field['value'] ) ? (string) $field['value'] : '';
 			$value   = array_key_exists( $id, $saved ) ? (string) $saved[ $id ] : $default;
+
+			if ( ! empty( $field['ppdb_link'] ) ) {
+				continue;
+			}
 
 			almazaya_render_field_row(
 				$field,
@@ -1218,7 +1255,7 @@ function almazaya_save_fields_metabox( $post_id, $post, $update ) {
 	foreach ( $manifest['fields'] as $field ) {
 		$id = isset( $field['id'] ) ? (string) $field['id'] : '';
 
-		if ( '' === $id || ! array_key_exists( $id, $raw ) || ! is_string( $raw[ $id ] ) ) {
+		if ( '' === $id || ! empty( $field['ppdb_link'] ) || ! array_key_exists( $id, $raw ) || ! is_string( $raw[ $id ] ) ) {
 			continue;
 		}
 

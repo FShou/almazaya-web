@@ -23,6 +23,19 @@ Tema ini memakai **header dan footer tetap** dari desain yang disetujui, jadi
 menu WordPress tidak mengubah navigasi header. Menu `Primary (ID)` dan
 `Primary (EN)` tetap dibuat untuk kompatibilitas dan cadangan.
 
+### Foto dan media lama tidak hilang
+
+- Mengganti tema dan menjalankan importer **tidak menghapus Media Library
+  maupun file di `wp-content/uploads`**. Foto-foto lama tetap tersimpan dan
+  bisa dipakai lewat tombol **Pilih gambar** di panel konten.
+- Berita asli beserta gambar utamanya tidak disentuh. Tombol **Hapus berita
+  contoh** hanya menghapus berita demo bertanda `post:` pada `_almazaya_key`.
+- Menghapus halaman lama tidak menghapus file fotonya. Foto baru hilang kalau
+  file di Media Library dihapus permanen atau folder `uploads` dikosongkan.
+- Foto desain baru dibundel di dalam folder tema (`assets/img`), bukan di
+  Media Library, jadi jangan hapus folder tema selama dipakai.
+- Sebelum migrasi, tetap backup database **dan** folder `wp-content/uploads`.
+
 ## 1. Persiapan
 
 1. Backup database (misalnya lewat hosting/phpMyAdmin atau `wp db export`) dan
@@ -57,6 +70,9 @@ Setelah selesai:
   `/berita/%postname%/`, tapi simpan ulang jika perlu).
 - Buka situs di tab incognito. Navigasi header sekarang memakai tautan baru:
   Beranda, Tentang, Sekolah Kami, Fasilitas, Berita, PPDB.
+- Buka **Al Mazaya → Link Formulir PPDB**, tempel link Google Form PPDB, lalu
+  simpan. Semua tombol pendaftaran (header, footer, mobile, Beranda, halaman
+  PPDB ID/EN) otomatis memakai link tersebut.
 
 ## 4. Membereskan halaman lama yang tidak bisa dihapus
 

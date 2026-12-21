@@ -180,6 +180,16 @@ routes edit the same saved data, so use whichever is easier. One-off headings,
 paragraphs, photos and links for a whole page stay in **Konten halaman**.
 Foreign destinations use a country picker, so you never edit map coordinates by hand.
 
+### Link formulir PPDB (Google Form)
+
+Use **Al Mazaya → Link Formulir PPDB** to paste the Google Form URL once. That
+single setting drives every registration button: header utility link, footer
+CTA, mobile menu CTA, home hero/CTA buttons and the two buttons on the PPDB
+page, in both Indonesian and English. It defaults to the previous PSB portal
+until changed; **Kembalikan ke alamat Portal PSB asli** restores that default.
+The per-page PPDB link fields are hidden from **Konten halaman** because this
+screen replaces them.
+
 1. **Pages → All Pages** → edit a page, for example **Tentang Kami**.
 2. Scroll to **Konten halaman** below the editor. Fields are grouped by the
    original section; **Buka semua** expands every group.

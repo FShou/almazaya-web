@@ -260,7 +260,7 @@ function almazaya_chrome( $lang, $part ) {
 
 	$lang = ( 'en' === $lang ) ? 'en' : 'id';
 	$part = in_array( $part, array( 'top', 'footer', 'mobile' ), true ) ? $part : 'top';
-	$key  = $lang . ':' . $part;
+	$key  = $lang . ':' . $part . ':' . md5( almazaya_ppdb_form_url() );
 
 	if ( isset( $cache[ $key ] ) ) {
 		return $cache[ $key ];
@@ -269,6 +269,7 @@ function almazaya_chrome( $lang, $part ) {
 	$file = get_theme_file_path( 'inc/chrome/' . $lang . '-' . $part . '.html' );
 	$html = is_readable( $file ) ? (string) file_get_contents( $file ) : '';
 	$html = almazaya_rewrite_urls( $html, $lang );
+	$html = almazaya_ppdb_replace_url( $html );
 	$html = almazaya_fix_lang_toggle( $html, $lang, almazaya_current_key() );
 	$html = almazaya_mark_active( $html );
 

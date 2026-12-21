@@ -215,6 +215,15 @@ function almazaya_register_content_admin() {
 
 	add_submenu_page(
 		'almazaya-content',
+		__( 'Link Formulir PPDB', 'almazaya' ),
+		__( 'Link Formulir PPDB', 'almazaya' ),
+		$capability,
+		'almazaya-content-ppdb-link',
+		'almazaya_render_ppdb_link_admin'
+	);
+
+	add_submenu_page(
+		'almazaya-content',
 		__( 'Teks & Foto Halaman', 'almazaya' ),
 		__( 'Teks & Foto Halaman', 'almazaya' ),
 		$capability,
@@ -367,8 +376,91 @@ function almazaya_render_content_overview() {
 	}
 
 	echo '</tbody></table>';
+
+	echo '<h2 style="margin-top:2rem">' . esc_html__( 'Link Formulir PPDB', 'almazaya' ) . '</h2>';
+	echo '<p class="almazaya-admin__intro">' . esc_html__( 'Semua tombol pendaftaran PPDB (header, footer, menu mobile, Beranda, halaman PPDB ID/EN) memakai satu link ini.', 'almazaya' ) . '</p>';
+	echo '<p><code>' . esc_html( almazaya_ppdb_form_url() ) . '</code> ';
+	echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=almazaya-content-ppdb-link' ) ) . '">' . esc_html__( 'Edit link', 'almazaya' ) . '</a></p>';
 	echo '</div>';
 }
+
+/**
+ * Render the PPDB registration link settings screen.
+ */
+function almazaya_render_ppdb_link_admin() {
+	if ( ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+
+	$current = almazaya_ppdb_form_url();
+	$default = almazaya_ppdb_default_url();
+	$updated = isset( $_GET['updated'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$reset   = isset( $_GET['reset'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$invalid = isset( $_GET['invalid'] ); // phpcs:ignore WordPress.Security.NonceVerification
+
+	echo '<div class="wrap almazaya-admin">';
+	echo '<h1>' . esc_html__( 'Link Formulir PPDB', 'almazaya' ) . '</h1>';
+	echo '<p class="almazaya-admin__intro">' . esc_html__( 'Tempel link Google Form di sini. Satu link ini dipakai untuk semua tombol pendaftaran PPDB: header, footer, menu mobile, Beranda, dan halaman PPDB (Indonesia & English).', 'almazaya' ) . '</p>';
+
+	if ( $updated ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Link PPDB tersimpan. Semua tombol pendaftaran sudah memakai link baru.', 'almazaya' ) . '</p></div>';
+	}
+
+	if ( $reset ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Link PPDB dikembalikan ke alamat Portal PSB asli.', 'almazaya' ) . '</p></div>';
+	}
+
+	if ( $invalid ) {
+		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Link tidak valid. Gunakan alamat lengkap yang diawali http:// atau https://, misalnya https://forms.gle/…', 'almazaya' ) . '</p></div>';
+	}
+
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="almazaya-admin__form">';
+	echo '<input type="hidden" name="action" value="almazaya_save_ppdb_link">';
+	wp_nonce_field( 'almazaya_save_ppdb_link', 'almazaya_ppdb_nonce' );
+	echo '<table class="form-table" role="presentation"><tbody><tr>';
+	echo '<th scope="row"><label for="almazaya-ppdb-url">' . esc_html__( 'Link Google Form / formulir PPDB', 'almazaya' ) . '</label></th>';
+	echo '<td><input type="url" id="almazaya-ppdb-url" name="almazaya_ppdb_url" class="regular-text code" value="' . esc_attr( $current ) . '" placeholder="https://forms.gle/..." required>';
+	echo '<p class="description">' . esc_html__( 'Contoh: https://forms.gle/xxxx atau https://docs.google.com/forms/d/e/…/viewform', 'almazaya' ) . '</p>';
+	echo '<p><label><input type="checkbox" name="almazaya_ppdb_reset" value="1"> ' . esc_html__( 'Kembalikan ke alamat Portal PSB asli', 'almazaya' ) . ' (<code>' . esc_html( $default ) . '</code>)</label></p>';
+	echo '</td></tr></tbody></table>';
+	echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Simpan link PPDB', 'almazaya' ) . '</button> ';
+	echo '<a class="button" href="' . esc_url( home_url( '/ppdb/' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Lihat halaman PPDB', 'almazaya' ) . '</a></p>';
+	echo '</form>';
+	echo '<p class="almazaya-admin__intro"><strong>' . esc_html__( 'Link aktif sekarang:', 'almazaya' ) . '</strong> <code>' . esc_html( $current ) . '</code></p>';
+	echo '</div>';
+}
+
+/**
+ * Save the PPDB registration link.
+ */
+function almazaya_handle_save_ppdb_link() {
+	if ( ! current_user_can( 'edit_pages' ) ) {
+		wp_die( esc_html__( 'Anda tidak punya izin mengubah link PPDB.', 'almazaya' ), 403 );
+	}
+
+	check_admin_referer( 'almazaya_save_ppdb_link', 'almazaya_ppdb_nonce' );
+
+	$redirect = add_query_arg( array( 'page' => 'almazaya-content-ppdb-link' ), admin_url( 'admin.php' ) );
+
+	if ( ! empty( $_POST['almazaya_ppdb_reset'] ) ) {
+		delete_option( 'almazaya_ppdb_form_url' );
+		wp_safe_redirect( add_query_arg( 'reset', '1', $redirect ) );
+		exit;
+	}
+
+	$raw   = isset( $_POST['almazaya_ppdb_url'] ) ? trim( (string) wp_unslash( $_POST['almazaya_ppdb_url'] ) ) : '';
+	$clean = esc_url_raw( $raw, array( 'http', 'https' ) );
+
+	if ( '' === $raw || '' === $clean || ! preg_match( '#^https?://#i', $clean ) ) {
+		wp_safe_redirect( add_query_arg( 'invalid', '1', $redirect ) );
+		exit;
+	}
+
+	update_option( 'almazaya_ppdb_form_url', $clean );
+	wp_safe_redirect( add_query_arg( 'updated', '1', $redirect ) );
+	exit;
+}
+add_action( 'admin_post_almazaya_save_ppdb_link', 'almazaya_handle_save_ppdb_link' );
 
 /**
  * Save one collection from its dedicated screen.

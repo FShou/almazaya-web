@@ -1340,7 +1340,8 @@
       "section": 7,
       "tag": "a",
       "group": 79900,
-      "order": 79900
+      "order": 79900,
+      "ppdb_link": true
     },
     {
       "id": "t98",
@@ -1546,7 +1547,8 @@
           "group": "g1",
           "zone": "slide",
           "zone_label": "Slide",
-          "order": 1781
+          "order": 1781,
+          "ppdb_link": true
         },
         {
           "id": "t11",
